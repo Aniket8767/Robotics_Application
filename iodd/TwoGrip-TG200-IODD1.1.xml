@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<IODevice xmlns="http://www.io-link.com/IODD/2010/10" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.io-link.com/IODD/2010/10 IODD1.1.xsd">
+  <DocumentInfo version="V1.0.0" copyright="TwoGrip Automation Inc." releaseDate="2026-01-15" />
+  <ProfileHeader>
+    <ProfileIdentification>IO Device Profile</ProfileIdentification>
+    <ProfileRevision>1.1</ProfileRevision>
+    <ProfileName>Device Profile for IO Devices</ProfileName>
+    <ProfileSource>IO-Link Consortium</ProfileSource>
+    <ProfileClassID>Device</ProfileClassID>
+    <ISO15745Reference>
+      <ISO15745Part>1</ISO15745Part>
+      <ISO15745Edition>1</ISO15745Edition>
+      <ProfileTechnology>IODD</ProfileTechnology>
+    </ISO15745Reference>
+  </ProfileHeader>
+  <ProfileBody>
+    <DeviceIdentity vendorId="999" vendorName="TwoGrip Automation Inc." deviceId="5001">
+      <VendorText textId="TI_VendorText" />
+      <VendorUrl textId="TI_VendorUrl" />
+      <DeviceName textId="TI_DeviceName" />
+      <DeviceFamily textId="TI_DeviceFamily" />
+      <DeviceVariantCollection>
+        <DeviceVariant productId="TG-200">
+          <Name textId="TI_DeviceName" />
+          <Description textId="TI_DeviceDescription" />
+        </DeviceVariant>
+      </DeviceVariantCollection>
+    </DeviceIdentity>
+    <DeviceFunction>
+      <Features blockParameter="true" dataStorage="true">
+        <SupportedAccessLocks parameter="false" dataStorage="false" localParameterization="false" localUserInterface="false" />
+      </Features>
+      <VariableCollection>
+        <StdVariableRef id="V_DirectParameters_1" />
+        <StdVariableRef id="V_VendorName" defaultValue="TwoGrip Automation Inc." />
+        <StdVariableRef id="V_ProductName" defaultValue="TwoGrip TG-200" />
+        <StdVariableRef id="V_SerialNumber" />
+        <StdVariableRef id="V_DeviceStatus" />
+        <StdVariableRef id="V_ApplicationSpecificTag" />
+        <StdVariableRef id="V_SystemCommand">
+          <StdSingleValueRef value="130" />
+        </StdVariableRef>
+        <!-- Custom Variables -->
+        <Variable id="V_GrippingForce" index="64" defaultValue="50" accessRights="rw">
+          <Datatype xsi:type="UIntegerT" bitLength="8" />
+          <Name textId="TI_GrippingForce" />
+        </Variable>
+        <Variable id="V_CycleCounter" index="65" accessRights="ro">
+          <Datatype xsi:type="UIntegerT" bitLength="32" />
+          <Name textId="TI_CycleCounter" />
+        </Variable>
+      </VariableCollection>
+      <ProcessDataCollection>
+        <ProcessData id="PD_GripperData">
+          <!-- Process Data In: Status from Gripper to PLC (8 bits) -->
+          <ProcessDataIn id="PD_ProcessDataIn" bitLength="8">
+            <Datatype xsi:type="RecordT" bitLength="8" subindexAccessSupported="false">
+              <RecordItem subindex="1" bitOffset="0">
+                <SimpleDatatype xsi:type="BooleanT" />
+                <Name textId="TI_PartGripped" />
+              </RecordItem>
+              <RecordItem subindex="2" bitOffset="1">
+                <SimpleDatatype xsi:type="BooleanT" />
+                <Name textId="TI_GripperOpen" />
+              </RecordItem>
+              <RecordItem subindex="3" bitOffset="2">
+                <SimpleDatatype xsi:type="BooleanT" />
+                <Name textId="TI_GripperClosed" />
+              </RecordItem>
+            </Datatype>
+            <Name textId="TI_ProcessDataIn" />
+          </ProcessDataIn>
+          <!-- Process Data Out: Commands from PLC to Gripper (8 bits) -->
+          <ProcessDataOut id="PD_ProcessDataOut" bitLength="8">
+            <Datatype xsi:type="RecordT" bitLength="8" subindexAccessSupported="false">
+              <RecordItem subindex="1" bitOffset="0">
+                <SimpleDatatype xsi:type="BooleanT" />
+                <Name textId="TI_CmdClose" />
+              </RecordItem>
+              <RecordItem subindex="2" bitOffset="1">
+                <SimpleDatatype xsi:type="BooleanT" />
+                <Name textId="TI_CmdOpen" />
+              </RecordItem>
+            </Datatype>
+            <Name textId="TI_ProcessDataOut" />
+          </ProcessDataOut>
+        </ProcessData>
+      </ProcessDataCollection>
+      <EventCollection>
+        <Event type="Warning" code="20480">
+          <Name textId="TI_Event_TempHigh" />
+        </Event>
+      </EventCollection>
+      <UserInterface>
+        <MenuCollection>
+          <Menu id="ME_Ident">
+            <Name textId="TI_Menu_Ident" />
+            <VariableRef variableId="V_VendorName" />
+            <VariableRef variableId="V_ProductName" />
+            <VariableRef variableId="V_SerialNumber" />
+            <VariableRef variableId="V_ApplicationSpecificTag" />
+          </Menu>
+          <Menu id="ME_Param">
+            <Name textId="TI_Menu_Param" />
+            <VariableRef variableId="V_GrippingForce" />
+            <VariableRef variableId="V_SystemCommand">
+              <Button buttonValue="130">
+                <Description textId="TD_RestoreFactory" />
+              </Button>
+            </VariableRef>
+          </Menu>
+          <Menu id="ME_Observe">
+            <Name textId="TI_Menu_Observe" />
+            <VariableRef variableId="V_CycleCounter" />
+          </Menu>
+        </MenuCollection>
+        <ObserverRoleMenuSet>
+          <IdentificationMenu menuId="ME_Ident" />
+          <ObservationMenu menuId="ME_Observe" />
+        </ObserverRoleMenuSet>
+        <MaintenanceRoleMenuSet>
+          <IdentificationMenu menuId="ME_Ident" />
+          <ParameterMenu menuId="ME_Param" />
+          <ObservationMenu menuId="ME_Observe" />
+        </MaintenanceRoleMenuSet>
+        <SpecialistRoleMenuSet>
+          <IdentificationMenu menuId="ME_Ident" />
+          <ParameterMenu menuId="ME_Param" />
+          <ObservationMenu menuId="ME_Observe" />
+        </SpecialistRoleMenuSet>
+      </UserInterface>
+    </DeviceFunction>
+  </ProfileBody>
+  <CommNetworkProfile xsi:type="IOLinkCommNetworkProfileT" iolinkRevision="V1.1">
+    <TransportLayers>
+      <PhysicalLayer minCycleTime="3000" sioSupported="true" bitrate="COM3" mSequenceCapability="1">
+        <Connection xsi:type="M12-4ConnectionT">
+          <ProductRef productId="TG-200" />
+          <Wire1 color="BN" function="L+" />
+          <Wire2 color="WH" function="Other" />
+          <Wire3 color="BU" function="L-" />
+          <Wire4 color="BK" function="C/Q" />
+        </Connection>
+      </PhysicalLayer>
+    </TransportLayers>
+  </CommNetworkProfile>
+  <ExternalTextCollection>
+    <PrimaryLanguage xml:lang="en">
+      <Text id="TI_VendorText" value="Smart Automation Grippers" />
+      <Text id="TI_VendorUrl" value="http://www.twogrip.example.com" />
+      <Text id="TI_DeviceFamily" value="Parallel Electric Grippers" />
+      <Text id="TI_DeviceName" value="TwoGrip TG-200" />
+      <Text id="TI_DeviceDescription" value="2-Finger Parallel Electric Gripper for Interview Assessment" />
+      <Text id="TI_GrippingForce" value="Gripping Force (%)" />
+      <Text id="TI_CycleCounter" value="Total Grip Cycles" />
+      <Text id="TI_ProcessDataIn" value="Process Data In (Status)" />
+      <Text id="TI_PartGripped" value="Part Gripped" />
+      <Text id="TI_GripperOpen" value="Gripper Fully Open" />
+      <Text id="TI_GripperClosed" value="Gripper Fully Closed" />
+      <Text id="TI_ProcessDataOut" value="Process Data Out (Commands)" />
+      <Text id="TI_CmdClose" value="Command: Close Gripper" />
+      <Text id="TI_CmdOpen" value="Command: Open Gripper" />
+      <Text id="TI_Event_TempHigh" value="Motor Temperature High Warning" />
+      <Text id="TI_Menu_Ident" value="Identification" />
+      <Text id="TI_Menu_Param" value="Configuration" />
+      <Text id="TI_Menu_Observe" value="Diagnostics" />
+      <Text id="TD_RestoreFactory" value="Resets gripping force setting back to 50%." />
+    </PrimaryLanguage>
+  </ExternalTextCollection>
+</IODevice>

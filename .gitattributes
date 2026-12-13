@@ -1,0 +1,7 @@
+# Shell scripts must keep Unix line endings or bash in the container fails.
+*.sh text eol=lf
+Dockerfile text eol=lf
+*.py text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.xml text eol=lf
