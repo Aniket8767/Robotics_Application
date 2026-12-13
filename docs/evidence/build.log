@@ -1,199 +1,188 @@
 #0 building with "desktop-linux" instance using docker driver
 
 #1 [internal] load build definition from Dockerfile
-#1 transferring dockerfile: 3.50kB 0.0s done
+#1 transferring dockerfile: 3.50kB done
 #1 DONE 0.0s
 
-#2 [auth] docker/dockerfile:pull token for registry-1.docker.io
-#2 DONE 0.0s
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 DONE 0.8s
 
-#3 resolve image config for docker-image://docker.io/docker/dockerfile:1
-#3 DONE 1.4s
+#3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
+#3 CACHED
 
-#4 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
-#4 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
-#4 CACHED
+#4 [internal] load metadata for docker.io/library/ros:lyrical-ros-base
+#4 DONE 0.7s
 
-#5 [internal] load metadata for docker.io/library/ros:lyrical-ros-base
-#5 ...
+#5 [internal] load metadata for docker.io/library/ros:lyrical-ros-core
+#5 DONE 0.7s
 
-#6 [auth] library/ros:pull token for registry-1.docker.io
+#6 [internal] load .dockerignore
+#6 transferring context: 118B done
 #6 DONE 0.0s
 
-#7 [internal] load metadata for docker.io/library/ros:lyrical-ros-core
-#7 DONE 0.9s
+#7 [build  1/12] FROM docker.io/library/ros:lyrical-ros-base@sha256:2c189bf7c3778598c7e3146caaad8a5bef6c68a35994656ba1374248e8bab65f
+#7 resolve docker.io/library/ros:lyrical-ros-base@sha256:2c189bf7c3778598c7e3146caaad8a5bef6c68a35994656ba1374248e8bab65f 0.0s done
+#7 DONE 0.0s
 
-#5 [internal] load metadata for docker.io/library/ros:lyrical-ros-base
-#5 DONE 1.0s
-
-#8 [internal] load .dockerignore
-#8 transferring context: 118B done
+#8 [runtime 1/7] FROM docker.io/library/ros:lyrical-ros-core@sha256:db1376a2739e7a7b40434c38e57398842c10f7a4d88b3098ea5ac879d592b436
+#8 resolve docker.io/library/ros:lyrical-ros-core@sha256:db1376a2739e7a7b40434c38e57398842c10f7a4d88b3098ea5ac879d592b436 0.0s done
 #8 DONE 0.0s
 
 #9 [internal] load build context
+#9 transferring context: 1.99kB done
 #9 DONE 0.0s
 
-#10 [build  1/12] FROM docker.io/library/ros:lyrical-ros-base@sha256:2c189bf7c3778598c7e3146caaad8a5bef6c68a35994656ba1374248e8bab65f
-#10 resolve docker.io/library/ros:lyrical-ros-base@sha256:2c189bf7c3778598c7e3146caaad8a5bef6c68a35994656ba1374248e8bab65f 0.0s done
-#10 DONE 0.0s
+#10 [build  2/12] WORKDIR /tmp/ur
+#10 CACHED
 
-#11 [runtime 1/7] FROM docker.io/library/ros:lyrical-ros-core@sha256:db1376a2739e7a7b40434c38e57398842c10f7a4d88b3098ea5ac879d592b436
-#11 resolve docker.io/library/ros:lyrical-ros-core@sha256:db1376a2739e7a7b40434c38e57398842c10f7a4d88b3098ea5ac879d592b436 0.0s done
-#11 DONE 0.0s
+#11 [build  8/12] COPY launch launch
+#11 CACHED
 
-#9 [internal] load build context
-#9 transferring context: 6.82kB done
-#9 DONE 0.0s
-
-#12 [build  6/12] COPY resource resource
+#12 [build 11/12] COPY web web
 #12 CACHED
 
-#13 [build  4/12] WORKDIR /app/src/robotics_app
+#13 [build  3/12] RUN apt-get update  && apt-get download ros-lyrical-ur-description  && dpkg-deb -x ros-lyrical-ur-description_*.deb /tmp/ur/root  && U=/tmp/ur/root/opt/ros/lyrical/share/ur_description  && rm -rf "$U/meshes" "$U/rviz" "$U/launch" "$U/test"  && find "$U/config" -mindepth 1 -maxdepth 1 -type d ! -name ur5e -exec rm -rf {} +  && rm -rf /tmp/ur/root/usr /var/lib/apt/lists/*
 #13 CACHED
 
 #14 [build  5/12] COPY package.xml setup.py setup.cfg ./
 #14 CACHED
 
-#15 [build 10/12] COPY iodd iodd
+#15 [build  6/12] COPY resource resource
 #15 CACHED
 
-#16 [build  9/12] COPY config config
+#16 [build  7/12] COPY robotics_app robotics_app
 #16 CACHED
 
-#17 [build  3/12] RUN apt-get update  && apt-get download ros-lyrical-ur-description  && dpkg-deb -x ros-lyrical-ur-description_*.deb /tmp/ur/root  && U=/tmp/ur/root/opt/ros/lyrical/share/ur_description  && rm -rf "$U/meshes" "$U/rviz" "$U/launch" "$U/test"  && find "$U/config" -mindepth 1 -maxdepth 1 -type d ! -name ur5e -exec rm -rf {} +  && rm -rf /tmp/ur/root/usr /var/lib/apt/lists/*
+#17 [build  4/12] WORKDIR /app/src/robotics_app
 #17 CACHED
 
-#18 [build  2/12] WORKDIR /tmp/ur
+#18 [build  9/12] COPY config config
 #18 CACHED
 
-#19 [build  7/12] COPY robotics_app robotics_app
+#19 [build 10/12] COPY iodd iodd
 #19 CACHED
 
-#20 [build 11/12] COPY web web
+#20 [build 12/12] RUN source /opt/ros/lyrical/setup.bash  && cd /app && colcon build --install-base /app/install --event-handlers console_direct-  && rm -rf /app/build /app/log
 #20 CACHED
 
-#21 [build  8/12] COPY launch launch
-#21 CACHED
+#21 [test 1/4] RUN apt-get update  && apt-get install -y --no-install-recommends python3-pytest python3-paho-mqtt python3-yaml python3-numpy  && rm -rf /var/lib/apt/lists/*
+#21 0.917 Get:1 http://security.ubuntu.com/ubuntu resolute-security InRelease [137 kB]
+#21 0.929 Get:2 http://archive.ubuntu.com/ubuntu resolute InRelease [136 kB]
+#21 1.154 Get:3 http://packages.ros.org/ros2/ubuntu resolute InRelease [4679 B]
+#21 1.708 Get:4 http://archive.ubuntu.com/ubuntu resolute-updates InRelease [137 kB]
+#21 1.708 Get:5 http://packages.ros.org/ros2/ubuntu resolute/main Sources [769 kB]
+#21 1.738 Get:6 http://security.ubuntu.com/ubuntu resolute-security/universe amd64 Packages [760 kB]
+#21 2.068 Get:7 http://archive.ubuntu.com/ubuntu resolute-backports InRelease [137 kB]
+#21 2.297 Get:8 http://archive.ubuntu.com/ubuntu resolute/restricted amd64 Packages [189 kB]
+#21 2.388 Get:9 http://archive.ubuntu.com/ubuntu resolute/multiverse amd64 Packages [352 kB]
+#21 2.491 Get:10 http://security.ubuntu.com/ubuntu resolute-security/restricted amd64 Packages [840 kB]
+#21 2.969 Get:11 http://archive.ubuntu.com/ubuntu resolute/universe amd64 Packages [20.1 MB]
+#21 3.295 Get:12 http://security.ubuntu.com/ubuntu resolute-security/multiverse amd64 Packages [35.0 kB]
+#21 3.295 Get:13 http://security.ubuntu.com/ubuntu resolute-security/main amd64 Packages [1052 kB]
+#21 5.795 Get:14 http://packages.ros.org/ros2/ubuntu resolute/main amd64 Packages [718 kB]
+#21 9.917 Get:15 http://archive.ubuntu.com/ubuntu resolute/main amd64 Packages [1874 kB]
+#21 10.47 Get:16 http://archive.ubuntu.com/ubuntu resolute-updates/universe amd64 Packages [602 kB]
+#21 10.63 Get:17 http://archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64 Packages [21.6 kB]
+#21 10.64 Get:18 http://archive.ubuntu.com/ubuntu resolute-updates/restricted amd64 Packages [873 kB]
+#21 10.87 Get:19 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 Packages [1222 kB]
+#21 11.36 Get:20 http://archive.ubuntu.com/ubuntu resolute-backports/universe amd64 Packages [3308 B]
+#21 14.65 Fetched 30.0 MB in 14s (2087 kB/s)
+#21 14.65 Reading package lists...
+#21 15.59 Reading package lists...
+#21 16.47 Building dependency tree...
+#21 16.72 Reading state information...
+#21 16.79 python3-pytest is already the newest version (9.0.2-4).
+#21 16.79 python3-pytest set to manually installed.
+#21 16.79 python3-yaml is already the newest version (6.0.3-1build1).
+#21 16.79 python3-yaml set to manually installed.
+#21 16.79 python3-numpy is already the newest version (1:2.3.5+ds-3ubuntu1).
+#21 16.79 python3-numpy set to manually installed.
+#21 16.79 Solving dependencies...
+#21 17.10 The following NEW packages will be installed:
+#21 17.10   python3-paho-mqtt
+#21 17.54 0 upgraded, 1 newly installed, 0 to remove and 262 not upgraded.
+#21 17.54 Need to get 58.4 kB of archives.
+#21 17.54 After this operation, 325 kB of additional disk space will be used.
+#21 17.54 Get:1 http://archive.ubuntu.com/ubuntu resolute/universe amd64 python3-paho-mqtt all 2.1.0-1 [58.4 kB]
+#21 18.18 debconf: unable to initialize frontend: Dialog
+#21 18.18 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#21 18.18 debconf: falling back to frontend: Readline
+#21 18.20 debconf: unable to initialize frontend: Readline
+#21 18.20 debconf: (This frontend requires a controlling tty.)
+#21 18.20 debconf: falling back to frontend: Teletype
+#21 18.21 debconf: unable to initialize frontend: Teletype
+#21 18.21 debconf: (This frontend requires a controlling tty.)
+#21 18.21 debconf: falling back to frontend: Noninteractive
+#21 19.12 Fetched 58.4 kB in 1s (68.0 kB/s)
+#21 19.15 Selecting previously unselected package python3-paho-mqtt.
+#21 19.15 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 46569 files and directories currently installed.)
+#21 19.19 Preparing to unpack .../python3-paho-mqtt_2.1.0-1_all.deb ...
+#21 19.20 Unpacking python3-paho-mqtt (2.1.0-1) ...
+#21 19.25 Setting up python3-paho-mqtt (2.1.0-1) ...
+#21 DONE 19.5s
 
-#22 [build 12/12] RUN source /opt/ros/lyrical/setup.bash  && cd /app && colcon build --install-base /app/install --event-handlers console_direct-  && rm -rf /app/build /app/log
-#22 CACHED
+#22 [test 2/4] COPY tests tests
+#22 DONE 0.0s
 
-#23 [test 1/4] RUN apt-get update  && apt-get install -y --no-install-recommends python3-pytest python3-paho-mqtt python3-yaml python3-numpy  && rm -rf /var/lib/apt/lists/*
-#23 1.943 Get:1 http://packages.ros.org/ros2/ubuntu resolute InRelease [4679 B]
-#23 2.140 Get:2 http://archive.ubuntu.com/ubuntu resolute InRelease [136 kB]
-#23 2.353 Get:3 http://security.ubuntu.com/ubuntu resolute-security InRelease [137 kB]
-#23 2.963 Get:4 http://packages.ros.org/ros2/ubuntu resolute/main Sources [769 kB]
-#23 3.502 Get:5 http://archive.ubuntu.com/ubuntu resolute-updates InRelease [137 kB]
-#23 4.424 Get:6 http://security.ubuntu.com/ubuntu resolute-security/restricted amd64 Packages [840 kB]
-#23 4.592 Get:7 http://archive.ubuntu.com/ubuntu resolute-backports InRelease [137 kB]
-#23 5.246 Get:8 http://archive.ubuntu.com/ubuntu resolute/main amd64 Packages [1874 kB]
-#23 5.742 Get:9 http://security.ubuntu.com/ubuntu resolute-security/universe amd64 Packages [760 kB]
-#23 6.217 Get:10 http://packages.ros.org/ros2/ubuntu resolute/main amd64 Packages [718 kB]
-#23 6.463 Get:11 http://security.ubuntu.com/ubuntu resolute-security/main amd64 Packages [1052 kB]
-#23 7.275 Get:12 http://archive.ubuntu.com/ubuntu resolute/multiverse amd64 Packages [352 kB]
-#23 7.286 Get:13 http://archive.ubuntu.com/ubuntu resolute/restricted amd64 Packages [189 kB]
-#23 7.314 Get:14 http://security.ubuntu.com/ubuntu resolute-security/multiverse amd64 Packages [35.0 kB]
-#23 7.347 Get:15 http://archive.ubuntu.com/ubuntu resolute/universe amd64 Packages [20.1 MB]
-#23 14.88 Get:16 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 Packages [1222 kB]
-#23 15.21 Get:17 http://archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64 Packages [21.6 kB]
-#23 15.48 Get:18 http://archive.ubuntu.com/ubuntu resolute-updates/restricted amd64 Packages [873 kB]
-#23 15.87 Get:19 http://archive.ubuntu.com/ubuntu resolute-updates/universe amd64 Packages [602 kB]
-#23 15.98 Get:20 http://archive.ubuntu.com/ubuntu resolute-backports/universe amd64 Packages [3308 B]
-#23 16.17 Fetched 30.0 MB in 16s (1892 kB/s)
-#23 16.17 Reading package lists...
-#23 17.20 Reading package lists...
-#23 18.08 Building dependency tree...
-#23 18.28 Reading state information...
-#23 18.35 python3-pytest is already the newest version (9.0.2-4).
-#23 18.35 python3-pytest set to manually installed.
-#23 18.35 python3-yaml is already the newest version (6.0.3-1build1).
-#23 18.35 python3-yaml set to manually installed.
-#23 18.35 python3-numpy is already the newest version (1:2.3.5+ds-3ubuntu1).
-#23 18.35 python3-numpy set to manually installed.
-#23 18.35 Solving dependencies...
-#23 18.61 The following NEW packages will be installed:
-#23 18.61   python3-paho-mqtt
-#23 19.51 0 upgraded, 1 newly installed, 0 to remove and 262 not upgraded.
-#23 19.51 Need to get 58.4 kB of archives.
-#23 19.51 After this operation, 325 kB of additional disk space will be used.
-#23 19.51 Get:1 http://archive.ubuntu.com/ubuntu resolute/universe amd64 python3-paho-mqtt all 2.1.0-1 [58.4 kB]
-#23 20.11 debconf: unable to initialize frontend: Dialog
-#23 20.11 debconf: (TERM is not set, so the dialog frontend is not usable.)
-#23 20.11 debconf: falling back to frontend: Readline
-#23 20.12 debconf: unable to initialize frontend: Readline
-#23 20.12 debconf: (This frontend requires a controlling tty.)
-#23 20.12 debconf: falling back to frontend: Teletype
-#23 20.14 debconf: unable to initialize frontend: Teletype
-#23 20.14 debconf: (This frontend requires a controlling tty.)
-#23 20.14 debconf: falling back to frontend: Noninteractive
-#23 21.24 Fetched 58.4 kB in 1s (46.8 kB/s)
-#23 21.29 Selecting previously unselected package python3-paho-mqtt.
-#23 21.29 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 46569 files and directories currently installed.)
-#23 21.35 Preparing to unpack .../python3-paho-mqtt_2.1.0-1_all.deb ...
-#23 21.36 Unpacking python3-paho-mqtt (2.1.0-1) ...
-#23 21.41 Setting up python3-paho-mqtt (2.1.0-1) ...
-#23 DONE 21.9s
+#23 [test 3/4] COPY scripts/run_tests.py scripts/e2e_check.py scripts/
+#23 DONE 0.0s
 
-#24 [test 2/4] COPY tests tests
-#24 DONE 0.1s
+#24 [test 4/4] RUN python3 scripts/run_tests.py > /tmp/test-report.txt 2>&1; status=$?; cat /tmp/test-report.txt; exit $status
+#24 2.810 ........................................................................ [ 97%]
+#24 2.810 ..                                                                       [100%]
+#24 2.810 74 passed in 2.02s
+#24 2.810 
+#24 2.810 ========================================================================
+#24 2.810  REQUIRED TEST SCENARIOS
+#24 2.810 ========================================================================
+#24 2.810  PASS  1. Successful object detection  (2 tests)
+#24 2.810  PASS  2. Low-confidence detection  (1 test)
+#24 2.810  PASS  3. Invalid object position  (3 tests)
+#24 2.810  PASS  4. Object outside robot reach  (2 tests)
+#24 2.810  PASS  5. Successful gripping  (2 tests)
+#24 2.810  PASS  6. Missed grasp  (5 tests)
+#24 2.810  PASS  7. Retry after missed grasp  (1 test)
+#24 2.810  PASS  8. Retry failure and safe abort  (2 tests)
+#24 2.810  PASS  9. Simultaneous Open and Close  (3 tests)
+#24 2.810  PASS  10. Gripper opening delay  (1 test)
+#24 2.810  PASS  11. Gripper closing delay  (1 test)
+#24 2.810  PASS  12. Updating GrippingForce  (2 tests)
+#24 2.810  PASS  13. Modifying CycleCounter (ro)  (2 tests)
+#24 2.810  PASS  14. Complete pick-and-place cycle  (2 tests)
+#24 2.810  PASS  15. Clean shutdown  (5 tests)
+#24 2.810 ------------------------------------------------------------------------
+#24 2.810  All unit tests: 74/74 passed
+#24 2.810 ========================================================================
+#24 DONE 2.8s
 
-#25 [test 3/4] COPY scripts/run_tests.py scripts/e2e_check.py scripts/
-#25 DONE 0.1s
+#25 [runtime 2/7] RUN apt-get update  && apt-get install -y --no-install-recommends       ros-lyrical-xacro       ros-lyrical-robot-state-publisher       ros-lyrical-controller-manager       ros-lyrical-joint-state-broadcaster       ros-lyrical-joint-trajectory-controller       ros-lyrical-tf2-ros       ros-lyrical-control-msgs       python3-paho-mqtt python3-yaml python3-numpy       mosquitto mosquitto-clients tini  && rm -rf /var/lib/apt/lists/*
+#25 CACHED
 
-#26 [test 4/4] RUN python3 scripts/run_tests.py > /tmp/test-report.txt 2>&1; status=$?; cat /tmp/test-report.txt; exit $status
-#26 2.747 ....................................................................     [100%]
-#26 2.747 68 passed in 2.00s
-#26 2.747 
-#26 2.747 ========================================================================
-#26 2.747  REQUIRED TEST SCENARIOS
-#26 2.747 ========================================================================
-#26 2.747  PASS  1. Successful object detection  (2 tests)
-#26 2.747  PASS  2. Low-confidence detection  (1 test)
-#26 2.747  PASS  3. Invalid object position  (3 tests)
-#26 2.747  PASS  4. Object outside robot reach  (2 tests)
-#26 2.747  PASS  5. Successful gripping  (2 tests)
-#26 2.747  PASS  6. Missed grasp  (5 tests)
-#26 2.747  PASS  7. Retry after missed grasp  (1 test)
-#26 2.747  PASS  8. Retry failure and safe abort  (2 tests)
-#26 2.747  PASS  9. Simultaneous Open and Close  (3 tests)
-#26 2.747  PASS  10. Gripper opening delay  (1 test)
-#26 2.747  PASS  11. Gripper closing delay  (1 test)
-#26 2.747  PASS  12. Updating GrippingForce  (2 tests)
-#26 2.747  PASS  13. Modifying CycleCounter (ro)  (2 tests)
-#26 2.747  PASS  14. Complete pick-and-place cycle  (2 tests)
-#26 2.747  PASS  15. Clean shutdown  (5 tests)
-#26 2.747 ------------------------------------------------------------------------
-#26 2.747  All unit tests: 68/68 passed
-#26 2.747 ========================================================================
-#26 DONE 2.8s
+#26 [runtime 3/7] COPY --from=build /tmp/ur/root/opt/ros/lyrical /opt/ros/lyrical
+#26 CACHED
 
-#27 [runtime 3/7] COPY --from=build /tmp/ur/root/opt/ros/lyrical /opt/ros/lyrical
+#27 [runtime 4/7] COPY --from=build /app/install /app/install
 #27 CACHED
 
-#28 [runtime 2/7] RUN apt-get update  && apt-get install -y --no-install-recommends       ros-lyrical-xacro       ros-lyrical-robot-state-publisher       ros-lyrical-controller-manager       ros-lyrical-joint-state-broadcaster       ros-lyrical-joint-trajectory-controller       ros-lyrical-tf2-ros       ros-lyrical-control-msgs       python3-paho-mqtt python3-yaml python3-numpy       mosquitto mosquitto-clients tini  && rm -rf /var/lib/apt/lists/*
-#28 CACHED
+#28 [runtime 5/7] COPY --from=test /tmp/test-report.txt /app/test-report.txt
+#28 DONE 0.1s
 
-#29 [runtime 4/7] COPY --from=build /app/install /app/install
+#29 [runtime 7/7] RUN sed -i 's/\r$//' /app/entrypoint.sh && chmod +x /app/entrypoint.sh
 #29 CACHED
 
-#30 [runtime 5/7] COPY --from=test /tmp/test-report.txt /app/test-report.txt
-#30 DONE 0.1s
+#30 [runtime 6/7] COPY scripts/entrypoint.sh /app/entrypoint.sh
+#30 CACHED
 
-#31 [runtime 6/7] COPY scripts/entrypoint.sh /app/entrypoint.sh
-#31 DONE 0.0s
+#31 exporting to image
+#31 exporting layers done
+#31 exporting manifest sha256:ddbbbf5808db67555ce4ca4112cfbb475454fad049edc734cd71be80a70734f2 0.0s done
+#31 exporting config sha256:fbfadefb1b6c575e041e2d7b0e22fbd17c53aaf67777d17d6dc3aeb4e0966e7b 0.0s done
+#31 exporting attestation manifest sha256:fafd8d7f28a059e0dca74e0810164c5790362db7bed7afae304ee3238ae83114 0.0s done
+#31 exporting manifest list sha256:58137233b39b639aa09badb80b6b182468d940108dcaa3eb82f3085e71929bd7 0.0s done
+#31 naming to docker.io/library/robotics-app:lyrical done
+#31 unpacking to docker.io/library/robotics-app:lyrical done
+#31 DONE 0.1s
 
-#32 [runtime 7/7] RUN sed -i 's/\r$//' /app/entrypoint.sh && chmod +x /app/entrypoint.sh
-#32 DONE 0.3s
-
-#33 exporting to image
-#33 exporting layers 0.1s done
-#33 exporting manifest sha256:6152e3a4e37e87c4e4703214a7d821619fc9a66fc79ec17161ed93d2baec7e96 0.0s done
-#33 exporting config sha256:60530ce35896b50b225474c2cdc3c2e38bc97bcbda53a989ef91599c8cf6670d 0.0s done
-#33 exporting attestation manifest sha256:76e6c817854d6132709099bddbb55ea525fe4e811f92672031a2625f67366cde 0.0s done
-#33 exporting manifest list sha256:da308e3d00a7c8c42788356a9adad3fbcdf445b8c351ec590923748e269141bd 0.0s done
-#33 naming to docker.io/library/robotics-app:lyrical done
-#33 unpacking to docker.io/library/robotics-app:lyrical 0.1s done
-#33 DONE 0.3s
-
-View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/t08gs76fnxhqq0vszbms407vj
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/fyixs5bwxa7ffhvxe9qtwuhya
 BUILD EXIT 0

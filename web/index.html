@@ -7,6 +7,10 @@
 <!-- Bonus: live gripper bits, cycle counter and pick-and-place state, read
      straight from the Mosquitto broker over MQTT/WebSockets (port 9001). -->
 <script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
+<script type="importmap">
+  { "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                 "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/" } }
+</script>
 <style>
   :root { --bg:#f6f7f9; --card:#fff; --text:#1d2330; --muted:#6b7385; --on:#1f9d55; --off:#c9ced8;
           --warn:#c77d00; --err:#c0392b; --border:#e2e5ea; }
@@ -32,6 +36,12 @@
   #events { max-height:260px; overflow:auto; font:12px/1.5 ui-monospace, monospace; }
   .ev-missed_grasp, .ev-part_lost, .ev-command_rejected { color:var(--err); }
   #conn { font-size:12px; }
+  #view3d { position:relative; height:440px; border-radius:8px; overflow:hidden; }
+  #view3d canvas { display:block; }
+  .labels3d { position:absolute; top:0; left:0; pointer-events:none; }
+  .tag3d { font:11px/1.2 ui-monospace, monospace; color:#fff; background:rgba(20,23,28,.75);
+           padding:1px 5px; border-radius:4px; white-space:nowrap; }
+  #view3d-note { color:var(--muted); font-size:12px; margin-top:6px; }
 </style>
 </head>
 <body>
@@ -39,6 +49,11 @@
   <h1>UR5e pick-and-place - live dashboard</h1>
   <div class="sub">Simulation · TwoGrip TG-200 over MQTT · <span id="conn">connecting...</span></div>
   <div class="grid">
+    <section class="card" style="grid-column:1/-1">
+      <h2>Robot simulation (3D)</h2>
+      <div id="view3d"></div>
+      <div id="view3d-note">waiting for robot/sim/scene ...</div>
+    </section>
     <section class="card">
       <h2>Gripper status (ProcessDataIn)</h2>
       <div id="bits"></div>
@@ -116,5 +131,6 @@
     }
   });
 </script>
+<script type="module" src="robot3d.js"></script>
 </body>
 </html>

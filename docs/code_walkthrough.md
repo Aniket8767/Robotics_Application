@@ -119,6 +119,17 @@ proves this."*
 * `main()`: a custom spin loop that ends when the worker finishes or on Ctrl+C. `shutdown()` sets `stop_event` and
   joins the worker.
 
+## 11b. `robotics_app/sim_view.py` — data for the 3D view in the dashboard
+
+* `arm_frames(q)` takes the 6 joint angles and returns where each joint of the arm is in space, using the same
+  maths as `ur5e_kinematics.py`. The last frame is the robot's flange (`tool0`).
+* `SceneTracker.update()` builds one message for the browser: the arm frames, the grasp point and every box with
+  its state (waiting, being picked, held, placed, rejected or aborted).
+* While the gripper holds a box, the box is drawn at the grasp point, so it moves with the arm. When the gripper
+  lets go, the box stays where it was put down. (The pretend camera would still report the old spot.)
+* `pick_place_node` calls it 15 times a second and publishes the result on `robot/sim/scene`. `web/robot3d.js`
+  in the browser only draws what it receives.
+
 ## 12. `robotics_app/ur5e_arm.py` — sends motions to the simulated UR5e
 
 * Subscribes to `/joint_states` to know the current joints.

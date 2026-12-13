@@ -132,3 +132,19 @@ The layout the node parsed from the IODD, so any client can find bit positions w
  "stamp": 1765600003.1}
 ```
 The same JSON is published on the ROS topic `/pick_place/state` (`std_msgs/String`).
+
+## 9. 3D view data — `robot/sim/scene` (about 15 Hz, not retained)
+
+Published by `pick_place_node` for the dashboard's 3D view (`web/robot3d.js`). All positions are in `base_link`,
+in metres, rounded to 0.1 mm.
+
+```json
+{"frames": [{"p": [0.0, 0.0, 0.0], "x": [-1, 0, 0], "y": [0, -1, 0], "z": [0, 0, 1]}, "... 6 more: one per joint, the last is tool0"],
+ "tcp": [0.401, 0.198, 0.181],
+ "objects": [{"id": "box_1", "p": [0.401, 0.198, 0.181], "state": "held"},
+             {"id": "low_conf_box", "p": [0.45, 0.0, 0.03], "state": "rejected"}]}
+```
+
+* `frames` are computed from the **real** `/joint_states` of the mock UR5e with the same kinematics the arm uses.
+* `state`: `pending | active | held | placed | rejected | aborted`. A box without a position (the NaN "ghost") is left out.
+* The simulated camera keeps reporting a box at its first spot, so the node remembers where a box was put down.

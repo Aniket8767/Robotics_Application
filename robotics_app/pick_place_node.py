@@ -32,13 +32,13 @@ from rclpy.time import Time
 from std_msgs.msg import String
 from tf2_ros import Buffer, TransformException, TransformListener
 
-from .detection import (CheckResult, Detection, FilterConfig, check_reach, parse_detections,
-                        precheck, transform_point)
+from .detection import CheckResult, Detection, FilterConfig, check_reach, parse_detections, precheck, transform_point
 from .gripper_client import MqttGripperClient
 from .mqtt_client import MqttClient
 from .pick_place_logic import Phase, PickPlaceSequencer, SequenceConfig
 from .ros_helpers import python_logger
 from .settings import load_settings
+from .sim_view import SceneTracker
 from .ur5e_arm import Ur5eArm
 
 
@@ -98,6 +98,12 @@ class PickPlaceNode(Node):
                                             on_phase=self._publish_phase,
                                             should_stop=self.stop_event.is_set)
         self.outcomes: dict[str, str] = {}
+
+        # 3D view for the web dashboard: real joint angles + box states on MQTT
+        self.scene = SceneTracker(self.filter_cfg.tcp_offset)
+        self.scene_topic = mqtt_cfg.get("scene_topic", "robot/sim/scene")
+        self._active_object: str | None = None
+        self.create_timer(1.0 / float(cfg.get("scene_rate_hz", 15.0)), self._publish_scene)
         self.worker = threading.Thread(target=self._worker, name="pick_place_worker", daemon=True)
         self.worker.start()
 
@@ -232,11 +238,39 @@ class PickPlaceNode(Node):
         self._publish_phase(Phase.DONE, {"summary": self.outcomes})
 
     def _publish_phase(self, phase: Phase, info: dict) -> None:
+        busy = phase not in (Phase.IDLE, Phase.ABORTED, Phase.DONE)
+        self._active_object = info.get("object") if busy else None
         payload = {"phase": phase.value, **info, "outcomes": dict(self.outcomes), "stamp": time.time()}
         text = json.dumps(payload, default=str)
         try:
             self.state_pub.publish(String(data=text))
             self.mqtt.publish(self.state_topic, text, retain=True)
+        except Exception:
+            pass  # shutting down
+
+    # ------------------------------------------------------------------ #
+    # 3D view
+    # ------------------------------------------------------------------ #
+    def _camera_to_base(self, det: Detection):
+        """Camera position of a box in base_link, or None (no position / no TF yet)."""
+        if det.position is None:
+            return None
+        try:
+            tf = self.tf_buffer.lookup_transform(self.base_frame, det.frame_id, Time())
+        except TransformException:
+            return None
+        tr, rot = tf.transform.translation, tf.transform.rotation
+        return transform_point(det.position, (tr.x, tr.y, tr.z), (rot.x, rot.y, rot.z, rot.w))
+
+    def _publish_scene(self) -> None:
+        q = self.arm.current_joints()
+        if q is None or self.stop_event.is_set():
+            return
+        seen = [(d.obj_id, self._camera_to_base(d)) for d in self._snapshot()]
+        scene = self.scene.update(q, seen, dict(self.outcomes), self._active_object,
+                                  self.gripper.part_gripped())
+        try:
+            self.mqtt.publish(self.scene_topic, json.dumps(scene))
         except Exception:
             pass  # shutting down
 

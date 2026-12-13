@@ -31,8 +31,8 @@ The assessment asked for three things:
 | **MQTT** — **Mosquitto** 2 broker, `paho-mqtt` 2 client | gripper communication |
 | `xml.etree.ElementTree` | IODD parsing |
 | **Docker** (multi-stage) + **Docker Compose** | one-command run |
-| pytest | 68 automated tests + Docker end-to-end checks |
-| HTML + mqtt.js (bonus) | live dashboard |
+| pytest | 74 automated tests + Docker end-to-end checks |
+| HTML + mqtt.js + three.js (bonus) | live dashboard with a 3D view of the robot |
 
 **Why there's no MoveIt 2 or Gazebo:** MoveIt 2 (`ros-lyrical-moveit`) and `ur_simulation_gz` **are available for
 Lyrical**; we checked the apt index. They weren't used for two reasons:
@@ -171,9 +171,10 @@ required signals exist, and stops with a clear error if they don't.
    ```powershell
    docker compose up --build
    ```
-   The first build downloads the ROS 2 Lyrical base images (ros-base + ros-core, about 0.55 GB compressed) and runs the 68 unit tests
+   The first build downloads the ROS 2 Lyrical base images (ros-base + ros-core, about 0.55 GB compressed) and runs the 74 unit tests
    inside the image. **The build fails if any test fails.** The finished image is **1.38 GB**.
-3. Optional: open **http://localhost:8080** for the live dashboard. To keep the container running after the demo so
+3. Optional: open **http://localhost:8080** for the live dashboard, which shows a 3D view of the arm, the gripper and
+   the boxes, driven by the real joint states. To keep the container running after the demo so
    you can watch or experiment:
 
    ```powershell
@@ -248,7 +249,7 @@ python -m venv .venv
 .\.venv\Scripts\python scripts\run_tests.py
 ```
 
-This prints PASS or FAIL for the 15 required scenarios and runs all 68 tests:
+This prints PASS or FAIL for the 15 required scenarios and runs all 74 tests:
 
 | Test file | Covers |
 |---|---|
@@ -330,8 +331,8 @@ robotics_application/
 ├── scripts/entrypoint.sh      broker + dashboard + launch, signal forwarding
 ├── scripts/run_tests.py       PASS/FAIL table
 ├── scripts/e2e_check.py       automated Docker checks (demo / shutdown / edge)
-├── tests/                     68 pytest tests
-├── web/index.html             bonus dashboard
+├── tests/                     74 pytest tests
+├── web/index.html  robot3d.js bonus dashboard + 3D robot view
 └── docs/                      architecture, MQTT topics, code walkthrough, interview prep, Git guide
 ```
 
@@ -344,6 +345,7 @@ robotics_application/
 | `config/settings.yaml` | keeps tunables and the demo scenario out of the code |
 | UR5e files from `ur_description` (copied in the Docker build, not stored in the repo) | official robot model; only `urdf/` and `config/ur5e` are kept, and meshes/RViz are dropped to save space |
 | `web/index.html` | optional bonus dashboard |
+| `web/robot3d.js`, `robotics_app/sim_view.py` | 3D robot view in the dashboard (bonus): the node publishes link frames computed from `/joint_states` on `robot/sim/scene`, the browser draws them with three.js |
 | `requirements.txt`, `.venv` (not committed) | run the unit tests on a laptop without ROS |
 | `scripts/e2e_check.py` | automated end-to-end verification of the Docker run (demo, Ctrl+C, live MQTT edge cases) |
 | `docs/evidence/` | captured logs of those runs, as proof of what was executed |
@@ -368,8 +370,9 @@ robotics_application/
   collisions or physics. The gripper is a software model whose grasp outcomes come from a script.
 * **No collision-aware planning.** Motions are joint-space interpolations to IK solutions in an empty cell. A cell
   with fixtures would need MoveIt 2 (available for Lyrical) or explicit via-points.
-* **No 3D view by default.** RViz and the meshes are left out to keep the image small. Use `ros2 topic echo` /
-  `tf2_echo` or the web dashboard. To add RViz, install `ros-lyrical-rviz2` and keep the `meshes/` folder in the Dockerfile.
+* **The 3D view is simple shapes, not the UR meshes.** It is drawn in the browser (three.js) from the real joint states,
+  so the image stays small. RViz and the meshes are left out. To add RViz, install `ros-lyrical-rviz2` and keep the
+  `meshes/` folder in the Dockerfile.
 * **Detection message is JSON in `std_msgs/String`**, not a typed message (see section 4).
 * **MQTT has no authentication or TLS.** Ports are bound to `127.0.0.1` only. A production setup needs users,
   ACLs and TLS in `mosquitto.conf`.
