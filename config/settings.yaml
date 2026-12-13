@@ -1,0 +1,75 @@
+# One configuration file for all three nodes.
+# Units: metres, seconds, radians. Frames follow ROS conventions (REP 103).
+
+mqtt:
+  host: localhost          # Mosquitto runs in the same container
+  port: 1883
+  topic_prefix: tg200      # gripper topics: tg200/pd/out, tg200/pd/in, tg200/param/...
+  state_topic: robot/pick_place/state
+
+iodd_file: ""              # empty = <package>/iodd/TwoGrip-TG200-IODD1.1.xml
+
+# ---------------------------------------------------------------------------
+# Gripper node (SIMULATED TwoGrip TG-200)
+# ---------------------------------------------------------------------------
+gripper:
+  update_rate_hz: 50       # how often finger travel is simulated / status checked
+  heartbeat_s: 1.0         # status is re-published at least this often
+  open_time_s: 0.8         # full open travel time
+  close_time_s: 1.2        # full close travel time
+  part_width_position: 0.35  # finger opening (0 closed .. 1 open) where a part stops them
+  simulation:
+    default_part_present: true
+    # Outcome of each close in order: true = a part is between the fingers.
+    # Demo: box_1 grips first time; box_2 misses once, then grips (retry works);
+    # box_3 misses twice (retry also fails -> safe abort).
+    grasp_script: [true, false, true, false, false]
+
+# ---------------------------------------------------------------------------
+# Vision node (SIMULATED overhead camera)
+# ---------------------------------------------------------------------------
+vision:
+  camera_frame: camera_link
+  parent_frame: world
+  # Camera 1 m above the table, looking straight down (roll = 180 deg).
+  camera_pose: {x: 0.45, y: 0.0, z: 1.0, roll: 3.141592653589793, pitch: 0.0, yaw: 0.0}
+  publish_rate_hz: 2.0
+  noise_std_m: 0.002       # +-2 mm measurement noise
+  random_seed: 7
+  # Positions are in the CAMERA frame (x right, y down in image, z = depth).
+  objects:
+    - {id: box_1,        class: box, position_camera: [-0.05, -0.20, 0.97], confidence: 0.96, valid: true}
+    - {id: low_conf_box, class: box, position_camera: [ 0.00,  0.00, 0.97], confidence: 0.35, valid: true}
+    - {id: ghost,        class: box, position_camera: [.nan, .nan, .nan],   confidence: 0.90, valid: true}
+    - {id: far_box,      class: box, position_camera: [ 0.85, -0.50, 0.97], confidence: 0.93, valid: true}
+    - {id: box_2,        class: box, position_camera: [ 0.05,  0.15, 0.97], confidence: 0.91, valid: true}
+    - {id: box_3,        class: box, position_camera: [-0.10,  0.30, 0.97], confidence: 0.89, valid: true}
+
+# ---------------------------------------------------------------------------
+# Pick-and-place orchestrator
+# ---------------------------------------------------------------------------
+pick_place:
+  base_frame: base_link
+  trajectory_action: /joint_trajectory_controller/follow_joint_trajectory
+  # Detection filter
+  min_confidence: 0.7
+  table_z_min: -0.05
+  table_z_max: 0.40
+  min_radius: 0.20
+  max_reach: 0.80
+  # Motion
+  home_joints: [0.0, -1.5708, 1.5708, -1.5708, -1.5708, 0.0]
+  place_position: [0.15, 0.45, 0.05]
+  tcp_offset: 0.15
+  approach_height: 0.10
+  lift_height: 0.20
+  max_joint_speed: 1.0     # rad/s, used to time each trajectory
+  min_move_time_s: 1.0
+  # Sequence
+  max_attempts: 2          # 1 try + 1 retry after a missed grasp
+  gripper_timeout_s: 5.0
+  startup_timeout_s: 90.0
+  gripping_force: 60       # written to GrippingForce (index 64) at startup
+  demo_write_read_only: true  # also try to write CycleCounter once to show it is rejected
+  exit_when_done: true     # stop everything after the demo (EXIT_WHEN_DONE env overrides)
+  idle_exit_s: 4.0
