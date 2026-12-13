@@ -1,21 +1,245 @@
+ Image robotics-app:lyrical Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 714B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 3.50kB done
+#2 DONE 0.0s
+
+#3 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#3 DONE 1.0s
+
+#4 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#4 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
+#4 CACHED
+
+#5 [internal] load metadata for docker.io/library/ros:lyrical-ros-core
+#5 ...
+
+#6 [internal] load metadata for docker.io/library/ros:lyrical-ros-base
+#6 DONE 0.8s
+
+#5 [internal] load metadata for docker.io/library/ros:lyrical-ros-core
+#5 DONE 0.8s
+
+#7 [internal] load .dockerignore
+#7 transferring context: 118B done
+#7 DONE 0.0s
+
+#8 [runtime 1/7] FROM docker.io/library/ros:lyrical-ros-core@sha256:db1376a2739e7a7b40434c38e57398842c10f7a4d88b3098ea5ac879d592b436
+#8 resolve docker.io/library/ros:lyrical-ros-core@sha256:db1376a2739e7a7b40434c38e57398842c10f7a4d88b3098ea5ac879d592b436 0.0s done
+#8 DONE 0.0s
+
+#9 [build  1/12] FROM docker.io/library/ros:lyrical-ros-base@sha256:2c189bf7c3778598c7e3146caaad8a5bef6c68a35994656ba1374248e8bab65f
+#9 resolve docker.io/library/ros:lyrical-ros-base@sha256:2c189bf7c3778598c7e3146caaad8a5bef6c68a35994656ba1374248e8bab65f 0.0s done
+#9 DONE 0.0s
+
+#10 [internal] load build context
+#10 transferring context: 7.41kB done
+#10 DONE 0.0s
+
+#11 [build  7/12] COPY robotics_app robotics_app
+#11 CACHED
+
+#12 [build  3/12] RUN apt-get update  && apt-get download ros-lyrical-ur-description  && dpkg-deb -x ros-lyrical-ur-description_*.deb /tmp/ur/root  && U=/tmp/ur/root/opt/ros/lyrical/share/ur_description  && rm -rf "$U/meshes" "$U/rviz" "$U/launch" "$U/test"  && find "$U/config" -mindepth 1 -maxdepth 1 -type d ! -name ur5e -exec rm -rf {} +  && rm -rf /tmp/ur/root/usr /var/lib/apt/lists/*
+#12 CACHED
+
+#13 [build  5/12] COPY package.xml setup.py setup.cfg ./
+#13 CACHED
+
+#14 [build  9/12] COPY config config
+#14 CACHED
+
+#15 [build  4/12] WORKDIR /app/src/robotics_app
+#15 CACHED
+
+#16 [build  6/12] COPY resource resource
+#16 CACHED
+
+#17 [build  8/12] COPY launch launch
+#17 CACHED
+
+#18 [build  2/12] WORKDIR /tmp/ur
+#18 CACHED
+
+#19 [build 10/12] COPY iodd iodd
+#19 CACHED
+
+#20 [build 11/12] COPY web web
+#20 DONE 0.0s
+
+#21 [build 12/12] RUN source /opt/ros/lyrical/setup.bash  && cd /app && colcon build --install-base /app/install --event-handlers console_direct-  && rm -rf /app/build /app/log
+#21 0.819 Starting >>> robotics_app
+#21 1.992 Finished <<< robotics_app [1.17s]
+#21 2.007 
+#21 2.007 Summary: 1 package finished [1.31s]
+#21 DONE 2.1s
+
+#22 [runtime 2/7] RUN apt-get update  && apt-get install -y --no-install-recommends       ros-lyrical-xacro       ros-lyrical-robot-state-publisher       ros-lyrical-controller-manager       ros-lyrical-joint-state-broadcaster       ros-lyrical-joint-trajectory-controller       ros-lyrical-tf2-ros       ros-lyrical-control-msgs       python3-paho-mqtt python3-yaml python3-numpy       mosquitto mosquitto-clients tini  && rm -rf /var/lib/apt/lists/*
+#22 CACHED
+
+#23 [runtime 3/7] COPY --from=build /tmp/ur/root/opt/ros/lyrical /opt/ros/lyrical
+#23 CACHED
+
+#24 [runtime 4/7] COPY --from=build /app/install /app/install
+#24 DONE 0.1s
+
+#25 [test 1/4] RUN apt-get update  && apt-get install -y --no-install-recommends python3-pytest python3-paho-mqtt python3-yaml python3-numpy  && rm -rf /var/lib/apt/lists/*
+#25 0.976 Get:1 http://archive.ubuntu.com/ubuntu resolute InRelease [136 kB]
+#25 0.987 Get:2 http://packages.ros.org/ros2/ubuntu resolute InRelease [4679 B]
+#25 1.518 Get:3 http://security.ubuntu.com/ubuntu resolute-security InRelease [137 kB]
+#25 1.564 Get:4 http://packages.ros.org/ros2/ubuntu resolute/main Sources [769 kB]
+#25 1.582 Get:5 http://archive.ubuntu.com/ubuntu resolute-updates InRelease [137 kB]
+#25 1.945 Get:6 http://archive.ubuntu.com/ubuntu resolute-backports InRelease [137 kB]
+#25 2.195 Get:7 http://archive.ubuntu.com/ubuntu resolute/universe amd64 Packages [20.1 MB]
+#25 2.594 Get:8 http://security.ubuntu.com/ubuntu resolute-security/multiverse amd64 Packages [35.0 kB]
+#25 2.916 Get:9 http://security.ubuntu.com/ubuntu resolute-security/main amd64 Packages [1052 kB]
+#25 5.715 Get:10 http://packages.ros.org/ros2/ubuntu resolute/main amd64 Packages [718 kB]
+#25 6.692 Get:11 http://security.ubuntu.com/ubuntu resolute-security/restricted amd64 Packages [840 kB]
+#25 9.027 Get:12 http://security.ubuntu.com/ubuntu resolute-security/universe amd64 Packages [760 kB]
+#25 10.87 Get:13 http://archive.ubuntu.com/ubuntu resolute/multiverse amd64 Packages [352 kB]
+#25 10.92 Get:14 http://archive.ubuntu.com/ubuntu resolute/main amd64 Packages [1874 kB]
+#25 11.83 Get:15 http://archive.ubuntu.com/ubuntu resolute/restricted amd64 Packages [189 kB]
+#25 11.84 Get:16 http://archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64 Packages [21.6 kB]
+#25 11.84 Get:17 http://archive.ubuntu.com/ubuntu resolute-updates/universe amd64 Packages [602 kB]
+#25 11.99 Get:18 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 Packages [1222 kB]
+#25 12.36 Get:19 http://archive.ubuntu.com/ubuntu resolute-updates/restricted amd64 Packages [873 kB]
+#25 12.73 Get:20 http://archive.ubuntu.com/ubuntu resolute-backports/universe amd64 Packages [3308 B]
+#25 17.38 Fetched 30.0 MB in 17s (1762 kB/s)
+#25 17.38 Reading package lists...
+#25 18.21 Reading package lists...
+#25 19.04 Building dependency tree...
+#25 19.26 Reading state information...
+#25 19.33 python3-pytest is already the newest version (9.0.2-4).
+#25 19.33 python3-pytest set to manually installed.
+#25 19.33 python3-yaml is already the newest version (6.0.3-1build1).
+#25 19.33 python3-yaml set to manually installed.
+#25 19.33 python3-numpy is already the newest version (1:2.3.5+ds-3ubuntu1).
+#25 19.33 python3-numpy set to manually installed.
+#25 19.33 Solving dependencies...
+#25 19.59 The following NEW packages will be installed:
+#25 19.59   python3-paho-mqtt
+#25 20.68 0 upgraded, 1 newly installed, 0 to remove and 262 not upgraded.
+#25 20.68 Need to get 58.4 kB of archives.
+#25 20.68 After this operation, 325 kB of additional disk space will be used.
+#25 20.68 Get:1 http://archive.ubuntu.com/ubuntu resolute/universe amd64 python3-paho-mqtt all 2.1.0-1 [58.4 kB]
+#25 21.17 debconf: unable to initialize frontend: Dialog
+#25 21.17 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#25 21.17 debconf: falling back to frontend: Readline
+#25 21.19 debconf: unable to initialize frontend: Readline
+#25 21.19 debconf: (This frontend requires a controlling tty.)
+#25 21.19 debconf: falling back to frontend: Teletype
+#25 21.20 debconf: unable to initialize frontend: Teletype
+#25 21.20 debconf: (This frontend requires a controlling tty.)
+#25 21.20 debconf: falling back to frontend: Noninteractive
+#25 22.10 Fetched 58.4 kB in 1s (44.5 kB/s)
+#25 22.13 Selecting previously unselected package python3-paho-mqtt.
+#25 22.13 (Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 46569 files and directories currently installed.)
+#25 22.18 Preparing to unpack .../python3-paho-mqtt_2.1.0-1_all.deb ...
+#25 22.18 Unpacking python3-paho-mqtt (2.1.0-1) ...
+#25 22.25 Setting up python3-paho-mqtt (2.1.0-1) ...
+#25 DONE 22.5s
+
+#26 [test 2/4] COPY tests tests
+#26 DONE 0.1s
+
+#27 [test 3/4] COPY scripts/run_tests.py scripts/e2e_check.py scripts/
+#27 DONE 0.1s
+
+#28 [test 4/4] RUN python3 scripts/run_tests.py > /tmp/test-report.txt 2>&1; status=$?; cat /tmp/test-report.txt; exit $status
+#28 2.597 .................................................................        [100%]
+#28 2.597 65 passed in 1.93s
+#28 2.597 
+#28 2.597 ========================================================================
+#28 2.597  REQUIRED TEST SCENARIOS
+#28 2.597 ========================================================================
+#28 2.597  PASS  1. Successful object detection  (2 tests)
+#28 2.597  PASS  2. Low-confidence detection  (1 test)
+#28 2.597  PASS  3. Invalid object position  (3 tests)
+#28 2.597  PASS  4. Object outside robot reach  (2 tests)
+#28 2.597  PASS  5. Successful gripping  (2 tests)
+#28 2.597  PASS  6. Missed grasp  (5 tests)
+#28 2.597  PASS  7. Retry after missed grasp  (1 test)
+#28 2.597  PASS  8. Retry failure and safe abort  (2 tests)
+#28 2.597  PASS  9. Simultaneous Open and Close  (3 tests)
+#28 2.597  PASS  10. Gripper opening delay  (1 test)
+#28 2.597  PASS  11. Gripper closing delay  (1 test)
+#28 2.597  PASS  12. Updating GrippingForce  (2 tests)
+#28 2.597  PASS  13. Modifying CycleCounter (ro)  (2 tests)
+#28 2.597  PASS  14. Complete pick-and-place cycle  (2 tests)
+#28 2.597  PASS  15. Clean shutdown  (3 tests)
+#28 2.597 ------------------------------------------------------------------------
+#28 2.597  All unit tests: 65/65 passed
+#28 2.597 ========================================================================
+#28 DONE 2.7s
+
+#29 [runtime 5/7] COPY --from=test /tmp/test-report.txt /app/test-report.txt
+#29 DONE 0.4s
+
+#30 [runtime 6/7] COPY scripts/entrypoint.sh /app/entrypoint.sh
+#30 DONE 0.4s
+
+#31 [runtime 7/7] RUN sed -i 's/\r$//' /app/entrypoint.sh && chmod +x /app/entrypoint.sh
+#31 DONE 0.9s
+
+#32 exporting to image
+#32 exporting layers
+#32 exporting layers 0.3s done
+#32 exporting manifest sha256:47fe677ea935ceed08d740ca5291cebdba07549c3376c9d2998e142e197ca1b5 0.0s done
+#32 exporting config sha256:5ae7178b80005414b32da5fd76e6436285442b4b2c7362f7e0a77be84ddc716b 0.0s done
+#32 exporting attestation manifest sha256:581d23c842f6212e622faba40fd77f311b707542795b590aa2d0b623b0662197
+#32 exporting attestation manifest sha256:581d23c842f6212e622faba40fd77f311b707542795b590aa2d0b623b0662197 0.3s done
+#32 exporting manifest list sha256:ae8be062a885b647bb57a6aa4f7283fc76705f8b19b7ee209ba3bf66f7b7dcf7
+#32 exporting manifest list sha256:ae8be062a885b647bb57a6aa4f7283fc76705f8b19b7ee209ba3bf66f7b7dcf7 0.3s done
+#32 naming to docker.io/library/robotics-app:lyrical
+#32 naming to docker.io/library/robotics-app:lyrical 0.0s done
+#32 unpacking to docker.io/library/robotics-app:lyrical
+#32 unpacking to docker.io/library/robotics-app:lyrical 0.7s done
+#32 DONE 1.9s
+
+#33 resolving provenance for metadata file
+#33 DONE 0.0s
+ Image robotics-app:lyrical Built 
  Container robotics_app Recreate 
  Container robotics_app Recreated 
 Attaching to robotics_app
  Container robotics_app Starting 
  Container robotics_app Started 
+robotics_app  | 1797134701: New connection from 127.0.0.1:51746 on port 1883.
+robotics_app  | 1797134701: Client <unknown> closed its connection.
 robotics_app  | [entrypoint] Mosquitto running (MQTT :1883, WebSockets :9001)
 robotics_app  | [entrypoint] Dashboard: http://localhost:8080
-robotics_app  | 1797134293: New connection from 127.0.0.1:55146 on port 1883.
-robotics_app  | 1797134293: Client <unknown> closed its connection.
-robotics_app  | [INFO] [launch]: All log files can be found below /root/.ros/log/2026-12-13-03-58-13-617002-bb0397f7d35d-28
+robotics_app  | [INFO] [launch]: All log files can be found below /root/.ros/log/2026-12-13-04-05-02-013057-31802ec7d35f-30
 robotics_app  | [INFO] [launch]: Default logging verbosity is set to INFO
-robotics_app  | [INFO] [gripper_iodd_node-5]: process started with pid [38]
-robotics_app  | [INFO] [vision_publisher_node-6]: process started with pid [39]
-robotics_app  | [INFO] [pick_place_node-7]: process started with pid [40]
-robotics_app  | [INFO] [robot_state_publisher-1]: process started with pid [34]
-robotics_app  | [INFO] [ros2_control_node-2]: process started with pid [35]
-robotics_app  | [INFO] [spawner-3]: process started with pid [36]
-robotics_app  | [INFO] [spawner-4]: process started with pid [37]
+robotics_app  | [INFO] [gripper_iodd_node-5]: process started with pid [40]
+robotics_app  | [INFO] [vision_publisher_node-6]: process started with pid [41]
+robotics_app  | [INFO] [pick_place_node-7]: process started with pid [42]
+robotics_app  | [INFO] [robot_state_publisher-1]: process started with pid [36]
+robotics_app  | [INFO] [ros2_control_node-2]: process started with pid [37]
+robotics_app  | [INFO] [spawner-3]: process started with pid [38]
+robotics_app  | [INFO] [spawner-4]: process started with pid [39]
 robotics_app  | [robot_state_publisher-1] [INFO] [robot_state_publisher]: Robot initialized
 robotics_app  | [ros2_control_node-2] [INFO] [controller_manager]: Using Steady (Monotonic) clock for triggering controller manager cycles.
 robotics_app  | [ros2_control_node-2] [INFO] [controller_manager]: Subscribing to '/robot_description' topic for robot description.
@@ -96,19 +320,15 @@ robotics_app  | [gripper_iodd_node-5] [INFO] [gripper_iodd_node]:   Parameter Cy
 
 robotics_app  | [gripper_iodd_node-5] [WARN] [gripper_iodd_node]: Gripper is SIMULATED - no IO-Link hardware is connected
 
-robotics_app  | 1797134294: New connection from 127.0.0.1:52297 on port 1883.
-robotics_app  | 1797134294: New client connected from 127.0.0.1:52297 as tg200_gripper_node (p2, c1, k30).
+robotics_app  | [spawner-3] [INFO] [spawner_joint_state_broadcaster]: waiting for service /controller_manager/list_controllers to become available...
+robotics_app  | 1797134702: New connection from 127.0.0.1:54083 on port 1883.
+robotics_app  | 1797134702: New client connected from 127.0.0.1:54083 as tg200_gripper_node (p2, c1, k30).
 robotics_app  | [gripper_iodd_node-5] [INFO] [gripper_iodd_node]: Connected to MQTT broker localhost:1883
 
 robotics_app  | [gripper_iodd_node-5] [INFO] [gripper_iodd_node]: Gripper bridge ready on MQTT prefix 'tg200/'
 
-robotics_app  | [spawner-3] [INFO] [spawner_joint_state_broadcaster]: waiting for service /controller_manager/list_controllers to become available...
 robotics_app  | [ros2_control_node-2] [INFO] [controller_manager]: Loading controller : 'joint_state_broadcaster' of type 'joint_state_broadcaster/JointStateBroadcaster'
 robotics_app  | [ros2_control_node-2] [INFO] [controller_manager]: Loading controller 'joint_state_broadcaster'
-robotics_app  | [vision_publisher_node-6] [WARN] [vision_publisher_node]: Camera is SIMULATED - detections come from config/settings.yaml
-
-robotics_app  | [vision_publisher_node-6] [INFO] [vision_publisher_node]: Publishing 6 simulated objects in frame 'camera_link'
-
 robotics_app  | [spawner-3] [INFO] [spawner_joint_state_broadcaster]: Loaded joint_state_broadcaster
 robotics_app  | [ros2_control_node-2] [INFO] [controller_manager]: Configuring controller: 'joint_state_broadcaster'
 robotics_app  | [ros2_control_node-2] [INFO] [joint_state_broadcaster]: 'joints' or 'interfaces' parameter is empty. Will try to publish all available state interfaces of the URDF joints.
@@ -116,12 +336,16 @@ robotics_app  | [ros2_control_node-2] [INFO] [controller_manager]: Activating co
 robotics_app  | [ros2_control_node-2] [INFO] [controller_manager]: Requested controller switch from non-realtime loop
 robotics_app  | [ros2_control_node-2] [INFO] [controller_manager]: Successfully switched controllers!
 robotics_app  | [spawner-3] [INFO] [spawner_joint_state_broadcaster]: Configured and activated joint_state_broadcaster
+robotics_app  | [vision_publisher_node-6] [WARN] [vision_publisher_node]: Camera is SIMULATED - detections come from config/settings.yaml
+
+robotics_app  | [vision_publisher_node-6] [INFO] [vision_publisher_node]: Publishing 6 simulated objects in frame 'camera_link'
+
 robotics_app  | [spawner-4] [INFO] [spawner_joint_trajectory_controller]: waiting for service /controller_manager/list_controllers to become available...
-robotics_app  | 1797134294: New connection from 127.0.0.1:60119 on port 1883.
-robotics_app  | 1797134294: New client connected from 127.0.0.1:60119 as pick_place_node (p2, c1, k30).
+robotics_app  | 1797134703: New connection from 127.0.0.1:38061 on port 1883.
+robotics_app  | 1797134703: New client connected from 127.0.0.1:38061 as pick_place_node (p2, c1, k30).
 robotics_app  | [pick_place_node-7] [INFO] [pick_place_node]: Connected to MQTT broker localhost:1883
 
-robotics_app  | [INFO] [spawner-3]: process has finished cleanly [pid 36]
+robotics_app  | [INFO] [spawner-3]: process has finished cleanly [pid 38]
 robotics_app  | [pick_place_node-7] [INFO] [pick_place_node]: Waiting for UR5e controller, joint states, gripper status and TF ...
 
 robotics_app  | [spawner-4] [INFO] [spawner_joint_trajectory_controller]: Setting controller param "params_file" to "['/app/install/robotics_app/share/robotics_app/config/controllers.yaml']" for joint_trajectory_controller
@@ -140,7 +364,7 @@ robotics_app  | [ros2_control_node-2] [INFO] [controller_manager]: Activating co
 robotics_app  | [ros2_control_node-2] [INFO] [controller_manager]: Requested controller switch from non-realtime loop
 robotics_app  | [ros2_control_node-2] [INFO] [controller_manager]: Successfully switched controllers!
 robotics_app  | [spawner-4] [INFO] [spawner_joint_trajectory_controller]: Configured and activated joint_trajectory_controller
-robotics_app  | [INFO] [spawner-4]: process has finished cleanly [pid 37]
+robotics_app  | [INFO] [spawner-4]: process has finished cleanly [pid 39]
 robotics_app  | [pick_place_node-7] [INFO] [pick_place_node]: All systems ready - starting pick-and-place
 
 robotics_app  | [gripper_iodd_node-5] [INFO] [gripper_iodd_node]: Parameter GrippingForce (index 64) set to 60
@@ -158,7 +382,7 @@ robotics_app  | [pick_place_node-7] [INFO] [pick_place_node]: [box_1 | attempt 0
 robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Received new action goal
 robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Accepted new action goal
 robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Goal reached, success!
-robotics_app  | [gripper_iodd_node-5] [INFO] [gripper_iodd_node]: Command seq 134294786: {'CmdClose': 0, 'CmdOpen': 1}
+robotics_app  | [gripper_iodd_node-5] [INFO] [gripper_iodd_node]: Command seq 134703149: {'CmdClose': 0, 'CmdOpen': 1}
 
 robotics_app  | [pick_place_node-7] [INFO] [pick_place_node]: [box_1 | attempt 1] -> PRE_GRASP
 
@@ -172,7 +396,7 @@ robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Acce
 robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Goal reached, success!
 robotics_app  | [pick_place_node-7] [INFO] [pick_place_node]: [box_1 | attempt 1] -> CLOSE
 
-robotics_app  | [gripper_iodd_node-5] [INFO] [gripper_iodd_node]: Command seq 134294787: {'CmdClose': 1, 'CmdOpen': 0}
+robotics_app  | [gripper_iodd_node-5] [INFO] [gripper_iodd_node]: Command seq 134703150: {'CmdClose': 1, 'CmdOpen': 0}
 
 robotics_app  | [pick_place_node-7] [INFO] [pick_place_node]: [box_1 | attempt 1] -> VERIFY_GRIP
 
@@ -191,7 +415,7 @@ robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Acce
 robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Goal reached, success!
 robotics_app  | [pick_place_node-7] [INFO] [pick_place_node]: [box_1 | attempt 1] -> OPEN
 
-robotics_app  | [gripper_iodd_node-5] [INFO] [gripper_iodd_node]: Command seq 134294788: {'CmdClose': 0, 'CmdOpen': 1}
+robotics_app  | [gripper_iodd_node-5] [INFO] [gripper_iodd_node]: Command seq 134703151: {'CmdClose': 0, 'CmdOpen': 1}
 
 robotics_app  | [pick_place_node-7] [INFO] [pick_place_node]: [box_1 | attempt 1] -> RETREAT
 
@@ -220,7 +444,7 @@ robotics_app  | [pick_place_node-7] [INFO] [pick_place_node]: [box_2 | attempt 0
 robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Received new action goal
 robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Accepted new action goal
 robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Goal reached, success!
-robotics_app  | [gripper_iodd_node-5] [INFO] [gripper_iodd_node]: Command seq 134294789: {'CmdClose': 0, 'CmdOpen': 1}
+robotics_app  | [gripper_iodd_node-5] [INFO] [gripper_iodd_node]: Command seq 134703152: {'CmdClose': 0, 'CmdOpen': 1}
 
 robotics_app  | [pick_place_node-7] [INFO] [pick_place_node]: [box_2 | attempt 1] -> PRE_GRASP
 
@@ -234,7 +458,7 @@ robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Acce
 robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Goal reached, success!
 robotics_app  | [pick_place_node-7] [INFO] [pick_place_node]: [box_2 | attempt 1] -> CLOSE
 
-robotics_app  | [gripper_iodd_node-5] [INFO] [gripper_iodd_node]: Command seq 134294790: {'CmdClose': 1, 'CmdOpen': 0}
+robotics_app  | [gripper_iodd_node-5] [INFO] [gripper_iodd_node]: Command seq 134703153: {'CmdClose': 1, 'CmdOpen': 0}
 
 robotics_app  | [pick_place_node-7] [INFO] [pick_place_node]: [box_2 | attempt 1] -> VERIFY_GRIP
 
@@ -242,7 +466,7 @@ robotics_app  | [pick_place_node-7] [ERROR] [pick_place_node]: MISSED GRASP on b
 
 robotics_app  | [pick_place_node-7] [INFO] [pick_place_node]: [box_2 | attempt 1] -> RECOVER
 
-robotics_app  | [gripper_iodd_node-5] [INFO] [gripper_iodd_node]: Command seq 134294791: {'CmdClose': 0, 'CmdOpen': 1}
+robotics_app  | [gripper_iodd_node-5] [INFO] [gripper_iodd_node]: Command seq 134703154: {'CmdClose': 0, 'CmdOpen': 1}
 
 robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Received new action goal
 robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Accepted new action goal
@@ -261,7 +485,7 @@ robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Acce
 robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Goal reached, success!
 robotics_app  | [pick_place_node-7] [INFO] [pick_place_node]: [box_2 | attempt 2] -> CLOSE
 
-robotics_app  | [gripper_iodd_node-5] [INFO] [gripper_iodd_node]: Command seq 134294792: {'CmdClose': 1, 'CmdOpen': 0}
+robotics_app  | [gripper_iodd_node-5] [INFO] [gripper_iodd_node]: Command seq 134703155: {'CmdClose': 1, 'CmdOpen': 0}
 
 robotics_app  | [pick_place_node-7] [INFO] [pick_place_node]: [box_2 | attempt 2] -> VERIFY_GRIP
 
@@ -280,7 +504,7 @@ robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Acce
 robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Goal reached, success!
 robotics_app  | [pick_place_node-7] [INFO] [pick_place_node]: [box_2 | attempt 2] -> OPEN
 
-robotics_app  | [gripper_iodd_node-5] [INFO] [gripper_iodd_node]: Command seq 134294793: {'CmdClose': 0, 'CmdOpen': 1}
+robotics_app  | [gripper_iodd_node-5] [INFO] [gripper_iodd_node]: Command seq 134703156: {'CmdClose': 0, 'CmdOpen': 1}
 
 robotics_app  | [pick_place_node-7] [INFO] [pick_place_node]: [box_2 | attempt 2] -> RETREAT
 
@@ -296,14 +520,14 @@ robotics_app  | [pick_place_node-7] [INFO] [pick_place_node]: [box_2 | attempt 2
 
 robotics_app  | [pick_place_node-7] [INFO] [pick_place_node]: object box_2 placed successfully (attempt 2)
 
-robotics_app  | [pick_place_node-7] [INFO] [pick_place_node]: Detection 'box_3' accepted (confidence 0.89) at base_link (0.347, -0.302, 0.033)
+robotics_app  | [pick_place_node-7] [INFO] [pick_place_node]: Detection 'box_3' accepted (confidence 0.89) at base_link (0.351, -0.296, 0.031)
 
 robotics_app  | [pick_place_node-7] [INFO] [pick_place_node]: [box_3 | attempt 0] -> HOME
 
 robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Received new action goal
 robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Accepted new action goal
 robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Goal reached, success!
-robotics_app  | [gripper_iodd_node-5] [INFO] [gripper_iodd_node]: Command seq 134294794: {'CmdClose': 0, 'CmdOpen': 1}
+robotics_app  | [gripper_iodd_node-5] [INFO] [gripper_iodd_node]: Command seq 134703157: {'CmdClose': 0, 'CmdOpen': 1}
 
 robotics_app  | [pick_place_node-7] [INFO] [pick_place_node]: [box_3 | attempt 1] -> PRE_GRASP
 
@@ -317,7 +541,7 @@ robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Acce
 robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Goal reached, success!
 robotics_app  | [pick_place_node-7] [INFO] [pick_place_node]: [box_3 | attempt 1] -> CLOSE
 
-robotics_app  | [gripper_iodd_node-5] [INFO] [gripper_iodd_node]: Command seq 134294795: {'CmdClose': 1, 'CmdOpen': 0}
+robotics_app  | [gripper_iodd_node-5] [INFO] [gripper_iodd_node]: Command seq 134703158: {'CmdClose': 1, 'CmdOpen': 0}
 
 robotics_app  | [pick_place_node-7] [INFO] [pick_place_node]: [box_3 | attempt 1] -> VERIFY_GRIP
 
@@ -325,7 +549,7 @@ robotics_app  | [pick_place_node-7] [ERROR] [pick_place_node]: MISSED GRASP on b
 
 robotics_app  | [pick_place_node-7] [INFO] [pick_place_node]: [box_3 | attempt 1] -> RECOVER
 
-robotics_app  | [gripper_iodd_node-5] [INFO] [gripper_iodd_node]: Command seq 134294796: {'CmdClose': 0, 'CmdOpen': 1}
+robotics_app  | [gripper_iodd_node-5] [INFO] [gripper_iodd_node]: Command seq 134703159: {'CmdClose': 0, 'CmdOpen': 1}
 
 robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Received new action goal
 robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Accepted new action goal
@@ -344,7 +568,7 @@ robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Acce
 robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Goal reached, success!
 robotics_app  | [pick_place_node-7] [INFO] [pick_place_node]: [box_3 | attempt 2] -> CLOSE
 
-robotics_app  | [gripper_iodd_node-5] [INFO] [gripper_iodd_node]: Command seq 134294797: {'CmdClose': 1, 'CmdOpen': 0}
+robotics_app  | [gripper_iodd_node-5] [INFO] [gripper_iodd_node]: Command seq 134703160: {'CmdClose': 1, 'CmdOpen': 0}
 
 robotics_app  | [pick_place_node-7] [INFO] [pick_place_node]: [box_3 | attempt 2] -> VERIFY_GRIP
 
@@ -352,7 +576,7 @@ robotics_app  | [pick_place_node-7] [ERROR] [pick_place_node]: MISSED GRASP on b
 
 robotics_app  | [pick_place_node-7] [INFO] [pick_place_node]: [box_3 | attempt 2] -> RECOVER
 
-robotics_app  | [gripper_iodd_node-5] [INFO] [gripper_iodd_node]: Command seq 134294798: {'CmdClose': 0, 'CmdOpen': 1}
+robotics_app  | [gripper_iodd_node-5] [INFO] [gripper_iodd_node]: Command seq 134703161: {'CmdClose': 0, 'CmdOpen': 1}
 
 robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Received new action goal
 robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Accepted new action goal
@@ -361,7 +585,7 @@ robotics_app  | [pick_place_node-7] [INFO] [pick_place_node]: [box_3 | attempt 2
 
 robotics_app  | [pick_place_node-7] [ERROR] [pick_place_node]: ABORT box_3: missed grasp - giving up after 2 attempts
 
-robotics_app  | [gripper_iodd_node-5] [INFO] [gripper_iodd_node]: Command seq 134294799: {'CmdClose': 0, 'CmdOpen': 1}
+robotics_app  | [gripper_iodd_node-5] [INFO] [gripper_iodd_node]: Command seq 134703162: {'CmdClose': 0, 'CmdOpen': 1}
 
 robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Received new action goal
 robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Accepted new action goal
@@ -386,15 +610,15 @@ robotics_app  | [pick_place_node-7]  box_2          PLACED (attempts: 2)
 
 robotics_app  | [pick_place_node-7]  box_3          ABORTED - missed grasp - giving up after 2 attempts
 
+robotics_app  | 1797134754: Client pick_place_node disconnected.
 robotics_app  | [pick_place_node-7]  Gripper CycleCounter: 5   GrippingForce: 60
 
 robotics_app  | [pick_place_node-7] ================================================================
 
-robotics_app  | 1797134345: Client pick_place_node disconnected.
-robotics_app  | [INFO] [pick_place_node-7]: process has finished cleanly [pid 40]
+robotics_app  | [INFO] [pick_place_node-7]: process has finished cleanly [pid 42]
 robotics_app  | [INFO] [vision_publisher_node-6]: sending signal 'SIGINT' to process[vision_publisher_node-6]
 robotics_app  | [INFO] [gripper_iodd_node-5]: sending signal 'SIGINT' to process[gripper_iodd_node-5]
-robotics_app  | 1797134345: Client tg200_gripper_node disconnected.
+robotics_app  | 1797134754: Client tg200_gripper_node disconnected.
 robotics_app  | [INFO] [ros2_control_node-2]: sending signal 'SIGINT' to process[ros2_control_node-2]
 robotics_app  | [INFO] [robot_state_publisher-1]: sending signal 'SIGINT' to process[robot_state_publisher-1]
 robotics_app  | [ros2_control_node-2] [INFO] [rclcpp]: signal_handler(signum=2)
@@ -414,10 +638,10 @@ robotics_app  | [ros2_control_node-2] [INFO] [controller_manager.pal_statistics]
 robotics_app  | [ros2_control_node-2] [INFO] [controller_manager.pal_statistics]: publish_async_failures_ 0
 robotics_app  | [ros2_control_node-2] [INFO] [controller_manager.pal_statistics]: Async messages lost 0
 robotics_app  | [ros2_control_node-2] [INFO] [controller_manager.pal_statistics]: publish_async_failures_ 0
-robotics_app  | [INFO] [robot_state_publisher-1]: process has finished cleanly [pid 34]
-robotics_app  | [INFO] [ros2_control_node-2]: process has finished cleanly [pid 35]
-robotics_app  | [INFO] [vision_publisher_node-6]: process has finished cleanly [pid 39]
-robotics_app  | [INFO] [gripper_iodd_node-5]: process has finished cleanly [pid 38]
+robotics_app  | [INFO] [robot_state_publisher-1]: process has finished cleanly [pid 36]
+robotics_app  | [INFO] [ros2_control_node-2]: process has finished cleanly [pid 37]
+robotics_app  | [INFO] [vision_publisher_node-6]: process has finished cleanly [pid 41]
+robotics_app  | [INFO] [gripper_iodd_node-5]: process has finished cleanly [pid 40]
 robotics_app  | [entrypoint] finished (exit code 0)
 
 robotics_app exited with code 0

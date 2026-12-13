@@ -15,6 +15,7 @@ Only the Python standard library is used, so it runs with any Python 3 on Window
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import re
 import shutil
@@ -198,6 +199,76 @@ def run_shutdown(log_path: Path, early: bool) -> int:
     return 0 if ok else 1
 
 
+# (name, publish topic, payload or None, listen topic, check(message) -> bool)
+EDGE_CASES = [
+    ("CmdClose+CmdOpen both 1 rejected", "tg200/pd/out", '{"CmdClose":1,"CmdOpen":1,"seq":900}',
+     "tg200/event", lambda m: m.get("type") == "command_rejected" and m.get("cmd_seq") == 900),
+    ("CycleCounter (ro) write rejected", "tg200/param/CycleCounter/set", '{"value":0,"request_id":"t1"}',
+     "tg200/param/response", lambda m: m.get("request_id") == "t1" and m.get("ok") is False
+     and "read-only" in m.get("error", "")),
+    ("GrippingForce set by index 64", "tg200/param/64/set", '{"value":80,"request_id":"t2"}',
+     "tg200/param/response", lambda m: m.get("request_id") == "t2" and m.get("ok") is True
+     and m.get("name") == "GrippingForce" and m.get("value") == 80),
+    ("GrippingForce 300 out of range", "tg200/param/GrippingForce/set", '{"value":300,"request_id":"t3"}',
+     "tg200/param/response", lambda m: m.get("request_id") == "t3" and m.get("ok") is False
+     and "out of range" in m.get("error", "")),
+    ("SystemCommand 130 restores default 50", "tg200/system_command", '{"value":130}',
+     "tg200/param/GrippingForce", lambda m: m.get("value") == 50),
+    ("device/info layout parsed from IODD", "", None,
+     "tg200/device/info", lambda m: m["process_data_in"]["GripperClosed"]["bit_offset"] == 2
+     and m["parameters"]["CycleCounter"]["access"] == "ro"),
+]
+
+
+def mqtt_exchange(pub_topic: str, payload: str | None, sub_topic: str, listen_s: float = 4.0) -> list[dict]:
+    """Subscribe inside the container, publish once, return every JSON message received."""
+    exe = docker_exe()
+    sub = subprocess.Popen([exe, "exec", CONTAINER, "mosquitto_sub", "-t", sub_topic, "-W", str(int(listen_s))],
+                           stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, encoding="utf-8")
+    time.sleep(1.0)                          # let the subscription become active
+    if payload is not None:
+        docker("exec", CONTAINER, "mosquitto_pub", "-t", pub_topic, "-m", payload, capture_output=True)
+    out, _ = sub.communicate(timeout=listen_s + 10)
+    messages = []
+    for line in out.splitlines():
+        try:
+            messages.append(json.loads(line))
+        except json.JSONDecodeError:
+            pass
+    return messages
+
+
+def run_edge(log_path: Path) -> int:
+    """Live MQTT edge cases against the running container."""
+    if not preflight() or not start_detached():
+        return 2
+    lines, ok_all = [], True
+    try:
+        if not wait_for_log(r"ABORT box_3", 300):   # demo finished: nothing else is commanding the gripper
+            print("EDGE FAIL: demo did not finish")
+            return 1
+        for i, (name, pub, payload, listen, check) in enumerate(EDGE_CASES, 1):
+            messages = mqtt_exchange(pub, payload, listen)
+            ok = any(_safe(check, m) for m in messages)
+            ok_all &= ok
+            print(f"EDGE {i} {'PASS' if ok else 'FAIL'}  {name}")
+            lines += [f"## EDGE {i}: {name} -> {'PASS' if ok else 'FAIL'}",
+                      f"publish {pub or '(none)'} {payload or ''}", f"listen  {listen}",
+                      *[f"  recv {json.dumps(m)}" for m in messages], ""]
+    finally:
+        compose("stop", "-t", str(STOP_GRACE_S), capture_output=True)
+        write_log(log_path, "\n".join(lines))
+    print(f"EDGE {'PASS' if ok_all else 'FAIL'} (log: {log_path})")
+    return 0 if ok_all else 1
+
+
+def _safe(check, message) -> bool:
+    try:
+        return bool(check(message))
+    except (KeyError, TypeError, AttributeError):
+        return False
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="mode", required=True)
@@ -215,7 +286,8 @@ def main() -> int:
         return run_demo(log, build=not args.no_build)
     if args.mode == "shutdown":
         return run_shutdown(log, early=args.early)
-    print(f"mode '{args.mode}' is not implemented yet")
+    if args.mode == "edge":
+        return run_edge(log)
     return 2
 
 

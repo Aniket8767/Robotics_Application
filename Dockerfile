@@ -58,7 +58,7 @@ RUN apt-get update \
       ros-${ROS_DISTRO}-tf2-ros \
       ros-${ROS_DISTRO}-control-msgs \
       python3-paho-mqtt python3-yaml python3-numpy \
-      mosquitto tini \
+      mosquitto mosquitto-clients tini \
  && rm -rf /var/lib/apt/lists/*
 
 COPY --from=build /tmp/ur/root/opt/ros/${ROS_DISTRO} /opt/ros/${ROS_DISTRO}
