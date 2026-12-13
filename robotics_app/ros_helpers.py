@@ -46,8 +46,13 @@ def run_node(factory: Callable[[], "rclpy.node.Node"]) -> None:
     except (KeyboardInterrupt, ExternalShutdownException):
         pass
     except Exception as exc:  # startup errors (bad IODD file, broker down, ...)
-        (node.get_logger() if node else rclpy.logging.get_logger("startup")).fatal(f"{type(exc).__name__}: {exc}")
-        exit_code = 1
+        if node is not None and not rclpy.ok():
+            # SIGINT shut the context down while spin() was waiting: a normal shutdown.
+            pass
+        else:
+            (node.get_logger() if node else rclpy.logging.get_logger("startup")).fatal(
+                f"{type(exc).__name__}: {exc}")
+            exit_code = 1
     finally:
         if node is not None:
             node.destroy_node()

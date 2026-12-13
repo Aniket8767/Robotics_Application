@@ -1,0 +1,661 @@
+ Image robotics-app:lyrical Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 714B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 3.49kB 0.0s done
+#2 DONE 0.0s
+
+#3 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#3 DONE 1.1s
+
+#4 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#4 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
+#4 CACHED
+
+#5 [internal] load metadata for docker.io/library/ros:lyrical-ros-core
+#5 DONE 0.8s
+
+#6 [internal] load metadata for docker.io/library/ros:lyrical-ros-base
+#6 DONE 0.8s
+
+#7 [internal] load .dockerignore
+#7 transferring context: 118B done
+#7 DONE 0.0s
+
+#8 [internal] load build context
+#8 DONE 0.0s
+
+#9 [runtime 1/7] FROM docker.io/library/ros:lyrical-ros-core@sha256:db1376a2739e7a7b40434c38e57398842c10f7a4d88b3098ea5ac879d592b436
+#9 resolve docker.io/library/ros:lyrical-ros-core@sha256:db1376a2739e7a7b40434c38e57398842c10f7a4d88b3098ea5ac879d592b436 0.1s done
+#9 DONE 0.1s
+
+#10 [build  1/12] FROM docker.io/library/ros:lyrical-ros-base@sha256:2c189bf7c3778598c7e3146caaad8a5bef6c68a35994656ba1374248e8bab65f
+#10 resolve docker.io/library/ros:lyrical-ros-base@sha256:2c189bf7c3778598c7e3146caaad8a5bef6c68a35994656ba1374248e8bab65f 0.0s done
+#10 DONE 0.1s
+
+#8 [internal] load build context
+#8 transferring context: 18.61kB 0.0s done
+#8 DONE 0.0s
+
+#11 [build  4/12] WORKDIR /app/src/robotics_app
+#11 CACHED
+
+#12 [build  2/12] WORKDIR /tmp/ur
+#12 CACHED
+
+#13 [build  5/12] COPY package.xml setup.py setup.cfg ./
+#13 CACHED
+
+#14 [build  3/12] RUN apt-get update  && apt-get download ros-lyrical-ur-description  && dpkg-deb -x ros-lyrical-ur-description_*.deb /tmp/ur/root  && U=/tmp/ur/root/opt/ros/lyrical/share/ur_description  && rm -rf "$U/meshes" "$U/rviz" "$U/launch" "$U/test"  && find "$U/config" -mindepth 1 -maxdepth 1 -type d ! -name ur5e -exec rm -rf {} +  && rm -rf /tmp/ur/root/usr /var/lib/apt/lists/*
+#14 CACHED
+
+#15 [build  6/12] COPY resource resource
+#15 CACHED
+
+#16 [build  7/12] COPY robotics_app robotics_app
+#16 DONE 0.1s
+
+#17 [build  8/12] COPY launch launch
+#17 DONE 0.1s
+
+#18 [build  9/12] COPY config config
+#18 DONE 0.1s
+
+#19 [build 10/12] COPY iodd iodd
+#19 DONE 0.1s
+
+#20 [build 11/12] COPY web web
+#20 DONE 0.1s
+
+#21 [build 12/12] RUN source /opt/ros/lyrical/setup.bash  && cd /app && colcon build --install-base /app/install --event-handlers console_direct-  && rm -rf /app/build /app/log
+#21 1.701 Starting >>> robotics_app
+#21 4.280 Finished <<< robotics_app [2.58s]
+#21 4.315 
+#21 4.315 Summary: 1 package finished [2.87s]
+#21 DONE 4.5s
+
+#22 [runtime 2/7] RUN apt-get update  && apt-get install -y --no-install-recommends       ros-lyrical-xacro       ros-lyrical-robot-state-publisher       ros-lyrical-controller-manager       ros-lyrical-joint-state-broadcaster       ros-lyrical-joint-trajectory-controller       ros-lyrical-tf2-ros       ros-lyrical-control-msgs       python3-paho-mqtt python3-yaml python3-numpy       mosquitto tini  && rm -rf /var/lib/apt/lists/*
+#22 CACHED
+
+#23 [runtime 3/7] COPY --from=build /tmp/ur/root/opt/ros/lyrical /opt/ros/lyrical
+#23 CACHED
+
+#24 [runtime 4/7] COPY --from=build /app/install /app/install
+#24 DONE 0.1s
+
+#25 [test 1/4] RUN apt-get update  && apt-get install -y --no-install-recommends python3-pytest python3-paho-mqtt python3-yaml python3-numpy  && rm -rf /var/lib/apt/lists/*
+#25 1.379 Get:1 http://archive.ubuntu.com/ubuntu resolute InRelease [136 kB]
+#25 1.581 Get:2 http://packages.ros.org/ros2/ubuntu resolute InRelease [4679 B]
+#25 1.755 Get:3 http://security.ubuntu.com/ubuntu resolute-security InRelease [137 kB]
+#25 2.146 Get:4 http://archive.ubuntu.com/ubuntu resolute-updates InRelease [137 kB]
+#25 2.204 Get:5 http://packages.ros.org/ros2/ubuntu resolute/main Sources [769 kB]
+#25 2.445 Get:6 http://archive.ubuntu.com/ubuntu resolute-backports InRelease [137 kB]
+#25 2.625 Get:7 http://archive.ubuntu.com/ubuntu resolute/restricted amd64 Packages [189 kB]
+#25 2.670 Get:8 http://security.ubuntu.com/ubuntu resolute-security/restricted amd64 Packages [840 kB]
+#25 2.719 Get:9 http://archive.ubuntu.com/ubuntu resolute/main amd64 Packages [1874 kB]
+#25 3.844 Get:10 http://archive.ubuntu.com/ubuntu resolute/multiverse amd64 Packages [352 kB]
+#25 4.166 Get:11 http://archive.ubuntu.com/ubuntu resolute/universe amd64 Packages [20.1 MB]
+#25 5.382 Get:12 http://security.ubuntu.com/ubuntu resolute-security/universe amd64 Packages [760 kB]
+#25 6.301 Get:13 http://packages.ros.org/ros2/ubuntu resolute/main amd64 Packages [718 kB]
+#25 6.681 Get:14 http://security.ubuntu.com/ubuntu resolute-security/main amd64 Packages [1052 kB]
+#25 7.547 Get:15 http://security.ubuntu.com/ubuntu resolute-security/multiverse amd64 Packages [35.0 kB]
+#25 13.93 Get:16 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 Packages [1222 kB]
+#25 14.36 Get:17 http://archive.ubuntu.com/ubuntu resolute-updates/restricted amd64 Packages [873 kB]
+#25 14.60 Get:18 http://archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64 Packages [21.6 kB]
+#25 14.60 Get:19 http://archive.ubuntu.com/ubuntu resolute-updates/universe amd64 Packages [602 kB]
+#25 14.66 Get:20 http://archive.ubuntu.com/ubuntu resolute-backports/universe amd64 Packages [3308 B]
+#25 15.43 Fetched 30.0 MB in 15s (2026 kB/s)
+#25 15.43 Reading package lists...
+#25 17.17 Reading package lists...
+#25 18.93 Building dependency tree...
+#25 19.30 Reading state information...
+#25 19.43 python3-pytest is already the newest version (9.0.2-4).
+#25 19.43 python3-pytest set to manually installed.
+#25 19.43 python3-yaml is already the newest version (6.0.3-1build1).
+#25 19.43 python3-yaml set to manually installed.
+#25 19.43 python3-numpy is already the newest version (1:2.3.5+ds-3ubuntu1).
+#25 19.43 python3-numpy set to manually installed.
+#25 19.43 Solving dependencies...
+#25 19.90 The following NEW packages will be installed:
+#25 19.90   python3-paho-mqtt
+#25 20.34 0 upgraded, 1 newly installed, 0 to remove and 262 not upgraded.
+#25 20.34 Need to get 58.4 kB of archives.
+#25 20.34 After this operation, 325 kB of additional disk space will be used.
+#25 20.34 Get:1 http://archive.ubuntu.com/ubuntu resolute/universe amd64 python3-paho-mqtt all 2.1.0-1 [58.4 kB]
+#25 21.28 debconf: unable to initialize frontend: Dialog
+#25 21.28 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#25 21.28 debconf: falling back to frontend: Readline
+#25 21.31 debconf: unable to initialize frontend: Readline
+#25 21.31 debconf: (This frontend requires a controlling tty.)
+#25 21.31 debconf: falling back to frontend: Teletype
+#25 21.34 debconf: unable to initialize frontend: Teletype
+#25 21.34 debconf: (This frontend requires a controlling tty.)
+#25 21.34 debconf: falling back to frontend: Noninteractive
+#25 23.20 Fetched 58.4 kB in 1s (64.7 kB/s)
+#25 23.28 Selecting previously unselected package python3-paho-mqtt.
+#25 23.28 (Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 46569 files and directories currently installed.)
+#25 23.37 Preparing to unpack .../python3-paho-mqtt_2.1.0-1_all.deb ...
+#25 23.38 Unpacking python3-paho-mqtt (2.1.0-1) ...
+#25 23.52 Setting up python3-paho-mqtt (2.1.0-1) ...
+#25 DONE 24.0s
+
+#26 [test 2/4] COPY tests tests
+#26 DONE 0.1s
+
+#27 [test 3/4] COPY scripts/run_tests.py scripts/e2e_check.py scripts/
+#27 DONE 0.1s
+
+#28 [test 4/4] RUN python3 scripts/run_tests.py > /tmp/test-report.txt 2>&1; status=$?; cat /tmp/test-report.txt; exit $status
+#28 3.949 ...............................................................          [100%]
+#28 3.949 63 passed in 2.66s
+#28 3.949 
+#28 3.949 ========================================================================
+#28 3.949  REQUIRED TEST SCENARIOS
+#28 3.949 ========================================================================
+#28 3.949  PASS  1. Successful object detection  (2 tests)
+#28 3.949  PASS  2. Low-confidence detection  (1 test)
+#28 3.949  PASS  3. Invalid object position  (3 tests)
+#28 3.949  PASS  4. Object outside robot reach  (2 tests)
+#28 3.949  PASS  5. Successful gripping  (2 tests)
+#28 3.949  PASS  6. Missed grasp  (5 tests)
+#28 3.949  PASS  7. Retry after missed grasp  (1 test)
+#28 3.949  PASS  8. Retry failure and safe abort  (2 tests)
+#28 3.949  PASS  9. Simultaneous Open and Close  (3 tests)
+#28 3.949  PASS  10. Gripper opening delay  (1 test)
+#28 3.949  PASS  11. Gripper closing delay  (1 test)
+#28 3.949  PASS  12. Updating GrippingForce  (2 tests)
+#28 3.949  PASS  13. Modifying CycleCounter (ro)  (2 tests)
+#28 3.949  PASS  14. Complete pick-and-place cycle  (2 tests)
+#28 3.949  PASS  15. Clean shutdown  (2 tests)
+#28 3.949 ------------------------------------------------------------------------
+#28 3.949  All unit tests: 63/63 passed
+#28 3.949 ========================================================================
+#28 DONE 4.0s
+
+#29 [runtime 5/7] COPY --from=test /tmp/test-report.txt /app/test-report.txt
+#29 DONE 0.1s
+
+#30 [runtime 6/7] COPY scripts/entrypoint.sh /app/entrypoint.sh
+#30 DONE 0.1s
+
+#31 [runtime 7/7] RUN sed -i 's/\r$//' /app/entrypoint.sh && chmod +x /app/entrypoint.sh
+#31 DONE 0.5s
+
+#32 exporting to image
+#32 exporting layers
+#32 exporting layers 0.4s done
+#32 exporting manifest sha256:6a7b202269999f00e8f535d202d385541ef0613143821a7dd9a87ec81dcef76d 0.0s done
+#32 exporting config sha256:c52aece0354e398e8a5d7950461447ed5e758546bddb81175f3d33771517248e 0.0s done
+#32 exporting attestation manifest sha256:9a9e10683296691374222ffd919389a0119b239bcdd3ee784931770cbdb5a143 0.0s done
+#32 exporting manifest list sha256:c2de46f07b0300a4f13addf13e60d275723e2c0b4b1989622656aecfba83c7c1
+#32 exporting manifest list sha256:c2de46f07b0300a4f13addf13e60d275723e2c0b4b1989622656aecfba83c7c1 0.0s done
+#32 naming to docker.io/library/robotics-app:lyrical done
+#32 unpacking to docker.io/library/robotics-app:lyrical
+#32 unpacking to docker.io/library/robotics-app:lyrical 0.2s done
+#32 DONE 0.8s
+
+#33 resolving provenance for metadata file
+#33 DONE 0.0s
+ Image robotics-app:lyrical Built 
+ Container robotics_app Recreate 
+ Container robotics_app Recreated 
+Attaching to robotics_app
+ Container robotics_app Starting 
+ Container robotics_app Started 
+robotics_app  | [entrypoint] Mosquitto running (MQTT :1883, WebSockets :9001)
+robotics_app  | [entrypoint] Dashboard: http://localhost:8080
+robotics_app  | 1797133832: New connection from 127.0.0.1:42154 on port 1883.
+robotics_app  | 1797133832: Client <unknown> closed its connection.
+robotics_app  | [INFO] [launch]: All log files can be found below /root/.ros/log/2026-12-13-03-50-33-821404-201f2fda2cf2-28
+robotics_app  | [INFO] [launch]: Default logging verbosity is set to INFO
+robotics_app  | [INFO] [gripper_iodd_node-5]: process started with pid [38]
+robotics_app  | [INFO] [vision_publisher_node-6]: process started with pid [39]
+robotics_app  | [INFO] [pick_place_node-7]: process started with pid [40]
+robotics_app  | [INFO] [robot_state_publisher-1]: process started with pid [34]
+robotics_app  | [INFO] [ros2_control_node-2]: process started with pid [35]
+robotics_app  | [INFO] [spawner-3]: process started with pid [36]
+robotics_app  | [INFO] [spawner-4]: process started with pid [37]
+robotics_app  | [robot_state_publisher-1] [INFO] [robot_state_publisher]: Robot initialized
+robotics_app  | [ros2_control_node-2] [INFO] [controller_manager]: Using Steady (Monotonic) clock for triggering controller manager cycles.
+robotics_app  | [ros2_control_node-2] [INFO] [controller_manager]: Subscribing to '/robot_description' topic for robot description.
+robotics_app  | [ros2_control_node-2] [INFO] [controller_manager]: update rate is 100 Hz
+robotics_app  | [ros2_control_node-2] [INFO] [controller_manager]: Overruns handling is : enabled
+robotics_app  | [ros2_control_node-2] [INFO] [controller_manager]: Spawning controller_manager RT thread with scheduler priority: 50
+robotics_app  | [ros2_control_node-2] [WARN] [controller_manager]: Could not enable FIFO RT scheduling policy: with error number <1>(Operation not permitted). See [https://control.ros.org/master/doc/ros2_control/controller_manager/doc/userdoc.html] for details on how to enable realtime scheduling.
+robotics_app  | [ros2_control_node-2] [INFO] [controller_manager]: Received robot description from topic.
+robotics_app  | [ros2_control_node-2] [INFO] [controller_manager]: Enforcing command limits is enabled...
+robotics_app  | [ros2_control_node-2] [INFO] [controller_manager]: Using JointLimiter for joint 'wrist_3_joint' in hardware 'ur5e' : '  has position limits: true [-6.28319, 6.28319]
+robotics_app  | [ros2_control_node-2]   has velocity limits: true [3.14159]
+robotics_app  | [ros2_control_node-2]   has acceleration limits: false [nan]
+robotics_app  | [ros2_control_node-2]   has deceleration limits: false [nan]
+robotics_app  | [ros2_control_node-2]   has jerk limits: false [nan]
+robotics_app  | [ros2_control_node-2]   has effort limits: true [28]
+robotics_app  | [ros2_control_node-2]   angle wraparound: false'
+robotics_app  | [ros2_control_node-2] [INFO] [controller_manager]: Creating JointSaturationLimiter for joint 'wrist_3_joint' in hardware 'ur5e'
+robotics_app  | [ros2_control_node-2] [INFO] [controller_manager]: Using JointLimiter for joint 'wrist_2_joint' in hardware 'ur5e' : '  has position limits: true [-6.28319, 6.28319]
+robotics_app  | [ros2_control_node-2]   has velocity limits: true [3.14159]
+robotics_app  | [ros2_control_node-2]   has acceleration limits: false [nan]
+robotics_app  | [ros2_control_node-2]   has deceleration limits: false [nan]
+robotics_app  | [ros2_control_node-2]   has jerk limits: false [nan]
+robotics_app  | [ros2_control_node-2]   has effort limits: true [28]
+robotics_app  | [ros2_control_node-2]   angle wraparound: false'
+robotics_app  | [ros2_control_node-2] [INFO] [controller_manager]: Creating JointSaturationLimiter for joint 'wrist_2_joint' in hardware 'ur5e'
+robotics_app  | [ros2_control_node-2] [INFO] [controller_manager]: Using JointLimiter for joint 'wrist_1_joint' in hardware 'ur5e' : '  has position limits: true [-6.28319, 6.28319]
+robotics_app  | [ros2_control_node-2]   has velocity limits: true [3.14159]
+robotics_app  | [ros2_control_node-2]   has acceleration limits: false [nan]
+robotics_app  | [ros2_control_node-2]   has deceleration limits: false [nan]
+robotics_app  | [ros2_control_node-2]   has jerk limits: false [nan]
+robotics_app  | [ros2_control_node-2]   has effort limits: true [28]
+robotics_app  | [ros2_control_node-2]   angle wraparound: false'
+robotics_app  | [ros2_control_node-2] [INFO] [controller_manager]: Creating JointSaturationLimiter for joint 'wrist_1_joint' in hardware 'ur5e'
+robotics_app  | [ros2_control_node-2] [INFO] [controller_manager]: Using JointLimiter for joint 'elbow_joint' in hardware 'ur5e' : '  has position limits: true [-3.14159, 3.14159]
+robotics_app  | [ros2_control_node-2]   has velocity limits: true [3.14159]
+robotics_app  | [ros2_control_node-2]   has acceleration limits: false [nan]
+robotics_app  | [ros2_control_node-2]   has deceleration limits: false [nan]
+robotics_app  | [ros2_control_node-2]   has jerk limits: false [nan]
+robotics_app  | [ros2_control_node-2]   has effort limits: true [150]
+robotics_app  | [ros2_control_node-2]   angle wraparound: false'
+robotics_app  | [ros2_control_node-2] [INFO] [controller_manager]: Creating JointSaturationLimiter for joint 'elbow_joint' in hardware 'ur5e'
+robotics_app  | [ros2_control_node-2] [INFO] [controller_manager]: Using JointLimiter for joint 'shoulder_lift_joint' in hardware 'ur5e' : '  has position limits: true [-6.28319, 6.28319]
+robotics_app  | [ros2_control_node-2]   has velocity limits: true [3.14159]
+robotics_app  | [ros2_control_node-2]   has acceleration limits: false [nan]
+robotics_app  | [ros2_control_node-2]   has deceleration limits: false [nan]
+robotics_app  | [ros2_control_node-2]   has jerk limits: false [nan]
+robotics_app  | [ros2_control_node-2]   has effort limits: true [150]
+robotics_app  | [ros2_control_node-2]   angle wraparound: false'
+robotics_app  | [ros2_control_node-2] [INFO] [controller_manager]: Creating JointSaturationLimiter for joint 'shoulder_lift_joint' in hardware 'ur5e'
+robotics_app  | [ros2_control_node-2] [INFO] [controller_manager]: Using JointLimiter for joint 'shoulder_pan_joint' in hardware 'ur5e' : '  has position limits: true [-6.28319, 6.28319]
+robotics_app  | [ros2_control_node-2]   has velocity limits: true [3.14159]
+robotics_app  | [ros2_control_node-2]   has acceleration limits: false [nan]
+robotics_app  | [ros2_control_node-2]   has deceleration limits: false [nan]
+robotics_app  | [ros2_control_node-2]   has jerk limits: false [nan]
+robotics_app  | [ros2_control_node-2]   has effort limits: true [150]
+robotics_app  | [ros2_control_node-2]   angle wraparound: false'
+robotics_app  | [ros2_control_node-2] [INFO] [controller_manager]: Creating JointSaturationLimiter for joint 'shoulder_pan_joint' in hardware 'ur5e'
+robotics_app  | [ros2_control_node-2] [INFO] [controller_manager]: Loading hardware 'ur5e' 
+robotics_app  | [ros2_control_node-2] [INFO] [controller_manager]: Loaded hardware 'ur5e' from plugin 'mock_components/GenericSystem'
+robotics_app  | [ros2_control_node-2] [INFO] [controller_manager]: Initialize hardware 'ur5e' 
+robotics_app  | [ros2_control_node-2] [INFO] [controller_manager]: Successful initialization of hardware 'ur5e'
+robotics_app  | [ros2_control_node-2] [INFO] [controller_manager]: Activating component 'ur5e'.
+robotics_app  | [ros2_control_node-2] [INFO] [resource_manager]: 'configure' hardware 'ur5e' 
+robotics_app  | [ros2_control_node-2] [INFO] [resource_manager]: Successful 'configure' of hardware 'ur5e'
+robotics_app  | [ros2_control_node-2] [INFO] [resource_manager]: 'activate' hardware 'ur5e' 
+robotics_app  | [ros2_control_node-2] [INFO] [resource_manager]: Successful 'activate' of hardware 'ur5e'
+robotics_app  | [ros2_control_node-2] [INFO] [controller_manager]: Registering statistics for : ur5e
+robotics_app  | [ros2_control_node-2] [INFO] [controller_manager]: Resource Manager has been successfully initialized. Starting Controller Manager services...
+robotics_app  | [gripper_iodd_node-5] [INFO] [gripper_iodd_node]: Loaded IODD TwoGrip-TG200-IODD1.1.xml: TwoGrip TG-200 (vendor 999, device 5001)
+
+robotics_app  | [gripper_iodd_node-5] [INFO] [gripper_iodd_node]:   ProcessDataOut (8 bit): CmdClose=bit0, CmdOpen=bit1
+
+robotics_app  | [gripper_iodd_node-5] [INFO] [gripper_iodd_node]:   ProcessDataIn (8 bit): PartGripped=bit0, GripperOpen=bit1, GripperClosed=bit2
+
+robotics_app  | [gripper_iodd_node-5] [INFO] [gripper_iodd_node]:   Parameter GrippingForce: index 64, rw, UIntegerT/8 bit, default 50
+
+robotics_app  | [gripper_iodd_node-5] [INFO] [gripper_iodd_node]:   Parameter CycleCounter: index 65, ro, UIntegerT/32 bit, default 0
+
+robotics_app  | [gripper_iodd_node-5] [WARN] [gripper_iodd_node]: Gripper is SIMULATED - no IO-Link hardware is connected
+
+robotics_app  | [ros2_control_node-2] [INFO] [controller_manager]: Loading controller : 'joint_state_broadcaster' of type 'joint_state_broadcaster/JointStateBroadcaster'
+robotics_app  | [ros2_control_node-2] [INFO] [controller_manager]: Loading controller 'joint_state_broadcaster'
+robotics_app  | 1797133835: New connection from 127.0.0.1:55107 on port 1883.
+robotics_app  | 1797133835: New client connected from 127.0.0.1:55107 as tg200_gripper_node (p2, c1, k30).
+robotics_app  | [gripper_iodd_node-5] [INFO] [gripper_iodd_node]: Connected to MQTT broker localhost:1883
+
+robotics_app  | [gripper_iodd_node-5] [INFO] [gripper_iodd_node]: Gripper bridge ready on MQTT prefix 'tg200/'
+
+robotics_app  | [spawner-3] [INFO] [spawner_joint_state_broadcaster]: Loaded joint_state_broadcaster
+robotics_app  | [ros2_control_node-2] [INFO] [controller_manager]: Configuring controller: 'joint_state_broadcaster'
+robotics_app  | [ros2_control_node-2] [INFO] [joint_state_broadcaster]: 'joints' or 'interfaces' parameter is empty. Will try to publish all available state interfaces of the URDF joints.
+robotics_app  | [ros2_control_node-2] [INFO] [controller_manager]: Activating controllers: [ joint_state_broadcaster ]
+robotics_app  | [ros2_control_node-2] [INFO] [controller_manager]: Requested controller switch from non-realtime loop
+robotics_app  | [ros2_control_node-2] [INFO] [controller_manager]: Successfully switched controllers!
+robotics_app  | [spawner-3] [INFO] [spawner_joint_state_broadcaster]: Configured and activated joint_state_broadcaster
+robotics_app  | [spawner-4] [INFO] [spawner_joint_trajectory_controller]: waiting for service /controller_manager/list_controllers to become available...
+robotics_app  | [vision_publisher_node-6] [WARN] [vision_publisher_node]: Camera is SIMULATED - detections come from config/settings.yaml
+
+robotics_app  | [vision_publisher_node-6] [INFO] [vision_publisher_node]: Publishing 6 simulated objects in frame 'camera_link'
+
+robotics_app  | [spawner-4] [INFO] [spawner_joint_trajectory_controller]: Setting controller param "params_file" to "['/app/install/robotics_app/share/robotics_app/config/controllers.yaml']" for joint_trajectory_controller
+robotics_app  | [ros2_control_node-2] [INFO] [controller_manager]: Loading controller : 'joint_trajectory_controller' of type 'joint_trajectory_controller/JointTrajectoryController'
+robotics_app  | [ros2_control_node-2] [INFO] [controller_manager]: Loading controller 'joint_trajectory_controller'
+robotics_app  | [ros2_control_node-2] [INFO] [controller_manager]: Controller 'joint_trajectory_controller' node arguments: '--ros-args --params-file /app/install/robotics_app/share/robotics_app/config/controllers.yaml'
+robotics_app  | [INFO] [spawner-3]: process has finished cleanly [pid 36]
+robotics_app  | [spawner-4] [INFO] [spawner_joint_trajectory_controller]: Loaded joint_trajectory_controller
+robotics_app  | [ros2_control_node-2] [INFO] [controller_manager]: Configuring controller: 'joint_trajectory_controller'
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: No specific joint names are used for command interfaces. Using 'joints' parameter.
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Command interfaces are [position] and state interfaces are [position velocity].
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Using 'splines' interpolation method.
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Action status changes will be monitored at 20.00 Hz.
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Setting initial scaling factor to 1.000000
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: No scaling interface set. This controller will not read speed scaling from the hardware.
+robotics_app  | [ros2_control_node-2] [INFO] [controller_manager]: Activating controllers: [ joint_trajectory_controller ]
+robotics_app  | [ros2_control_node-2] [INFO] [controller_manager]: Requested controller switch from non-realtime loop
+robotics_app  | [ros2_control_node-2] [INFO] [controller_manager]: Successfully switched controllers!
+robotics_app  | [spawner-4] [INFO] [spawner_joint_trajectory_controller]: Configured and activated joint_trajectory_controller
+robotics_app  | 1797133836: New connection from 127.0.0.1:58981 on port 1883.
+robotics_app  | 1797133836: New client connected from 127.0.0.1:58981 as pick_place_node (p2, c1, k30).
+robotics_app  | [pick_place_node-7] [INFO] [pick_place_node]: Connected to MQTT broker localhost:1883
+
+robotics_app  | [INFO] [spawner-4]: process has finished cleanly [pid 37]
+robotics_app  | [pick_place_node-7] [INFO] [pick_place_node]: Waiting for UR5e controller, joint states, gripper status and TF ...
+
+robotics_app  | [pick_place_node-7] [INFO] [pick_place_node]: All systems ready - starting pick-and-place
+
+robotics_app  | [gripper_iodd_node-5] [INFO] [gripper_iodd_node]: Parameter GrippingForce (index 64) set to 60
+
+robotics_app  | [pick_place_node-7] [INFO] [pick_place_node]: Set GrippingForce (index 64) -> OK value=60
+
+robotics_app  | [gripper_iodd_node-5] [WARN] [gripper_iodd_node]: Parameter set CycleCounter rejected: Parameter 'CycleCounter' (index 65) is read-only (accessRights='ro')
+
+robotics_app  | [pick_place_node-7] [INFO] [pick_place_node]: Write to CycleCounter correctly rejected: Parameter 'CycleCounter' (index 65) is read-only (accessRights='ro')
+
+robotics_app  | [pick_place_node-7] [INFO] [pick_place_node]: Detection 'box_1' accepted (confidence 0.96) at base_link (0.401, 0.201, 0.031)
+
+robotics_app  | [pick_place_node-7] [INFO] [pick_place_node]: [box_1 | attempt 0] -> HOME
+
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Received new action goal
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Accepted new action goal
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Goal reached, success!
+robotics_app  | [gripper_iodd_node-5] [INFO] [gripper_iodd_node]: Command seq 133836124: {'CmdClose': 0, 'CmdOpen': 1}
+
+robotics_app  | [pick_place_node-7] [INFO] [pick_place_node]: [box_1 | attempt 1] -> PRE_GRASP
+
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Received new action goal
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Accepted new action goal
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Goal reached, success!
+robotics_app  | [pick_place_node-7] [INFO] [pick_place_node]: [box_1 | attempt 1] -> GRASP
+
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Received new action goal
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Accepted new action goal
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Goal reached, success!
+robotics_app  | [pick_place_node-7] [INFO] [pick_place_node]: [box_1 | attempt 1] -> CLOSE
+
+robotics_app  | [gripper_iodd_node-5] [INFO] [gripper_iodd_node]: Command seq 133836125: {'CmdClose': 1, 'CmdOpen': 0}
+
+robotics_app  | [pick_place_node-7] [INFO] [pick_place_node]: [box_1 | attempt 1] -> VERIFY_GRIP
+
+robotics_app  | [pick_place_node-7] [INFO] [pick_place_node]: [box_1 | attempt 1] -> LIFT
+
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Received new action goal
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Accepted new action goal
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Goal reached, success!
+robotics_app  | [pick_place_node-7] [INFO] [pick_place_node]: [box_1 | attempt 1] -> PLACE
+
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Received new action goal
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Accepted new action goal
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Goal reached, success!
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Received new action goal
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Accepted new action goal
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Goal reached, success!
+robotics_app  | [pick_place_node-7] [INFO] [pick_place_node]: [box_1 | attempt 1] -> OPEN
+
+robotics_app  | [gripper_iodd_node-5] [INFO] [gripper_iodd_node]: Command seq 133836126: {'CmdClose': 0, 'CmdOpen': 1}
+
+robotics_app  | [pick_place_node-7] [INFO] [pick_place_node]: [box_1 | attempt 1] -> RETREAT
+
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Received new action goal
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Accepted new action goal
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Goal reached, success!
+robotics_app  | [pick_place_node-7] [INFO] [pick_place_node]: [box_1 | attempt 1] -> HOME
+
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Received new action goal
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Accepted new action goal
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Goal reached, success!
+robotics_app  | [pick_place_node-7] [INFO] [pick_place_node]: [box_1 | attempt 1] -> DONE
+
+robotics_app  | [pick_place_node-7] [INFO] [pick_place_node]: object box_1 placed successfully (attempt 1)
+
+robotics_app  | [pick_place_node-7] [WARN] [pick_place_node]: Detection 'low_conf_box' rejected: confidence 0.35 below threshold 0.70
+
+robotics_app  | [pick_place_node-7] [WARN] [pick_place_node]: Detection 'ghost' rejected: camera marked detection as invalid
+
+robotics_app  | [pick_place_node-7] [WARN] [pick_place_node]: Detection 'far_box' rejected: out of reach: grasp point is 1.393 m from the shoulder (max 0.8 m)
+
+robotics_app  | [pick_place_node-7] [INFO] [pick_place_node]: Detection 'box_2' accepted (confidence 0.91) at base_link (0.495, -0.148, 0.030)
+
+robotics_app  | [pick_place_node-7] [INFO] [pick_place_node]: [box_2 | attempt 0] -> HOME
+
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Received new action goal
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Accepted new action goal
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Goal reached, success!
+robotics_app  | [gripper_iodd_node-5] [INFO] [gripper_iodd_node]: Command seq 133836127: {'CmdClose': 0, 'CmdOpen': 1}
+
+robotics_app  | [pick_place_node-7] [INFO] [pick_place_node]: [box_2 | attempt 1] -> PRE_GRASP
+
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Received new action goal
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Accepted new action goal
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Goal reached, success!
+robotics_app  | [pick_place_node-7] [INFO] [pick_place_node]: [box_2 | attempt 1] -> GRASP
+
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Received new action goal
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Accepted new action goal
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Goal reached, success!
+robotics_app  | [pick_place_node-7] [INFO] [pick_place_node]: [box_2 | attempt 1] -> CLOSE
+
+robotics_app  | [gripper_iodd_node-5] [INFO] [gripper_iodd_node]: Command seq 133836128: {'CmdClose': 1, 'CmdOpen': 0}
+
+robotics_app  | [pick_place_node-7] [INFO] [pick_place_node]: [box_2 | attempt 1] -> VERIFY_GRIP
+
+robotics_app  | [pick_place_node-7] [ERROR] [pick_place_node]: MISSED GRASP on box_2: GripperClosed=1 but PartGripped=0 - lift cancelled
+
+robotics_app  | [pick_place_node-7] [INFO] [pick_place_node]: [box_2 | attempt 1] -> RECOVER
+
+robotics_app  | [gripper_iodd_node-5] [INFO] [gripper_iodd_node]: Command seq 133836129: {'CmdClose': 0, 'CmdOpen': 1}
+
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Received new action goal
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Accepted new action goal
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Goal reached, success!
+robotics_app  | [pick_place_node-7] [WARN] [pick_place_node]: attempt 1 failed (missed grasp); retrying
+
+robotics_app  | [pick_place_node-7] [INFO] [pick_place_node]: [box_2 | attempt 2] -> PRE_GRASP
+
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Received new action goal
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Accepted new action goal
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Goal reached, success!
+robotics_app  | [pick_place_node-7] [INFO] [pick_place_node]: [box_2 | attempt 2] -> GRASP
+
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Received new action goal
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Accepted new action goal
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Goal reached, success!
+robotics_app  | [pick_place_node-7] [INFO] [pick_place_node]: [box_2 | attempt 2] -> CLOSE
+
+robotics_app  | [gripper_iodd_node-5] [INFO] [gripper_iodd_node]: Command seq 133836130: {'CmdClose': 1, 'CmdOpen': 0}
+
+robotics_app  | [pick_place_node-7] [INFO] [pick_place_node]: [box_2 | attempt 2] -> VERIFY_GRIP
+
+robotics_app  | [pick_place_node-7] [INFO] [pick_place_node]: [box_2 | attempt 2] -> LIFT
+
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Received new action goal
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Accepted new action goal
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Goal reached, success!
+robotics_app  | [pick_place_node-7] [INFO] [pick_place_node]: [box_2 | attempt 2] -> PLACE
+
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Received new action goal
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Accepted new action goal
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Goal reached, success!
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Received new action goal
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Accepted new action goal
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Goal reached, success!
+robotics_app  | [pick_place_node-7] [INFO] [pick_place_node]: [box_2 | attempt 2] -> OPEN
+
+robotics_app  | [gripper_iodd_node-5] [INFO] [gripper_iodd_node]: Command seq 133836131: {'CmdClose': 0, 'CmdOpen': 1}
+
+robotics_app  | [pick_place_node-7] [INFO] [pick_place_node]: [box_2 | attempt 2] -> RETREAT
+
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Received new action goal
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Accepted new action goal
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Goal reached, success!
+robotics_app  | [pick_place_node-7] [INFO] [pick_place_node]: [box_2 | attempt 2] -> HOME
+
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Received new action goal
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Accepted new action goal
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Goal reached, success!
+robotics_app  | [pick_place_node-7] [INFO] [pick_place_node]: [box_2 | attempt 2] -> DONE
+
+robotics_app  | [pick_place_node-7] [INFO] [pick_place_node]: object box_2 placed successfully (attempt 2)
+
+robotics_app  | [pick_place_node-7] [INFO] [pick_place_node]: Detection 'box_3' accepted (confidence 0.89) at base_link (0.352, -0.298, 0.031)
+
+robotics_app  | [pick_place_node-7] [INFO] [pick_place_node]: [box_3 | attempt 0] -> HOME
+
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Received new action goal
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Accepted new action goal
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Goal reached, success!
+robotics_app  | [gripper_iodd_node-5] [INFO] [gripper_iodd_node]: Command seq 133836132: {'CmdClose': 0, 'CmdOpen': 1}
+
+robotics_app  | [pick_place_node-7] [INFO] [pick_place_node]: [box_3 | attempt 1] -> PRE_GRASP
+
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Received new action goal
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Accepted new action goal
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Goal reached, success!
+robotics_app  | [pick_place_node-7] [INFO] [pick_place_node]: [box_3 | attempt 1] -> GRASP
+
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Received new action goal
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Accepted new action goal
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Goal reached, success!
+robotics_app  | [pick_place_node-7] [INFO] [pick_place_node]: [box_3 | attempt 1] -> CLOSE
+
+robotics_app  | [gripper_iodd_node-5] [INFO] [gripper_iodd_node]: Command seq 133836133: {'CmdClose': 1, 'CmdOpen': 0}
+
+robotics_app  | [pick_place_node-7] [INFO] [pick_place_node]: [box_3 | attempt 1] -> VERIFY_GRIP
+
+robotics_app  | [pick_place_node-7] [ERROR] [pick_place_node]: MISSED GRASP on box_3: GripperClosed=1 but PartGripped=0 - lift cancelled
+
+robotics_app  | [pick_place_node-7] [INFO] [pick_place_node]: [box_3 | attempt 1] -> RECOVER
+
+robotics_app  | [gripper_iodd_node-5] [INFO] [gripper_iodd_node]: Command seq 133836134: {'CmdClose': 0, 'CmdOpen': 1}
+
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Received new action goal
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Accepted new action goal
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Goal reached, success!
+robotics_app  | [pick_place_node-7] [WARN] [pick_place_node]: attempt 1 failed (missed grasp); retrying
+
+robotics_app  | [pick_place_node-7] [INFO] [pick_place_node]: [box_3 | attempt 2] -> PRE_GRASP
+
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Received new action goal
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Accepted new action goal
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Goal reached, success!
+robotics_app  | [pick_place_node-7] [INFO] [pick_place_node]: [box_3 | attempt 2] -> GRASP
+
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Received new action goal
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Accepted new action goal
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Goal reached, success!
+robotics_app  | [pick_place_node-7] [INFO] [pick_place_node]: [box_3 | attempt 2] -> CLOSE
+
+robotics_app  | [gripper_iodd_node-5] [INFO] [gripper_iodd_node]: Command seq 133836135: {'CmdClose': 1, 'CmdOpen': 0}
+
+robotics_app  | [pick_place_node-7] [INFO] [pick_place_node]: [box_3 | attempt 2] -> VERIFY_GRIP
+
+robotics_app  | [pick_place_node-7] [ERROR] [pick_place_node]: MISSED GRASP on box_3: GripperClosed=1 but PartGripped=0 - lift cancelled
+
+robotics_app  | [pick_place_node-7] [INFO] [pick_place_node]: [box_3 | attempt 2] -> RECOVER
+
+robotics_app  | [gripper_iodd_node-5] [INFO] [gripper_iodd_node]: Command seq 133836136: {'CmdClose': 0, 'CmdOpen': 1}
+
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Received new action goal
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Accepted new action goal
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Goal reached, success!
+robotics_app  | [pick_place_node-7] [INFO] [pick_place_node]: [box_3 | attempt 2] -> ABORTED
+
+robotics_app  | [pick_place_node-7] [ERROR] [pick_place_node]: ABORT box_3: missed grasp - giving up after 2 attempts
+
+robotics_app  | [gripper_iodd_node-5] [INFO] [gripper_iodd_node]: Command seq 133836137: {'CmdClose': 0, 'CmdOpen': 1}
+
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Received new action goal
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Accepted new action goal
+robotics_app  | [ros2_control_node-2] [INFO] [joint_trajectory_controller]: Goal reached, success!
+robotics_app  | [pick_place_node-7] [INFO] [pick_place_node]: 
+
+robotics_app  | [pick_place_node-7] ================================================================
+
+robotics_app  | [pick_place_node-7]  PICK-AND-PLACE DEMO SUMMARY
+
+robotics_app  | [pick_place_node-7] ================================================================
+
+robotics_app  | [pick_place_node-7]  box_1          PLACED (attempts: 1)
+
+robotics_app  | [pick_place_node-7]  low_conf_box   REJECTED - confidence 0.35 below threshold 0.70
+
+robotics_app  | [pick_place_node-7]  ghost          REJECTED - camera marked detection as invalid
+
+robotics_app  | [pick_place_node-7]  far_box        REJECTED - out of reach: grasp point is 1.393 m from the shoulder (max 0.8 m)
+
+robotics_app  | [pick_place_node-7]  box_2          PLACED (attempts: 2)
+
+robotics_app  | [pick_place_node-7]  box_3          ABORTED - missed grasp - giving up after 2 attempts
+
+robotics_app  | [pick_place_node-7]  Gripper CycleCounter: 5   GrippingForce: 60
+
+robotics_app  | [pick_place_node-7] ================================================================
+
+robotics_app  | 1797133896: Client pick_place_node disconnected.
+robotics_app  | [pick_place_node-7] Exception ignored while calling deallocator <function Executor.__del__ at 0x79eee33e00f0>:
+
+robotics_app  | [pick_place_node-7] Traceback (most recent call last):
+
+robotics_app  | [pick_place_node-7]   File "/opt/ros/lyrical/lib/python3.14/site-packages/rclpy/executors.py", line 348, in __del__
+
+robotics_app  | [pick_place_node-7]     self._sigint_gc.destroy()
+
+robotics_app  | [pick_place_node-7]   File "/opt/ros/lyrical/lib/python3.14/site-packages/rclpy/signals.py", line 70, in destroy
+
+robotics_app  | [pick_place_node-7]     with self.handle:
+
+robotics_app  | [pick_place_node-7] rclpy._rclpy_pybind11.InvalidHandle: cannot use Destroyable because destruction was requested
+
+robotics_app  | [INFO] [pick_place_node-7]: process has finished cleanly [pid 40]
+robotics_app  | [INFO] [vision_publisher_node-6]: sending signal 'SIGINT' to process[vision_publisher_node-6]
+robotics_app  | [INFO] [gripper_iodd_node-5]: sending signal 'SIGINT' to process[gripper_iodd_node-5]
+robotics_app  | 1797133896: Client tg200_gripper_node disconnected.
+robotics_app  | [INFO] [ros2_control_node-2]: sending signal 'SIGINT' to process[ros2_control_node-2]
+robotics_app  | [INFO] [robot_state_publisher-1]: sending signal 'SIGINT' to process[robot_state_publisher-1]
+robotics_app  | [ros2_control_node-2] [INFO] [rclcpp]: signal_handler(signum=2)
+robotics_app  | [ros2_control_node-2] [INFO] [controller_manager]: Shutdown request received....
+robotics_app  | [ros2_control_node-2] [INFO] [controller_manager]: Shutting down all controllers in the controller manager.
+robotics_app  | [ros2_control_node-2] [INFO] [controller_manager]: Deactivating controller 'joint_state_broadcaster'
+robotics_app  | [ros2_control_node-2] [INFO] [controller_manager]: Shutting down controller 'joint_state_broadcaster'
+robotics_app  | [ros2_control_node-2] [INFO] [controller_manager]: Deactivating controller 'joint_trajectory_controller'
+robotics_app  | [ros2_control_node-2] [INFO] [controller_manager]: Shutting down controller 'joint_trajectory_controller'
+robotics_app  | [ros2_control_node-2] [INFO] [resource_manager]: 'deactivate' hardware 'ur5e' 
+robotics_app  | [ros2_control_node-2] [INFO] [resource_manager]: Successful 'deactivate' of hardware 'ur5e'
+robotics_app  | [ros2_control_node-2] [INFO] [resource_manager]: 'shutdown' hardware 'ur5e' 
+robotics_app  | [ros2_control_node-2] [INFO] [resource_manager]: Successful 'shutdown' of hardware 'ur5e'
+robotics_app  | [ros2_control_node-2] [INFO] [controller_manager]: Shutting down the controller manager.
+robotics_app  | [robot_state_publisher-1] [INFO] [rclcpp]: signal_handler(signum=2)
+robotics_app  | [ros2_control_node-2] [INFO] [controller_manager.pal_statistics]: Async messages lost 0
+robotics_app  | [ros2_control_node-2] [INFO] [controller_manager.pal_statistics]: publish_async_failures_ 0
+robotics_app  | [ros2_control_node-2] [INFO] [controller_manager.pal_statistics]: Async messages lost 0
+robotics_app  | [ros2_control_node-2] [INFO] [controller_manager.pal_statistics]: publish_async_failures_ 0
+robotics_app  | [INFO] [robot_state_publisher-1]: process has finished cleanly [pid 34]
+robotics_app  | [INFO] [ros2_control_node-2]: process has finished cleanly [pid 35]
+robotics_app  | [INFO] [gripper_iodd_node-5]: process has finished cleanly [pid 38]
+robotics_app  | [INFO] [vision_publisher_node-6]: process has finished cleanly [pid 39]
+robotics_app  | [entrypoint] finished (exit code 0)
+
+robotics_app exited with code 0
+ Compose Stopping Aborting on container exit...
+ Container robotics_app Stopping 
+ Container robotics_app Stopped 

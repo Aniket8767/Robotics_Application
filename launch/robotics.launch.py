@@ -21,11 +21,14 @@ from launch.substitutions import Command, LaunchConfiguration
 from launch_ros.actions import Node
 from launch_ros.parameter_descriptions import ParameterValue
 
+PICK_PLACE_EXIT_FILE = "/tmp/pick_place_exit_code"
+
 
 def generate_launch_description():
     share = get_package_share_directory("robotics_app")
     ur_share = get_package_share_directory("ur_description")
     config_file = LaunchConfiguration("config_file")
+    controllers_file = os.path.join(share, "config", "controllers.yaml")
 
     # Official UR5e description wired to mock_components/GenericSystem hardware.
     robot_description = ParameterValue(
@@ -39,13 +42,16 @@ def generate_launch_description():
 
     control_node = Node(
         package="controller_manager", executable="ros2_control_node",
-        parameters=[os.path.join(share, "config", "controllers.yaml")],
+        parameters=[controllers_file],
         remappings=[("~/robot_description", "/robot_description")],
         output="screen")
 
     spawners = [
         Node(package="controller_manager", executable="spawner",
+             # ros2_control 6.x does not forward controller params from the
+             # controller_manager file, so each spawner loads them explicitly.
              arguments=[name, "--controller-manager", "/controller_manager",
+                        "--param-file", controllers_file,
                         "--controller-manager-timeout", "60"],
              output="screen")
         for name in ("joint_state_broadcaster", "joint_trajectory_controller")
@@ -60,9 +66,14 @@ def generate_launch_description():
                       parameters=app_params, output="screen", emulate_tty=True)
 
     # When the demo is finished (pick_place_node exits) stop all other processes.
-    stop_all_when_done = RegisterEventHandler(OnProcessExit(
-        target_action=pick_place,
-        on_exit=[EmitEvent(event=Shutdown(reason="pick-and-place demo finished"))]))
+    # Its exit code is saved so entrypoint.sh can return it: a failed demo fails the container.
+    def on_pick_place_exit(event, context):
+        with open(PICK_PLACE_EXIT_FILE, "w") as f:
+            f.write(str(event.returncode))
+        return [EmitEvent(event=Shutdown(reason=f"pick-and-place finished (exit code {event.returncode})"))]
+
+    stop_all_when_done = RegisterEventHandler(OnProcessExit(target_action=pick_place,
+                                                            on_exit=on_pick_place_exit))
 
     return LaunchDescription([
         DeclareLaunchArgument("config_file", default_value=os.path.join(share, "config", "settings.yaml"),

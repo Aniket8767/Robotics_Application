@@ -45,3 +45,10 @@ def test_find_busy_ports_reports_bound_port():
     finally:
         s.close()
     assert e2e.find_busy_ports([busy]) == []
+
+
+def test_forbidden_markers_detect_crash_lines():
+    log = ("[gripper_iodd_node-5] [FATAL] [gripper_iodd_node]: RCLError: failed to initialize wait set\n"
+           "[ERROR] [gripper_iodd_node-5]: process has died [pid 37, exit code 1]\n")
+    assert e2e.find_present_markers(log, e2e.FORBIDDEN_MARKERS) == e2e.FORBIDDEN_MARKERS
+    assert e2e.find_present_markers("[INFO] all good\n", e2e.FORBIDDEN_MARKERS) == []
