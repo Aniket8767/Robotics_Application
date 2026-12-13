@@ -192,6 +192,7 @@ docker image ls robotics-app                      # check the image size
 ## 8. Real output (abridged)
 
 Excerpt from an actual run, captured by `scripts/e2e_check.py demo` (full log: [docs/evidence/e2e-demo-1.log](docs/evidence/e2e-demo-1.log)):
+The detected positions vary by a few millimetres from run to run, because the simulated camera adds noise.
 
 ```
 [entrypoint] Mosquitto running (MQTT :1883, WebSockets :9001)
@@ -202,7 +203,7 @@ Excerpt from an actual run, captured by `scripts/e2e_check.py demo` (full log: [
 [gripper_iodd_node-5] [INFO] [gripper_iodd_node]:   Parameter CycleCounter: index 65, ro, UIntegerT/32 bit, default 0
 [pick_place_node-7] [INFO] [pick_place_node]: Set GrippingForce (index 64) -> OK value=60
 [pick_place_node-7] [INFO] [pick_place_node]: Write to CycleCounter correctly rejected: Parameter 'CycleCounter' (index 65) is read-only (accessRights='ro')
-[pick_place_node-7] [INFO] [pick_place_node]: Detection 'box_1' accepted (confidence 0.96) at base_link (0.399, 0.202, 0.028)
+[pick_place_node-7] [INFO] [pick_place_node]: Detection 'box_1' accepted (confidence 0.96) at base_link (0.399, 0.198, 0.030)
 [pick_place_node-7] [INFO] [pick_place_node]: [box_1 | attempt 1] -> PRE_GRASP
 [pick_place_node-7] [INFO] [pick_place_node]: [box_1 | attempt 1] -> GRASP
 [pick_place_node-7] [INFO] [pick_place_node]: [box_1 | attempt 1] -> CLOSE
@@ -216,12 +217,12 @@ Excerpt from an actual run, captured by `scripts/e2e_check.py demo` (full log: [
 [pick_place_node-7] [INFO] [pick_place_node]: object box_1 placed successfully (attempt 1)
 [pick_place_node-7] [WARN] [pick_place_node]: Detection 'low_conf_box' rejected: confidence 0.35 below threshold 0.70
 [pick_place_node-7] [WARN] [pick_place_node]: Detection 'ghost' rejected: camera marked detection as invalid
-[pick_place_node-7] [WARN] [pick_place_node]: Detection 'far_box' rejected: out of reach: grasp point is 1.394 m from the shoulder (max 0.8 m)
-[pick_place_node-7] [INFO] [pick_place_node]: Detection 'box_2' accepted (confidence 0.91) at base_link (0.500, -0.155, 0.027)
+[pick_place_node-7] [WARN] [pick_place_node]: Detection 'far_box' rejected: out of reach: grasp point is 1.390 m from the shoulder (max 0.8 m)
+[pick_place_node-7] [INFO] [pick_place_node]: Detection 'box_2' accepted (confidence 0.91) at base_link (0.501, -0.150, 0.030)
 [pick_place_node-7] [ERROR] [pick_place_node]: MISSED GRASP on box_2: GripperClosed=1 but PartGripped=0 - lift cancelled
 [pick_place_node-7] [WARN] [pick_place_node]: attempt 1 failed (missed grasp); retrying
 [pick_place_node-7] [INFO] [pick_place_node]: object box_2 placed successfully (attempt 2)
-[pick_place_node-7] [INFO] [pick_place_node]: Detection 'box_3' accepted (confidence 0.89) at base_link (0.351, -0.296, 0.031)
+[pick_place_node-7] [INFO] [pick_place_node]: Detection 'box_3' accepted (confidence 0.89) at base_link (0.352, -0.298, 0.029)
 [pick_place_node-7] [ERROR] [pick_place_node]: MISSED GRASP on box_3: GripperClosed=1 but PartGripped=0 - lift cancelled
 [pick_place_node-7] [WARN] [pick_place_node]: attempt 1 failed (missed grasp); retrying
 [pick_place_node-7] [ERROR] [pick_place_node]: MISSED GRASP on box_3: GripperClosed=1 but PartGripped=0 - lift cancelled
