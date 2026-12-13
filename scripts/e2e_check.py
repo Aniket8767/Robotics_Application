@@ -72,6 +72,19 @@ def find_missing_markers(log_text: str, markers: list[str]) -> list[str]:
     return [m for m in markers if not re.search(m, log_text, re.MULTILINE)]
 
 
+SIGINT_LINE = r"\[entrypoint\] SIGINT received"
+# Earliest sign every node process exists (used by `shutdown --early`).
+NODES_STARTED = r"\[pick_place_node-\d+\]: process started"
+
+
+def stopped_during_startup(log_text: str) -> bool:
+    """True when the SIGINT arrived before the app reported it was ready."""
+    sigint = re.search(SIGINT_LINE, log_text)
+    if sigint is None:
+        return False
+    return re.search(READY, log_text[:sigint.start()]) is None
+
+
 def find_busy_ports(ports: list[int], host: str = "127.0.0.1") -> list[int]:
     """Return the ports that cannot be bound on the host (already used by something)."""
     busy = []
@@ -172,7 +185,12 @@ def run_shutdown(log_path: Path, early: bool) -> int:
     if not preflight() or not start_detached():
         return 2
     if early:
-        time.sleep(5)                       # still starting: controllers spawning
+        # Stop as soon as the node processes exist: controllers are still spawning.
+        if not wait_for_log(NODES_STARTED, 60):
+            write_log(log_path, container_logs())
+            print(f"SHUTDOWN FAIL: node processes not started within 60 s (log: {log_path})")
+            compose("stop", "-t", str(STOP_GRACE_S), capture_output=True)
+            return 1
     elif not wait_for_log(READY, 180):
         write_log(log_path, container_logs())
         print(f"SHUTDOWN FAIL: '{READY}' not seen within 180 s (log: {log_path})")
@@ -192,6 +210,8 @@ def run_shutdown(log_path: Path, early: bool) -> int:
         "no crash lines ([FATAL] / process has died)": not find_present_markers(text, FORBIDDEN_MARKERS),
         "all 5 nodes finished cleanly": not find_missing_markers(text, NODE_EXIT_MARKERS),
     }
+    if early:
+        checks[f"SIGINT arrived before '{READY}' (really during startup)"] = stopped_during_startup(text)
     for name, ok in checks.items():
         print(f"  {'ok  ' if ok else 'FAIL'} {name}")
     ok = all(checks.values())

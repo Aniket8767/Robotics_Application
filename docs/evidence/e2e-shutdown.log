@@ -1,8 +1,8 @@
 [entrypoint] Mosquitto running (MQTT :1883, WebSockets :9001)
 [entrypoint] Dashboard: http://localhost:8080
-1797134278: New connection from 127.0.0.1:57326 on port 1883.
-1797134278: Client <unknown> closed its connection.
-[INFO] [launch]: All log files can be found below /root/.ros/log/2026-12-13-03-57-58-602415-eaaf5f809793-28
+1797143855: New connection from 127.0.0.1:40770 on port 1883.
+1797143855: Client <unknown> closed its connection.
+[INFO] [launch]: All log files can be found below /root/.ros/log/2026-12-13-06-37-36-614073-4a4b68406f67-28
 [INFO] [launch]: Default logging verbosity is set to INFO
 [INFO] [gripper_iodd_node-5]: process started with pid [38]
 [INFO] [vision_publisher_node-6]: process started with pid [39]
@@ -91,33 +91,16 @@
 
 [gripper_iodd_node-5] [WARN] [gripper_iodd_node]: Gripper is SIMULATED - no IO-Link hardware is connected
 
-1797134279: New connection from 127.0.0.1:57565 on port 1883.
-1797134279: New client connected from 127.0.0.1:57565 as tg200_gripper_node (p2, c1, k30).
+1797143857: New connection from 127.0.0.1:55197 on port 1883.
+1797143857: New client connected from 127.0.0.1:55197 as tg200_gripper_node (p2, c1, k30).
 [gripper_iodd_node-5] [INFO] [gripper_iodd_node]: Connected to MQTT broker localhost:1883
 
 [gripper_iodd_node-5] [INFO] [gripper_iodd_node]: Gripper bridge ready on MQTT prefix 'tg200/'
 
-[spawner-3] [INFO] [spawner_joint_state_broadcaster]: waiting for service /controller_manager/list_controllers to become available...
-[ros2_control_node-2] [INFO] [controller_manager]: Loading controller : 'joint_state_broadcaster' of type 'joint_state_broadcaster/JointStateBroadcaster'
-[ros2_control_node-2] [INFO] [controller_manager]: Loading controller 'joint_state_broadcaster'
+[spawner-4] [INFO] [spawner_joint_trajectory_controller]: waiting for service /controller_manager/list_controllers to become available...
 [vision_publisher_node-6] [WARN] [vision_publisher_node]: Camera is SIMULATED - detections come from config/settings.yaml
 
 [vision_publisher_node-6] [INFO] [vision_publisher_node]: Publishing 6 simulated objects in frame 'camera_link'
-
-[spawner-3] [INFO] [spawner_joint_state_broadcaster]: Loaded joint_state_broadcaster
-[ros2_control_node-2] [INFO] [controller_manager]: Configuring controller: 'joint_state_broadcaster'
-[ros2_control_node-2] [INFO] [joint_state_broadcaster]: 'joints' or 'interfaces' parameter is empty. Will try to publish all available state interfaces of the URDF joints.
-[ros2_control_node-2] [INFO] [controller_manager]: Activating controllers: [ joint_state_broadcaster ]
-[ros2_control_node-2] [INFO] [controller_manager]: Requested controller switch from non-realtime loop
-[ros2_control_node-2] [INFO] [controller_manager]: Successfully switched controllers!
-[spawner-3] [INFO] [spawner_joint_state_broadcaster]: Configured and activated joint_state_broadcaster
-[spawner-4] [INFO] [spawner_joint_trajectory_controller]: waiting for service /controller_manager/list_controllers to become available...
-1797134279: New connection from 127.0.0.1:55289 on port 1883.
-1797134279: New client connected from 127.0.0.1:55289 as pick_place_node (p2, c1, k30).
-[pick_place_node-7] [INFO] [pick_place_node]: Connected to MQTT broker localhost:1883
-
-[INFO] [spawner-3]: process has finished cleanly [pid 36]
-[pick_place_node-7] [INFO] [pick_place_node]: Waiting for UR5e controller, joint states, gripper status and TF ...
 
 [spawner-4] [INFO] [spawner_joint_trajectory_controller]: Setting controller param "params_file" to "['/app/install/robotics_app/share/robotics_app/config/controllers.yaml']" for joint_trajectory_controller
 [ros2_control_node-2] [INFO] [controller_manager]: Loading controller : 'joint_trajectory_controller' of type 'joint_trajectory_controller/JointTrajectoryController'
@@ -135,7 +118,25 @@
 [ros2_control_node-2] [INFO] [controller_manager]: Requested controller switch from non-realtime loop
 [ros2_control_node-2] [INFO] [controller_manager]: Successfully switched controllers!
 [spawner-4] [INFO] [spawner_joint_trajectory_controller]: Configured and activated joint_trajectory_controller
+1797143858: New connection from 127.0.0.1:58675 on port 1883.
+1797143858: New client connected from 127.0.0.1:58675 as pick_place_node (p2, c1, k30).
+[spawner-3] [INFO] [spawner_joint_state_broadcaster]: waiting for service /controller_manager/list_controllers to become available...
+[ros2_control_node-2] [INFO] [controller_manager]: Loading controller : 'joint_state_broadcaster' of type 'joint_state_broadcaster/JointStateBroadcaster'
+[ros2_control_node-2] [INFO] [controller_manager]: Loading controller 'joint_state_broadcaster'
+[ros2_control_node-2] [WARN] [controller_manager]: Overrun detected! The controller manager missed its desired rate of 100 Hz. The loop took 12.502472 ms (missed cycles : 2).
+[spawner-3] [INFO] [spawner_joint_state_broadcaster]: Loaded joint_state_broadcaster
+[ros2_control_node-2] [INFO] [controller_manager]: Configuring controller: 'joint_state_broadcaster'
+[ros2_control_node-2] [INFO] [joint_state_broadcaster]: 'joints' or 'interfaces' parameter is empty. Will try to publish all available state interfaces of the URDF joints.
+[pick_place_node-7] [INFO] [pick_place_node]: Connected to MQTT broker localhost:1883
+
+[ros2_control_node-2] [INFO] [controller_manager]: Activating controllers: [ joint_state_broadcaster ]
+[ros2_control_node-2] [INFO] [controller_manager]: Requested controller switch from non-realtime loop
+[ros2_control_node-2] [INFO] [controller_manager]: Successfully switched controllers!
+[spawner-3] [INFO] [spawner_joint_state_broadcaster]: Configured and activated joint_state_broadcaster
 [INFO] [spawner-4]: process has finished cleanly [pid 37]
+[pick_place_node-7] [INFO] [pick_place_node]: Waiting for UR5e controller, joint states, gripper status and TF ...
+
+[INFO] [spawner-3]: process has finished cleanly [pid 36]
 [pick_place_node-7] [INFO] [pick_place_node]: All systems ready - starting pick-and-place
 
 [gripper_iodd_node-5] [INFO] [gripper_iodd_node]: Parameter GrippingForce (index 64) set to 60
@@ -146,7 +147,7 @@
 
 [pick_place_node-7] [INFO] [pick_place_node]: Write to CycleCounter correctly rejected: Parameter 'CycleCounter' (index 65) is read-only (accessRights='ro')
 
-[pick_place_node-7] [INFO] [pick_place_node]: Detection 'box_1' accepted (confidence 0.96) at base_link (0.396, 0.201, 0.028)
+[pick_place_node-7] [INFO] [pick_place_node]: Detection 'box_1' accepted (confidence 0.96) at base_link (0.401, 0.203, 0.033)
 
 [pick_place_node-7] [INFO] [pick_place_node]: [box_1 | attempt 0] -> HOME
 
@@ -157,16 +158,16 @@
 [INFO] [pick_place_node-7]: sending signal 'SIGINT' to process[pick_place_node-7]
 [INFO] [vision_publisher_node-6]: sending signal 'SIGINT' to process[vision_publisher_node-6]
 [INFO] [gripper_iodd_node-5]: sending signal 'SIGINT' to process[gripper_iodd_node-5]
-1797134283: Client tg200_gripper_node disconnected.
+1797143860: Client tg200_gripper_node disconnected.
 [INFO] [ros2_control_node-2]: sending signal 'SIGINT' to process[ros2_control_node-2]
 [INFO] [robot_state_publisher-1]: sending signal 'SIGINT' to process[robot_state_publisher-1]
 [ros2_control_node-2] [INFO] [rclcpp]: signal_handler(signum=2)
 [ros2_control_node-2] [INFO] [controller_manager]: Shutdown request received....
 [ros2_control_node-2] [INFO] [controller_manager]: Shutting down all controllers in the controller manager.
-[ros2_control_node-2] [INFO] [controller_manager]: Deactivating controller 'joint_state_broadcaster'
-[ros2_control_node-2] [INFO] [controller_manager]: Shutting down controller 'joint_state_broadcaster'
 [ros2_control_node-2] [INFO] [controller_manager]: Deactivating controller 'joint_trajectory_controller'
 [ros2_control_node-2] [INFO] [controller_manager]: Shutting down controller 'joint_trajectory_controller'
+[ros2_control_node-2] [INFO] [controller_manager]: Deactivating controller 'joint_state_broadcaster'
+[ros2_control_node-2] [INFO] [controller_manager]: Shutting down controller 'joint_state_broadcaster'
 [ros2_control_node-2] [INFO] [resource_manager]: 'deactivate' hardware 'ur5e' 
 [ros2_control_node-2] [INFO] [resource_manager]: Successful 'deactivate' of hardware 'ur5e'
 [ros2_control_node-2] [INFO] [resource_manager]: 'shutdown' hardware 'ur5e' 
@@ -185,7 +186,7 @@
 
 [pick_place_node-7] Failed to publish log message to rosout: publisher's context is invalid, at ./src/rcl/publisher.c:427
 
-1797134283: Client pick_place_node disconnected.
+1797143860: Client pick_place_node disconnected.
 [INFO] [robot_state_publisher-1]: process has finished cleanly [pid 34]
 [INFO] [ros2_control_node-2]: process has finished cleanly [pid 35]
 [INFO] [gripper_iodd_node-5]: process has finished cleanly [pid 38]

@@ -62,3 +62,11 @@ def test_node_exit_markers_require_every_node():
     assert e2e.find_missing_markers(log, e2e.NODE_EXIT_MARKERS) == []
     without_pick_place = log.rsplit("\n", 1)[0]
     assert len(e2e.find_missing_markers(without_pick_place, e2e.NODE_EXIT_MARKERS)) == 1
+
+
+def test_stopped_during_startup_only_when_ready_comes_after_sigint():
+    sigint = "[entrypoint] SIGINT received - stopping ROS 2 nodes, web UI and MQTT broker ..."
+    ready = "[pick_place_node-7] [INFO] [pick_place_node]: All systems ready - starting pick-and-place"
+    assert e2e.stopped_during_startup("\n".join(["[INFO] spawner started", sigint]))
+    assert not e2e.stopped_during_startup("\n".join([ready, sigint]))
+    assert not e2e.stopped_during_startup(ready)          # no SIGINT at all

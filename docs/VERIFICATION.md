@@ -7,12 +7,12 @@ linux/amd64). Logs are saved in [`docs/evidence/`](evidence/) so you can check t
 
 | Check | Command | Result | Evidence |
 |---|---|---|---|
-| Image build + unit tests inside the Lyrical image | `docker build --progress=plain .` (test stage gates the build) | **65/65 passed**, all 15 scenarios PASS, `BUILD EXIT 0` | `build.log` |
+| Image build + unit tests inside the Lyrical image | `docker build --progress=plain .` (test stage gates the build) | **68/68 passed**, all 15 scenarios PASS, `BUILD EXIT 0` | `build.log` |
 | Image size | `docker image ls robotics-app:lyrical` | **1.38 GB** | `image-size.txt` |
 | Full demo, one command | `python scripts/e2e_check.py demo` | **DEMO PASS**: container exit 0, all 14 log markers, no `[FATAL]` / "process has died" | `e2e-demo-1.log` |
 | Demo run a second time | `python scripts/e2e_check.py demo --no-build` | **DEMO PASS**, `CycleCounter: 5` again (state does not leak between runs) | `e2e-demo-2.log` |
-| Ctrl+C after startup (mid-cycle) | `python scripts/e2e_check.py shutdown` | **SHUTDOWN PASS**: stopped in about 1.2 s, exit 130, all 5 nodes "finished cleanly", trajectory goal cancelled | `e2e-shutdown.log` |
-| Ctrl+C during startup | `python scripts/e2e_check.py shutdown --early` | **SHUTDOWN PASS** (about 1.3 s) | `e2e-shutdown-early.log` |
+| Ctrl+C after startup (mid-cycle) | `python scripts/e2e_check.py shutdown` | **SHUTDOWN PASS**: stopped in about 1.8 s, exit 130, all 5 nodes "finished cleanly", the cycle in progress is aborted with "shutdown requested" | `e2e-shutdown.log` |
+| Ctrl+C during startup | `python scripts/e2e_check.py shutdown --early` | **SHUTDOWN PASS** (about 1.4 s). The checker sends SIGINT as soon as the node processes have started and asserts the SIGINT comes before "All systems ready": in the log it lands while the controllers are still spawning | `e2e-shutdown-early.log` |
 | Live MQTT edge cases (`mosquitto_pub` / `mosquitto_sub` in the container) | `python scripts/e2e_check.py edge` | **EDGE PASS 6/6**: conflict rejected (cmd_seq 900); CycleCounter write rejected (read-only); GrippingForce by index 64 → 80; 300 rejected (out of range); SystemCommand 130 → 50; device/info layout from the IODD | `e2e-edge.log` |
 | Dashboard served | `curl http://localhost:8080/` | HTTP 200; WebSocket handshake on 9001 → `101 Switching Protocols` | (manual) |
 
@@ -40,14 +40,14 @@ paho-mqtt 2.1.0.
 | Container exited at once | `set -u` in the entrypoint + ROS `setup.bash` reads unset variables | `set +u` only while sourcing |
 | `joint_trajectory_controller` failed: `joints` empty | ros2_control 6.x spawner does not receive controller params from the manager file | spawners get `--param-file controllers.yaml` |
 | A failed demo still exited 0 | launch `Shutdown` always returns 0 | launch saves pick_place's exit code; the entrypoint returns it |
-| FATAL `RCLError` on normal shutdown | context shut down while `spin()` was waiting | `run_node` treats that as a normal exit |
+| FATAL `RCLError` on normal shutdown | context shut down while `spin()` was waiting | `run_node` treats only rclpy's shutdown errors (`RCLError`, `InvalidHandle`) as a normal exit and logs them at INFO; any other exception stays FATAL, exit 1 |
 | **Ctrl+C took 20 s and was SIGKILLed** | non-interactive bash starts `&` jobs with SIGINT *ignored* (`SigIgn 0x6`), so `ros2 launch` never saw Ctrl+C | `( trap - INT; exec ros2 launch ... ) &` |
 | Abort logged "could not reach HOME" on Ctrl+C | stop-interrupted motion reported as a motion fault | reported as `shutdown requested` (unit test added) |
 | `mosquitto_pub` / `mosquitto_sub` missing | they are in Ubuntu's `mosquitto-clients` package | package added |
 
 ## 3. Also executed (no Docker)
 
-* Unit tests on Windows: `python scripts/run_tests.py` → 65/65.
+* Unit tests on Windows: `python scripts/run_tests.py` → 68/68.
 * UR5e forward kinematics vs the URDF joint chain of `ur_description` 4.4.1 (200 random poses) and IK round trip.
 * Gripper protocol over a real TCP MQTT broker (amqtt) with the real paho client.
 

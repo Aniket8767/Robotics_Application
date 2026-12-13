@@ -35,6 +35,11 @@ def python_logger(node, name: str) -> logging.Logger:
     return log
 
 
+# Errors rclpy raises when its context is shut down under a waiting spin().
+# Matched by name because RCLError lives in rclpy's private C extension module.
+SHUTDOWN_ERROR_NAMES = ("RCLError", "InvalidHandle")
+
+
 def run_node(factory: Callable[[], "rclpy.node.Node"]) -> None:
     """Standard main(): create node, spin, and always clean up on Ctrl+C."""
     rclpy.init(args=sys.argv)
@@ -46,9 +51,10 @@ def run_node(factory: Callable[[], "rclpy.node.Node"]) -> None:
     except (KeyboardInterrupt, ExternalShutdownException):
         pass
     except Exception as exc:  # startup errors (bad IODD file, broker down, ...)
-        if node is not None and not rclpy.ok():
+        if (node is not None and not rclpy.ok()
+                and type(exc).__name__ in SHUTDOWN_ERROR_NAMES):
             # SIGINT shut the context down while spin() was waiting: a normal shutdown.
-            pass
+            node.get_logger().info(f"spin ended during shutdown: {type(exc).__name__}: {exc}")
         else:
             (node.get_logger() if node else rclpy.logging.get_logger("startup")).fatal(
                 f"{type(exc).__name__}: {exc}")

@@ -31,7 +31,7 @@ The assessment asked for three things:
 | **MQTT** — **Mosquitto** 2 broker, `paho-mqtt` 2 client | gripper communication |
 | `xml.etree.ElementTree` | IODD parsing |
 | **Docker** (multi-stage) + **Docker Compose** | one-command run |
-| pytest | 65 automated tests + Docker end-to-end checks |
+| pytest | 68 automated tests + Docker end-to-end checks |
 | HTML + mqtt.js (bonus) | live dashboard |
 
 **Why there's no MoveIt 2 or Gazebo:** MoveIt 2 (`ros-lyrical-moveit`) and `ur_simulation_gz` **are available for
@@ -171,7 +171,7 @@ required signals exist, and stops with a clear error if they don't.
    ```powershell
    docker compose up --build
    ```
-   The first build downloads the ROS 2 Lyrical base images (ros-base + ros-core, about 0.55 GB compressed) and runs the 65 unit tests
+   The first build downloads the ROS 2 Lyrical base images (ros-base + ros-core, about 0.55 GB compressed) and runs the 68 unit tests
    inside the image. **The build fails if any test fails.** The finished image is **1.38 GB**.
 3. Optional: open **http://localhost:8080** for the live dashboard. To keep the container running after the demo so
    you can watch or experiment:
@@ -247,7 +247,7 @@ python -m venv .venv
 .\.venv\Scripts\python scripts\run_tests.py
 ```
 
-This prints PASS or FAIL for the 15 required scenarios and runs all 65 tests:
+This prints PASS or FAIL for the 15 required scenarios and runs all 68 tests:
 
 | Test file | Covers |
 |---|---|
@@ -329,7 +329,7 @@ robotics_application/
 ├── scripts/entrypoint.sh      broker + dashboard + launch, signal forwarding
 ├── scripts/run_tests.py       PASS/FAIL table
 ├── scripts/e2e_check.py       automated Docker checks (demo / shutdown / edge)
-├── tests/                     65 pytest tests
+├── tests/                     68 pytest tests
 ├── web/index.html             bonus dashboard
 └── docs/                      architecture, MQTT topics, code walkthrough, interview prep, Git guide
 ```

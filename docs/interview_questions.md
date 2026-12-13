@@ -171,7 +171,7 @@ without physics.
     and `config/ur5e`. Apt lists are removed and multi-stage builds are used.
 19. **What does the test stage in the Dockerfile do?** It runs all unit tests inside the Lyrical image. The runtime
     stage copies the test report from it, so the image cannot be built if a test fails.
-20. **Why is the logic separated from the ROS nodes?** It's testable without ROS (65 tests in about 2 s), the nodes
+20. **Why is the logic separated from the ROS nodes?** It's testable without ROS (68 tests in about 2 s), the nodes
     stay simple, and the same logic could run with real hardware drivers.
 
 ## Part D — 10 scenario questions
