@@ -39,8 +39,8 @@ echo "[entrypoint] Mosquitto running (MQTT :1883, WebSockets :9001)"
 
 # 2. Optional web dashboard (bonus) on :8080
 if [[ "${WEB_UI:-true}" == "true" ]]; then
-  python3 -m http.server 8080 --bind 0.0.0.0 \
-      --directory /app/install/robotics_app/share/robotics_app/web >/dev/null 2>&1 &
+  # no-store: the browser always loads the current page (python3 -m http.server sends no cache header)
+  python3 /app/web_server.py 8080 /app/install/robotics_app/share/robotics_app/web >/dev/null 2>&1 &
   WEB_PID=$!
   echo "[entrypoint] Dashboard: http://localhost:8080"
 fi

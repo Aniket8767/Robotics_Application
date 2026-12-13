@@ -49,6 +49,7 @@
                  background:var(--bg); color:var(--text); cursor:pointer; }
   .btns button:hover:not(:disabled) { border-color:var(--muted); }
   .btns button:disabled, #controls input:disabled { opacity:.45; cursor:not-allowed; }
+  .hint { color:var(--muted); font-size:13px; margin-bottom:8px; }
   #ctl-lock { color:var(--warn); font-size:13px; margin-top:8px; min-height:1em; }
   #ctl-status { font-size:13px; margin-top:4px; min-height:1em; }
   #ctl-status.good { color:var(--on); } #ctl-status.bad { color:var(--err); }
@@ -67,10 +68,9 @@
     </section>
     <section class="card" id="controls" style="grid-column:1/-1">
       <h2>Manual control</h2>
+      <div class="hint">Drag a slider and let go: the arm moves there. Unsafe poses are refused by the robot.</div>
       <div id="joints"></div>
       <div class="btns">
-        <button id="btn-move">Move arm</button>
-        <button id="btn-sync">Sync sliders</button>
         <button id="btn-home">Home</button>
         <button id="btn-open">Open gripper</button>
         <button id="btn-close">Close gripper</button>

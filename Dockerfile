@@ -42,7 +42,7 @@ RUN apt-get update \
  && apt-get install -y --no-install-recommends python3-pytest python3-paho-mqtt python3-yaml python3-numpy \
  && rm -rf /var/lib/apt/lists/*
 COPY tests tests
-COPY scripts/run_tests.py scripts/e2e_check.py scripts/
+COPY scripts/run_tests.py scripts/e2e_check.py scripts/web_server.py scripts/
 RUN python3 scripts/run_tests.py > /tmp/test-report.txt 2>&1; status=$?; cat /tmp/test-report.txt; exit $status
 
 # --------------------------------------------------------------------------- #
@@ -66,7 +66,7 @@ COPY --from=build /app/install /app/install
 # Copying the report makes the runtime image depend on the test stage,
 # so `docker compose up --build` always runs the tests first.
 COPY --from=test /tmp/test-report.txt /app/test-report.txt
-COPY scripts/entrypoint.sh /app/entrypoint.sh
+COPY scripts/entrypoint.sh scripts/web_server.py /app/
 RUN sed -i 's/\r$//' /app/entrypoint.sh && chmod +x /app/entrypoint.sh
 
 ENV PYTHONUNBUFFERED=1 \

@@ -112,7 +112,8 @@ class PickPlaceNode(Node):
         self.grasp_script = list(settings.get("gripper", {}).get("simulation", {}).get("grasp_script", []))
         self.control_prefix = mqtt_cfg.get("control_prefix", "robot/control")
         self._ready = threading.Event()
-        self._controls: queue.Queue[ManualCommand] = queue.Queue(maxsize=1)
+        self._controls: queue.Queue[tuple[str, ManualCommand]] = queue.Queue(maxsize=1)
+        self._manual_running = threading.Event()
         self.mqtt.subscribe(f"{self.control_prefix}/+", self._on_control)
         self.worker = threading.Thread(target=self._worker, name="pick_place_worker", daemon=True)
         self.worker.start()
@@ -289,8 +290,10 @@ class PickPlaceNode(Node):
                 raise ControlError("the demo has finished and the node is exiting (start with EXIT_WHEN_DONE=false)")
             if self._demo_busy():
                 raise ControlError("the pick-and-place demo is running - wait until it has finished")
+            if self._manual_running.is_set():
+                raise ControlError("the arm is still executing the previous command")
             command = parse_command(kind, payload, self.home_joints, self.filter_cfg.tcp_offset)
-            self._controls.put_nowait(command)
+            self._controls.put_nowait((kind, command))
         except ControlError as exc:
             self.log.warning(f"Manual command '{kind}' refused: {exc}")
             self._reply(kind, False, str(exc))
@@ -300,9 +303,17 @@ class PickPlaceNode(Node):
     def _run_control(self) -> bool:
         """Worker thread: execute one queued manual command. Returns False if there was none."""
         try:
-            command = self._controls.get_nowait()
+            kind, command = self._controls.get_nowait()
         except queue.Empty:
             return False
+        self._manual_running.set()
+        try:
+            self._execute_control(kind, command)
+        finally:
+            self._manual_running.clear()
+        return True
+
+    def _execute_control(self, kind: str, command: ManualCommand) -> None:
         if command.kind == "restart_demo":
             self.log.info("Manual: restarting the demo")
             self.gripper.open()
@@ -311,12 +322,11 @@ class PickPlaceNode(Node):
             self.scene.reset()
             self.outcomes.clear()
             self._publish_phase(Phase.IDLE, {"object": None})
-            self._reply("restart_demo", True, "demo restarted")
-            return True
+            self._reply(kind, True, "demo restarted")
+            return
         self.log.info(f"Manual: move joints to {[round(v, 3) for v in command.positions]}")
         result = self.arm.move_joints(command.positions)
-        self._reply("joints", result == MoveResult.OK, f"motion {result.value.lower()}")
-        return True
+        self._reply(kind, result == MoveResult.OK, f"motion {result.value.lower()}")
 
     # ------------------------------------------------------------------ #
     # 3D view
@@ -339,7 +349,8 @@ class PickPlaceNode(Node):
         seen = [(d.obj_id, self._camera_to_base(d)) for d in self._snapshot()]
         scene = self.scene.update(q, seen, dict(self.outcomes), self._active_object,
                                   self.gripper.part_gripped())
-        scene["busy"] = not self._ready.is_set() or self._demo_busy() or not self._controls.empty()
+        scene["busy"] = not self._ready.is_set() or self._demo_busy()
+        scene["moving"] = self._manual_running.is_set() or not self._controls.empty()
         try:
             self.mqtt.publish(self.scene_topic, json.dumps(scene))
         except Exception:

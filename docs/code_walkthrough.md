@@ -163,4 +163,6 @@ nodes. `OnProcessExit(pick_place)` → `Shutdown` stops everything when the demo
 
 * `tests/*.py`: see README section 9. `conftest.py` provides the parsed IODD and a `FakeClock`.
 * `scripts/run_tests.py`: runs pytest and prints a PASS/FAIL table for the 15 required scenarios.
+* `scripts/web_server.py`: serves the dashboard files. It is the standard Python file server with one extra header,
+  `Cache-Control: no-store`, so the browser always loads the newest page instead of an old copy.
 * `scripts/entrypoint.sh`: Mosquitto → dashboard → `ros2 launch`. `trap` forwards Ctrl+C to the launch process.
