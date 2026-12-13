@@ -14,7 +14,7 @@ linux/amd64). Logs are saved in [`docs/evidence/`](evidence/) so you can check t
 | Ctrl+C after startup (mid-cycle) | `python scripts/e2e_check.py shutdown` | **SHUTDOWN PASS**: stopped in about 1.8 s, exit 130, all 5 nodes "finished cleanly", the cycle in progress is aborted with "shutdown requested" | `e2e-shutdown.log` |
 | Ctrl+C during startup | `python scripts/e2e_check.py shutdown --early` | **SHUTDOWN PASS** (about 1.4 s). The checker sends SIGINT as soon as the node processes have started and asserts the SIGINT comes before "All systems ready": in the log it lands while the controllers are still spawning | `e2e-shutdown-early.log` |
 | Live MQTT edge cases (`mosquitto_pub` / `mosquitto_sub` in the container) | `python scripts/e2e_check.py edge` | **EDGE PASS 6/6**: conflict rejected (cmd_seq 900); CycleCounter write rejected (read-only); GrippingForce by index 64 → 80; 300 rejected (out of range); SystemCommand 130 → 50; device/info layout from the IODD | `e2e-edge.log` |
-| Dashboard served | `curl http://localhost:8080/` | HTTP 200; WebSocket handshake on 9001 → `101 Switching Protocols` | (manual) |
+| Dashboard served | `curl http://localhost:8080/` | HTTP 200; WebSocket handshake on 9001 → `101 Switching Protocols` | (manual); on 2026-12-13 the dashboard was opened in a browser during a live run and showed the demo updating live (checked by the project owner) |
 
 Versions inside the image: Ubuntu 26.04.1 LTS, Python 3.14.4, ROS_DISTRO=lyrical, controller_manager 6.14.0,
 joint_trajectory_controller 6.11.0, ur_description 4.4.1 (unpacked from the Lyrical .deb), Mosquitto 2.0.22,
@@ -54,7 +54,5 @@ paho-mqtt 2.1.0.
 ## 4. Not verified
 
 * **Pressing Ctrl+C by hand in an interactive `docker compose up` terminal.** The automated checks send the same
-  SIGINT through `docker compose stop` (`stop_signal: SIGINT`), so tini → entrypoint → launch is the same path.
-* **The dashboard in a browser.** It was checked statically: no `innerHTML`, and all MQTT text goes through
   `textContent`. The page is served and the WebSocket handshake works, but it has not been viewed in a browser.
 * No real UR5e, camera or IO-Link hardware. Everything is simulated by design.
