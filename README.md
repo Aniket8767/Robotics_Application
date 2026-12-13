@@ -31,7 +31,7 @@ The assessment asked for three things:
 | **MQTT** — **Mosquitto** 2 broker, `paho-mqtt` 2 client | gripper communication |
 | `xml.etree.ElementTree` | IODD parsing |
 | **Docker** (multi-stage) + **Docker Compose** | one-command run |
-| pytest | 59 automated tests |
+| pytest | 65 automated tests + Docker end-to-end checks |
 | HTML + mqtt.js (bonus) | live dashboard |
 
 **Why there's no MoveIt 2 or Gazebo:** MoveIt 2 (`ros-lyrical-moveit`) and `ur_simulation_gz` **are available for
@@ -171,8 +171,8 @@ required signals exist, and stops with a clear error if they don't.
    ```powershell
    docker compose up --build
    ```
-   The first build downloads the ROS 2 Lyrical base images (ros-base + ros-core, about 0.55 GB compressed) and runs the 59 unit tests
-   inside the image. **The build fails if any test fails.**
+   The first build downloads the ROS 2 Lyrical base images (ros-base + ros-core, about 0.55 GB compressed) and runs the 65 unit tests
+   inside the image. **The build fails if any test fails.** The finished image is **1.38 GB**.
 3. Optional: open **http://localhost:8080** for the live dashboard. To keep the container running after the demo so
    you can watch or experiment:
 
@@ -189,36 +189,51 @@ docker build --target test -t robotics-app-test . # run only the test stage
 docker image ls robotics-app                      # check the image size
 ```
 
-## 8. Expected output (abridged)
+## 8. Real output (abridged)
 
-These lines show the format the code logs. They are **not** captured output; see section 13 for what was verified.
+Excerpt from an actual run, captured by `scripts/e2e_check.py demo` (full log: [docs/evidence/e2e-demo-1.log](docs/evidence/e2e-demo-1.log)):
 
 ```
 [entrypoint] Mosquitto running (MQTT :1883, WebSockets :9001)
-[INFO] [gripper_iodd_node]: Loaded IODD TwoGrip-TG200-IODD1.1.xml: TwoGrip TG-200 (vendor 999, device 5001)
-[INFO] [gripper_iodd_node]:   ProcessDataOut (8 bit): CmdClose=bit0, CmdOpen=bit1
-[INFO] [gripper_iodd_node]:   ProcessDataIn (8 bit): PartGripped=bit0, GripperOpen=bit1, GripperClosed=bit2
-[INFO] [gripper_iodd_node]:   Parameter GrippingForce: index 64, rw, UIntegerT/8 bit, default 50
-[INFO] [gripper_iodd_node]:   Parameter CycleCounter: index 65, ro, UIntegerT/32 bit, default 0
-[INFO] [pick_place_node]: Set GrippingForce (index 64) -> OK value=60
-[INFO] [pick_place_node]: Write to CycleCounter correctly rejected: Parameter 'CycleCounter' (index 65) is read-only ...
-[INFO] [pick_place_node]: Detection 'box_1' accepted (confidence 0.96) at base_link (0.400, 0.200, 0.030)
-[INFO] [pick_place_node]: [box_1 | attempt 1] -> PRE_GRASP ... -> VERIFY_GRIP -> LIFT -> PLACE -> OPEN -> RETREAT -> HOME
-[WARN] [pick_place_node]: Detection 'low_conf_box' rejected: confidence 0.35 below threshold 0.70
-[WARN] [pick_place_node]: Detection 'ghost' rejected: camera marked detection as invalid
-[WARN] [pick_place_node]: Detection 'far_box' rejected: out of reach: grasp point is 1.393 m from the shoulder (max 0.8 m)
-[ERROR] [pick_place_node]: MISSED GRASP on box_2: GripperClosed=1 but PartGripped=0 - lift cancelled
-[WARN] [pick_place_node]: attempt 1 failed (missed grasp); retrying
-[INFO] [pick_place_node]: object box_2 placed successfully (attempt 2)
-[ERROR] [pick_place_node]: ABORT box_3: missed grasp - giving up after 2 attempts
- PICK-AND-PLACE DEMO SUMMARY
- box_1          PLACED (attempts: 1)
- low_conf_box   REJECTED - confidence 0.35 below threshold 0.70
- ghost          REJECTED - camera marked detection as invalid
- far_box        REJECTED - out of reach: ...
- box_2          PLACED (attempts: 2)
- box_3          ABORTED - missed grasp - giving up after 2 attempts
- Gripper CycleCounter: 5   GrippingForce: 60
+[gripper_iodd_node-5] [INFO] [gripper_iodd_node]: Loaded IODD TwoGrip-TG200-IODD1.1.xml: TwoGrip TG-200 (vendor 999, device 5001)
+[gripper_iodd_node-5] [INFO] [gripper_iodd_node]:   ProcessDataOut (8 bit): CmdClose=bit0, CmdOpen=bit1
+[gripper_iodd_node-5] [INFO] [gripper_iodd_node]:   ProcessDataIn (8 bit): PartGripped=bit0, GripperOpen=bit1, GripperClosed=bit2
+[gripper_iodd_node-5] [INFO] [gripper_iodd_node]:   Parameter GrippingForce: index 64, rw, UIntegerT/8 bit, default 50
+[gripper_iodd_node-5] [INFO] [gripper_iodd_node]:   Parameter CycleCounter: index 65, ro, UIntegerT/32 bit, default 0
+[pick_place_node-7] [INFO] [pick_place_node]: Set GrippingForce (index 64) -> OK value=60
+[pick_place_node-7] [INFO] [pick_place_node]: Write to CycleCounter correctly rejected: Parameter 'CycleCounter' (index 65) is read-only (accessRights='ro')
+[pick_place_node-7] [INFO] [pick_place_node]: Detection 'box_1' accepted (confidence 0.96) at base_link (0.399, 0.202, 0.028)
+[pick_place_node-7] [INFO] [pick_place_node]: [box_1 | attempt 1] -> PRE_GRASP
+[pick_place_node-7] [INFO] [pick_place_node]: [box_1 | attempt 1] -> GRASP
+[pick_place_node-7] [INFO] [pick_place_node]: [box_1 | attempt 1] -> CLOSE
+[pick_place_node-7] [INFO] [pick_place_node]: [box_1 | attempt 1] -> VERIFY_GRIP
+[pick_place_node-7] [INFO] [pick_place_node]: [box_1 | attempt 1] -> LIFT
+[pick_place_node-7] [INFO] [pick_place_node]: [box_1 | attempt 1] -> PLACE
+[pick_place_node-7] [INFO] [pick_place_node]: [box_1 | attempt 1] -> OPEN
+[pick_place_node-7] [INFO] [pick_place_node]: [box_1 | attempt 1] -> RETREAT
+[pick_place_node-7] [INFO] [pick_place_node]: [box_1 | attempt 1] -> HOME
+[pick_place_node-7] [INFO] [pick_place_node]: [box_1 | attempt 1] -> DONE
+[pick_place_node-7] [INFO] [pick_place_node]: object box_1 placed successfully (attempt 1)
+[pick_place_node-7] [WARN] [pick_place_node]: Detection 'low_conf_box' rejected: confidence 0.35 below threshold 0.70
+[pick_place_node-7] [WARN] [pick_place_node]: Detection 'ghost' rejected: camera marked detection as invalid
+[pick_place_node-7] [WARN] [pick_place_node]: Detection 'far_box' rejected: out of reach: grasp point is 1.394 m from the shoulder (max 0.8 m)
+[pick_place_node-7] [INFO] [pick_place_node]: Detection 'box_2' accepted (confidence 0.91) at base_link (0.500, -0.155, 0.027)
+[pick_place_node-7] [ERROR] [pick_place_node]: MISSED GRASP on box_2: GripperClosed=1 but PartGripped=0 - lift cancelled
+[pick_place_node-7] [WARN] [pick_place_node]: attempt 1 failed (missed grasp); retrying
+[pick_place_node-7] [INFO] [pick_place_node]: object box_2 placed successfully (attempt 2)
+[pick_place_node-7] [INFO] [pick_place_node]: Detection 'box_3' accepted (confidence 0.89) at base_link (0.351, -0.296, 0.031)
+[pick_place_node-7] [ERROR] [pick_place_node]: MISSED GRASP on box_3: GripperClosed=1 but PartGripped=0 - lift cancelled
+[pick_place_node-7] [WARN] [pick_place_node]: attempt 1 failed (missed grasp); retrying
+[pick_place_node-7] [ERROR] [pick_place_node]: MISSED GRASP on box_3: GripperClosed=1 but PartGripped=0 - lift cancelled
+[pick_place_node-7] [ERROR] [pick_place_node]: ABORT box_3: missed grasp - giving up after 2 attempts
+[pick_place_node-7]  PICK-AND-PLACE DEMO SUMMARY
+[pick_place_node-7]  box_1          PLACED (attempts: 1)
+[pick_place_node-7]  low_conf_box   REJECTED - confidence 0.35 below threshold 0.70
+[pick_place_node-7]  ghost          REJECTED - camera marked detection as invalid
+[pick_place_node-7]  far_box        REJECTED - out of reach: grasp point is 1.394 m from the shoulder (max 0.8 m)
+[pick_place_node-7]  box_2          PLACED (attempts: 2)
+[pick_place_node-7]  box_3          ABORTED - missed grasp - giving up after 2 attempts
+[pick_place_node-7]  Gripper CycleCounter: 5   GrippingForce: 60
 [entrypoint] finished (exit code 0)
 ```
 
@@ -232,7 +247,7 @@ python -m venv .venv
 .\.venv\Scripts\python scripts\run_tests.py
 ```
 
-This prints PASS or FAIL for the 15 required scenarios and runs all 59 tests:
+This prints PASS or FAIL for the 15 required scenarios and runs all 65 tests:
 
 | Test file | Covers |
 |---|---|
@@ -268,7 +283,17 @@ ros2 run tf2_ros tf2_echo base_link camera_link
 ros2 control list_controllers
 ```
 
-### 9.3 Verifying a successful run
+### 9.3 Automated Docker checks (needs Docker Desktop running)
+
+```powershell
+python scripts/e2e_check.py demo        # one-command run: exit 0 + expected summary, no crashed nodes
+python scripts/e2e_check.py shutdown    # Ctrl+C (SIGINT) mid-run: stops < 20 s, exit 130, all 5 nodes exit cleanly
+python scripts/e2e_check.py shutdown --early   # Ctrl+C while still starting up
+python scripts/e2e_check.py edge        # 6 live MQTT edge cases inside the container
+```
+Each prints `PASS`/`FAIL` and writes its log to `docs/evidence/`. Results of the recorded runs: [docs/VERIFICATION.md](docs/VERIFICATION.md).
+
+### 9.4 Verifying a successful run
 * The summary shows `box_1 PLACED (attempts: 1)`, `box_2 PLACED (attempts: 2)`, `box_3 ABORTED`, and three `REJECTED`.
 * `Gripper CycleCounter: 5` (five close cycles: 1 + 2 + 2).
 * The container exits by itself with code 0 (`docker compose ps -a`), or Ctrl+C prints
@@ -303,7 +328,8 @@ robotics_application/
 │   ├── settings.py  ros_helpers.py
 ├── scripts/entrypoint.sh      broker + dashboard + launch, signal forwarding
 ├── scripts/run_tests.py       PASS/FAIL table
-├── tests/                     59 pytest tests
+├── scripts/e2e_check.py       automated Docker checks (demo / shutdown / edge)
+├── tests/                     65 pytest tests
 ├── web/index.html             bonus dashboard
 └── docs/                      architecture, MQTT topics, code walkthrough, interview prep, Git guide
 ```
@@ -318,6 +344,9 @@ robotics_application/
 | UR5e files from `ur_description` (copied in the Docker build, not stored in the repo) | official robot model; only `urdf/` and `config/ur5e` are kept, and meshes/RViz are dropped to save space |
 | `web/index.html` | optional bonus dashboard |
 | `requirements.txt`, `.venv` (not committed) | run the unit tests on a laptop without ROS |
+| `scripts/e2e_check.py` | automated end-to-end verification of the Docker run (demo, Ctrl+C, live MQTT edge cases) |
+| `docs/evidence/` | captured logs of those runs, as proof of what was executed |
+| `mosquitto-clients` (Ubuntu package in the image) | provides `mosquitto_pub` / `mosquitto_sub` for the manual edge-case tests |
 
 ## 11. Troubleshooting
 

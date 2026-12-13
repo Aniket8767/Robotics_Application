@@ -1,1069 +1,197 @@
---progress is a global compose flag, better use `docker compose --progress xx build ...
- Image robotics-app:lyrical Building 
-#1 [internal] load local bake definitions
-#1 reading from stdin 714B done
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 3.50kB 0.0s done
 #1 DONE 0.0s
 
-#2 [internal] load build definition from Dockerfile
-#2 transferring dockerfile: 3.49kB 0.0s done
-#2 DONE 0.1s
+#2 [auth] docker/dockerfile:pull token for registry-1.docker.io
+#2 DONE 0.0s
 
 #3 resolve image config for docker-image://docker.io/docker/dockerfile:1
-#3 ...
+#3 DONE 1.8s
 
-#4 [auth] docker/dockerfile:pull token for registry-1.docker.io
-#4 DONE 0.0s
+#4 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#4 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
+#4 CACHED
 
-#3 resolve image config for docker-image://docker.io/docker/dockerfile:1
-#3 DONE 3.6s
+#5 [internal] load metadata for docker.io/library/ros:lyrical-ros-base
+#5 ...
 
-#5 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
-#5 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
-#5 DONE 0.1s
+#6 [auth] library/ros:pull token for registry-1.docker.io
+#6 DONE 0.0s
 
-#5 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
-#5 sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315 0B / 15.19MB 0.2s
-#5 sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315 1.05MB / 15.19MB 0.6s
-#5 sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315 2.10MB / 15.19MB 0.9s
-#5 sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315 3.15MB / 15.19MB 1.2s
-#5 sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315 4.19MB / 15.19MB 1.5s
-#5 sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315 5.24MB / 15.19MB 1.8s
-#5 sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315 6.29MB / 15.19MB 2.1s
-#5 sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315 7.34MB / 15.19MB 2.3s
-#5 sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315 8.39MB / 15.19MB 2.6s
-#5 sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315 9.44MB / 15.19MB 2.9s
-#5 sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315 10.49MB / 15.19MB 3.2s
-#5 sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315 11.53MB / 15.19MB 3.5s
-#5 sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315 12.58MB / 15.19MB 3.8s
-#5 sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315 13.63MB / 15.19MB 4.1s
-#5 sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315 14.68MB / 15.19MB 4.4s
-#5 sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315 15.19MB / 15.19MB 4.4s done
-#5 extracting sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315
-#5 extracting sha256:03f648a05b5780c2a0e4b43c93eb1838c6b9b32131b25f4199f42a788d106315 0.3s done
-#5 DONE 4.8s
+#7 [internal] load metadata for docker.io/library/ros:lyrical-ros-core
+#7 DONE 1.6s
 
-#6 [internal] load metadata for docker.io/library/ros:lyrical-ros-core
-#6 ...
+#5 [internal] load metadata for docker.io/library/ros:lyrical-ros-base
+#5 DONE 1.7s
 
-#7 [auth] library/ros:pull token for registry-1.docker.io
-#7 DONE 0.0s
+#8 [internal] load .dockerignore
+#8 transferring context: 118B done
+#8 DONE 0.0s
 
-#8 [internal] load metadata for docker.io/library/ros:lyrical-ros-base
-#8 DONE 2.2s
-
-#6 [internal] load metadata for docker.io/library/ros:lyrical-ros-core
-#6 DONE 2.2s
-
-#9 [internal] load .dockerignore
-#9 transferring context: 118B done
-#9 DONE 0.1s
+#9 [runtime 1/7] FROM docker.io/library/ros:lyrical-ros-core@sha256:db1376a2739e7a7b40434c38e57398842c10f7a4d88b3098ea5ac879d592b436
+#9 resolve docker.io/library/ros:lyrical-ros-core@sha256:db1376a2739e7a7b40434c38e57398842c10f7a4d88b3098ea5ac879d592b436 0.0s done
+#9 DONE 0.0s
 
 #10 [build  1/12] FROM docker.io/library/ros:lyrical-ros-base@sha256:2c189bf7c3778598c7e3146caaad8a5bef6c68a35994656ba1374248e8bab65f
 #10 resolve docker.io/library/ros:lyrical-ros-base@sha256:2c189bf7c3778598c7e3146caaad8a5bef6c68a35994656ba1374248e8bab65f 0.0s done
-#10 ...
+#10 DONE 0.0s
 
 #11 [internal] load build context
-#11 transferring context: 166.33kB 0.0s done
-#11 DONE 0.2s
+#11 transferring context: 1.83kB done
+#11 DONE 0.0s
 
-#12 [runtime 1/7] FROM docker.io/library/ros:lyrical-ros-core@sha256:db1376a2739e7a7b40434c38e57398842c10f7a4d88b3098ea5ac879d592b436
-#12 resolve docker.io/library/ros:lyrical-ros-core@sha256:db1376a2739e7a7b40434c38e57398842c10f7a4d88b3098ea5ac879d592b436 0.0s done
-#12 DONE 0.4s
+#12 [build  7/12] COPY robotics_app robotics_app
+#12 CACHED
 
-#10 [build  1/12] FROM docker.io/library/ros:lyrical-ros-base@sha256:2c189bf7c3778598c7e3146caaad8a5bef6c68a35994656ba1374248e8bab65f
-#10 sha256:3d6c2c8ee900d5fed4ab243e5a26a676101992038cd5b63a0ad57707e0f72526 0B / 25.80MB 0.2s
-#10 ...
+#13 [build  8/12] COPY launch launch
+#13 CACHED
 
-#12 [runtime 1/7] FROM docker.io/library/ros:lyrical-ros-core@sha256:db1376a2739e7a7b40434c38e57398842c10f7a4d88b3098ea5ac879d592b436
-#12 sha256:b8f3ba53b22c98784287146a4793ee45b98098689d56da3b6ca8a7509712a731 195B / 195B 0.3s done
-#12 sha256:fb13c11753a737d4e184b2bb81c59db2e92eefd5984a343691bc3dcbd1082b99 10.49MB / 137.27MB 6.0s
-#12 sha256:771abf86a2e3454c1c9e06b64815a4682778f80b19c4632b9ed5c4febd123ca2 91.84kB / 91.84kB 1.2s done
-#12 sha256:334c31db49112e37808db1c2bc988226efcc949b39cf1968af5ee78327ddd900 4.19MB / 9.76MB 6.0s
-#12 sha256:4885699acff7a1d2a18a8a0f904622597165dc94c978eb9dc7e488cd625d5325 741.85kB / 741.85kB 2.6s done
-#12 sha256:061e132f606220c8d42ae98242ab863bbc69f6f6c8c843fe203da74664d22264 407B / 407B 0.5s done
-#12 sha256:07873f573b71b12308b6c7fe38318dd9970613a2c6bc77b3bfe5cb60a7bee04f 3.15MB / 42.17MB 4.4s
-#12 sha256:334c31db49112e37808db1c2bc988226efcc949b39cf1968af5ee78327ddd900 5.24MB / 9.76MB 6.5s
-#12 sha256:334c31db49112e37808db1c2bc988226efcc949b39cf1968af5ee78327ddd900 6.29MB / 9.76MB 7.2s
-#12 sha256:334c31db49112e37808db1c2bc988226efcc949b39cf1968af5ee78327ddd900 7.34MB / 9.76MB 8.3s
-#12 sha256:334c31db49112e37808db1c2bc988226efcc949b39cf1968af5ee78327ddd900 8.39MB / 9.76MB 9.2s
-#12 sha256:334c31db49112e37808db1c2bc988226efcc949b39cf1968af5ee78327ddd900 9.44MB / 9.76MB 10.1s
-#12 sha256:07873f573b71b12308b6c7fe38318dd9970613a2c6bc77b3bfe5cb60a7bee04f 6.29MB / 42.17MB 8.4s
-#12 sha256:334c31db49112e37808db1c2bc988226efcc949b39cf1968af5ee78327ddd900 9.76MB / 9.76MB 10.2s done
-#12 sha256:fb13c11753a737d4e184b2bb81c59db2e92eefd5984a343691bc3dcbd1082b99 17.83MB / 137.27MB 10.7s
-#12 sha256:07873f573b71b12308b6c7fe38318dd9970613a2c6bc77b3bfe5cb60a7bee04f 9.44MB / 42.17MB 11.1s
-#12 sha256:07873f573b71b12308b6c7fe38318dd9970613a2c6bc77b3bfe5cb60a7bee04f 12.58MB / 42.17MB 13.8s
-#12 sha256:fb13c11753a737d4e184b2bb81c59db2e92eefd5984a343691bc3dcbd1082b99 25.17MB / 137.27MB 15.8s
-#12 ...
-
-#10 [build  1/12] FROM docker.io/library/ros:lyrical-ros-base@sha256:2c189bf7c3778598c7e3146caaad8a5bef6c68a35994656ba1374248e8bab65f
-#10 sha256:3d6c2c8ee900d5fed4ab243e5a26a676101992038cd5b63a0ad57707e0f72526 5.24MB / 25.80MB 13.4s
-#10 sha256:3a705dff9c0180024263edb1432c2803fbefc72169fdb559fdbaf1e4dcb7b7fe 130.89kB / 130.89kB 0.4s done
-#10 sha256:217929b44bc805f017eb50ec0e1c5e20772a46edcc36b2d02faf4729b6ac65ce 393.55kB / 393.55kB 0.7s done
-#10 sha256:d7020cee7e29cadff791b30c08b693b290f1818c8cb5c1508329d8f30503a01e 2.10MB / 124.91MB 4.8s
-#10 ...
-
-#12 [runtime 1/7] FROM docker.io/library/ros:lyrical-ros-core@sha256:db1376a2739e7a7b40434c38e57398842c10f7a4d88b3098ea5ac879d592b436
-#12 sha256:07873f573b71b12308b6c7fe38318dd9970613a2c6bc77b3bfe5cb60a7bee04f 15.73MB / 42.17MB 16.7s
-#12 sha256:fb13c11753a737d4e184b2bb81c59db2e92eefd5984a343691bc3dcbd1082b99 32.51MB / 137.27MB 20.9s
-#12 sha256:07873f573b71b12308b6c7fe38318dd9970613a2c6bc77b3bfe5cb60a7bee04f 18.87MB / 42.17MB 19.5s
-#12 sha256:07873f573b71b12308b6c7fe38318dd9970613a2c6bc77b3bfe5cb60a7bee04f 22.02MB / 42.17MB 22.1s
-#12 sha256:fb13c11753a737d4e184b2bb81c59db2e92eefd5984a343691bc3dcbd1082b99 36.70MB / 137.27MB 26.0s
-#12 ...
-
-#10 [build  1/12] FROM docker.io/library/ros:lyrical-ros-base@sha256:2c189bf7c3778598c7e3146caaad8a5bef6c68a35994656ba1374248e8bab65f
-#10 sha256:3d6c2c8ee900d5fed4ab243e5a26a676101992038cd5b63a0ad57707e0f72526 12.58MB / 25.80MB 23.6s
-#10 sha256:d7020cee7e29cadff791b30c08b693b290f1818c8cb5c1508329d8f30503a01e 10.49MB / 124.91MB 15.0s
-#10 ...
-
-#12 [runtime 1/7] FROM docker.io/library/ros:lyrical-ros-core@sha256:db1376a2739e7a7b40434c38e57398842c10f7a4d88b3098ea5ac879d592b436
-#12 sha256:07873f573b71b12308b6c7fe38318dd9970613a2c6bc77b3bfe5cb60a7bee04f 25.17MB / 42.17MB 25.8s
-#12 sha256:fb13c11753a737d4e184b2bb81c59db2e92eefd5984a343691bc3dcbd1082b99 41.94MB / 137.27MB 31.1s
-#12 sha256:07873f573b71b12308b6c7fe38318dd9970613a2c6bc77b3bfe5cb60a7bee04f 27.71MB / 42.17MB 30.6s
-#12 sha256:07873f573b71b12308b6c7fe38318dd9970613a2c6bc77b3bfe5cb60a7bee04f 30.41MB / 42.17MB 33.3s
-#12 sha256:fb13c11753a737d4e184b2bb81c59db2e92eefd5984a343691bc3dcbd1082b99 47.19MB / 137.27MB 36.2s
-#12 ...
-
-#10 [build  1/12] FROM docker.io/library/ros:lyrical-ros-base@sha256:2c189bf7c3778598c7e3146caaad8a5bef6c68a35994656ba1374248e8bab65f
-#10 sha256:3d6c2c8ee900d5fed4ab243e5a26a676101992038cd5b63a0ad57707e0f72526 23.07MB / 25.80MB 33.8s
-#10 sha256:d7020cee7e29cadff791b30c08b693b290f1818c8cb5c1508329d8f30503a01e 19.92MB / 124.91MB 25.2s
-#10 ...
-
-#12 [runtime 1/7] FROM docker.io/library/ros:lyrical-ros-core@sha256:db1376a2739e7a7b40434c38e57398842c10f7a4d88b3098ea5ac879d592b436
-#12 sha256:07873f573b71b12308b6c7fe38318dd9970613a2c6bc77b3bfe5cb60a7bee04f 33.55MB / 42.17MB 36.9s
-#12 sha256:fb13c11753a737d4e184b2bb81c59db2e92eefd5984a343691bc3dcbd1082b99 50.33MB / 137.27MB 41.3s
-#12 sha256:07873f573b71b12308b6c7fe38318dd9970613a2c6bc77b3bfe5cb60a7bee04f 36.70MB / 42.17MB 39.8s
-#12 sha256:07873f573b71b12308b6c7fe38318dd9970613a2c6bc77b3bfe5cb60a7bee04f 39.85MB / 42.17MB 42.5s
-#12 sha256:07873f573b71b12308b6c7fe38318dd9970613a2c6bc77b3bfe5cb60a7bee04f 42.17MB / 42.17MB 44.5s done
-#12 extracting sha256:07873f573b71b12308b6c7fe38318dd9970613a2c6bc77b3bfe5cb60a7bee04f
-#12 sha256:fb13c11753a737d4e184b2bb81c59db2e92eefd5984a343691bc3dcbd1082b99 56.62MB / 137.27MB 46.4s
-#12 ...
-
-#10 [build  1/12] FROM docker.io/library/ros:lyrical-ros-base@sha256:2c189bf7c3778598c7e3146caaad8a5bef6c68a35994656ba1374248e8bab65f
-#10 sha256:3d6c2c8ee900d5fed4ab243e5a26a676101992038cd5b63a0ad57707e0f72526 25.80MB / 25.80MB 35.5s done
-#10 sha256:d7020cee7e29cadff791b30c08b693b290f1818c8cb5c1508329d8f30503a01e 35.65MB / 124.91MB 35.6s
-#10 ...
-
-#12 [runtime 1/7] FROM docker.io/library/ros:lyrical-ros-core@sha256:db1376a2739e7a7b40434c38e57398842c10f7a4d88b3098ea5ac879d592b436
-#12 sha256:fb13c11753a737d4e184b2bb81c59db2e92eefd5984a343691bc3dcbd1082b99 63.96MB / 137.27MB 49.8s
-#12 extracting sha256:07873f573b71b12308b6c7fe38318dd9970613a2c6bc77b3bfe5cb60a7bee04f 4.6s done
-#12 extracting sha256:061e132f606220c8d42ae98242ab863bbc69f6f6c8c843fe203da74664d22264 0.0s done
-#12 extracting sha256:4885699acff7a1d2a18a8a0f904622597165dc94c978eb9dc7e488cd625d5325
-#12 extracting sha256:4885699acff7a1d2a18a8a0f904622597165dc94c978eb9dc7e488cd625d5325 0.3s done
-#12 extracting sha256:334c31db49112e37808db1c2bc988226efcc949b39cf1968af5ee78327ddd900
-#12 extracting sha256:334c31db49112e37808db1c2bc988226efcc949b39cf1968af5ee78327ddd900 0.8s done
-#12 extracting sha256:771abf86a2e3454c1c9e06b64815a4682778f80b19c4632b9ed5c4febd123ca2 0.1s done
-#12 sha256:fb13c11753a737d4e184b2bb81c59db2e92eefd5984a343691bc3dcbd1082b99 71.30MB / 137.27MB 53.3s
-#12 sha256:fb13c11753a737d4e184b2bb81c59db2e92eefd5984a343691bc3dcbd1082b99 78.64MB / 137.27MB 56.6s
-#12 ...
-
-#10 [build  1/12] FROM docker.io/library/ros:lyrical-ros-base@sha256:2c189bf7c3778598c7e3146caaad8a5bef6c68a35994656ba1374248e8bab65f
-#10 sha256:d7020cee7e29cadff791b30c08b693b290f1818c8cb5c1508329d8f30503a01e 51.38MB / 124.91MB 45.9s
-#10 ...
-
-#12 [runtime 1/7] FROM docker.io/library/ros:lyrical-ros-core@sha256:db1376a2739e7a7b40434c38e57398842c10f7a4d88b3098ea5ac879d592b436
-#12 sha256:fb13c11753a737d4e184b2bb81c59db2e92eefd5984a343691bc3dcbd1082b99 85.98MB / 137.27MB 60.3s
-#12 sha256:fb13c11753a737d4e184b2bb81c59db2e92eefd5984a343691bc3dcbd1082b99 93.32MB / 137.27MB 64.1s
-#12 ...
-
-#10 [build  1/12] FROM docker.io/library/ros:lyrical-ros-base@sha256:2c189bf7c3778598c7e3146caaad8a5bef6c68a35994656ba1374248e8bab65f
-#10 sha256:d7020cee7e29cadff791b30c08b693b290f1818c8cb5c1508329d8f30503a01e 69.21MB / 124.91MB 56.0s
-#10 ...
-
-#12 [runtime 1/7] FROM docker.io/library/ros:lyrical-ros-core@sha256:db1376a2739e7a7b40434c38e57398842c10f7a4d88b3098ea5ac879d592b436
-#12 sha256:fb13c11753a737d4e184b2bb81c59db2e92eefd5984a343691bc3dcbd1082b99 100.66MB / 137.27MB 68.1s
-#12 sha256:fb13c11753a737d4e184b2bb81c59db2e92eefd5984a343691bc3dcbd1082b99 108.00MB / 137.27MB 71.7s
-#12 sha256:fb13c11753a737d4e184b2bb81c59db2e92eefd5984a343691bc3dcbd1082b99 115.34MB / 137.27MB 76.1s
-#12 ...
-
-#10 [build  1/12] FROM docker.io/library/ros:lyrical-ros-base@sha256:2c189bf7c3778598c7e3146caaad8a5bef6c68a35994656ba1374248e8bab65f
-#10 sha256:d7020cee7e29cadff791b30c08b693b290f1818c8cb5c1508329d8f30503a01e 88.08MB / 124.91MB 66.0s
-#10 ...
-
-#12 [runtime 1/7] FROM docker.io/library/ros:lyrical-ros-core@sha256:db1376a2739e7a7b40434c38e57398842c10f7a4d88b3098ea5ac879d592b436
-#12 sha256:fb13c11753a737d4e184b2bb81c59db2e92eefd5984a343691bc3dcbd1082b99 122.68MB / 137.27MB 79.7s
-#12 sha256:fb13c11753a737d4e184b2bb81c59db2e92eefd5984a343691bc3dcbd1082b99 130.02MB / 137.27MB 82.8s
-#12 sha256:fb13c11753a737d4e184b2bb81c59db2e92eefd5984a343691bc3dcbd1082b99 137.27MB / 137.27MB 87.0s done
-#12 extracting sha256:fb13c11753a737d4e184b2bb81c59db2e92eefd5984a343691bc3dcbd1082b99
-#12 ...
-
-#10 [build  1/12] FROM docker.io/library/ros:lyrical-ros-base@sha256:2c189bf7c3778598c7e3146caaad8a5bef6c68a35994656ba1374248e8bab65f
-#10 sha256:d7020cee7e29cadff791b30c08b693b290f1818c8cb5c1508329d8f30503a01e 105.91MB / 124.91MB 76.2s
-#10 sha256:d7020cee7e29cadff791b30c08b693b290f1818c8cb5c1508329d8f30503a01e 112.20MB / 124.91MB 77.7s
-#10 sha256:d7020cee7e29cadff791b30c08b693b290f1818c8cb5c1508329d8f30503a01e 118.49MB / 124.91MB 79.4s
-#10 sha256:d7020cee7e29cadff791b30c08b693b290f1818c8cb5c1508329d8f30503a01e 124.91MB / 124.91MB 81.1s done
-#10 DONE 92.9s
-
-#12 [runtime 1/7] FROM docker.io/library/ros:lyrical-ros-core@sha256:db1376a2739e7a7b40434c38e57398842c10f7a4d88b3098ea5ac879d592b436
-#12 extracting sha256:fb13c11753a737d4e184b2bb81c59db2e92eefd5984a343691bc3dcbd1082b99 19.2s done
-#12 DONE 106.6s
-
-#12 [runtime 1/7] FROM docker.io/library/ros:lyrical-ros-core@sha256:db1376a2739e7a7b40434c38e57398842c10f7a4d88b3098ea5ac879d592b436
-#12 extracting sha256:b8f3ba53b22c98784287146a4793ee45b98098689d56da3b6ca8a7509712a731 0.0s done
-#12 DONE 106.7s
-
-#10 [build  1/12] FROM docker.io/library/ros:lyrical-ros-base@sha256:2c189bf7c3778598c7e3146caaad8a5bef6c68a35994656ba1374248e8bab65f
-#10 extracting sha256:d7020cee7e29cadff791b30c08b693b290f1818c8cb5c1508329d8f30503a01e
-#10 ...
-
-#13 [runtime 2/7] RUN apt-get update  && apt-get install -y --no-install-recommends       ros-lyrical-xacro       ros-lyrical-robot-state-publisher       ros-lyrical-controller-manager       ros-lyrical-joint-state-broadcaster       ros-lyrical-joint-trajectory-controller       ros-lyrical-tf2-ros       ros-lyrical-control-msgs       python3-paho-mqtt python3-yaml python3-numpy       mosquitto tini  && rm -rf /var/lib/apt/lists/*
-#13 1.619 Get:1 http://archive.ubuntu.com/ubuntu resolute InRelease [136 kB]
-#13 1.989 Get:2 http://packages.ros.org/ros2/ubuntu resolute InRelease [4679 B]
-#13 2.181 Get:3 http://security.ubuntu.com/ubuntu resolute-security InRelease [137 kB]
-#13 2.251 Get:4 http://archive.ubuntu.com/ubuntu resolute-updates InRelease [137 kB]
-#13 2.740 Get:5 http://archive.ubuntu.com/ubuntu resolute-backports InRelease [137 kB]
-#13 3.246 Get:6 http://packages.ros.org/ros2/ubuntu resolute/main Sources [769 kB]
-#13 3.454 Get:7 http://security.ubuntu.com/ubuntu resolute-security/universe amd64 Packages [760 kB]
-#13 4.126 Get:8 http://archive.ubuntu.com/ubuntu resolute/universe amd64 Packages [20.1 MB]
-#13 4.800 Get:9 http://security.ubuntu.com/ubuntu resolute-security/restricted amd64 Packages [840 kB]
-#13 6.060 Get:10 http://security.ubuntu.com/ubuntu resolute-security/main amd64 Packages [1052 kB]
-#13 6.348 Get:11 http://security.ubuntu.com/ubuntu resolute-security/multiverse amd64 Packages [35.0 kB]
-#13 ...
-
-#10 [build  1/12] FROM docker.io/library/ros:lyrical-ros-base@sha256:2c189bf7c3778598c7e3146caaad8a5bef6c68a35994656ba1374248e8bab65f
-#10 extracting sha256:d7020cee7e29cadff791b30c08b693b290f1818c8cb5c1508329d8f30503a01e 6.5s done
-#10 DONE 99.5s
-
-#10 [build  1/12] FROM docker.io/library/ros:lyrical-ros-base@sha256:2c189bf7c3778598c7e3146caaad8a5bef6c68a35994656ba1374248e8bab65f
-#10 extracting sha256:217929b44bc805f017eb50ec0e1c5e20772a46edcc36b2d02faf4729b6ac65ce 0.1s done
-#10 extracting sha256:3a705dff9c0180024263edb1432c2803fbefc72169fdb559fdbaf1e4dcb7b7fe 0.1s done
-#10 DONE 99.6s
-
-#13 [runtime 2/7] RUN apt-get update  && apt-get install -y --no-install-recommends       ros-lyrical-xacro       ros-lyrical-robot-state-publisher       ros-lyrical-controller-manager       ros-lyrical-joint-state-broadcaster       ros-lyrical-joint-trajectory-controller       ros-lyrical-tf2-ros       ros-lyrical-control-msgs       python3-paho-mqtt python3-yaml python3-numpy       mosquitto tini  && rm -rf /var/lib/apt/lists/*
-#13 ...
-
-#10 [build  1/12] FROM docker.io/library/ros:lyrical-ros-base@sha256:2c189bf7c3778598c7e3146caaad8a5bef6c68a35994656ba1374248e8bab65f
-#10 extracting sha256:3d6c2c8ee900d5fed4ab243e5a26a676101992038cd5b63a0ad57707e0f72526
-#10 extracting sha256:3d6c2c8ee900d5fed4ab243e5a26a676101992038cd5b63a0ad57707e0f72526 3.5s done
-#10 DONE 103.1s
-
-#13 [runtime 2/7] RUN apt-get update  && apt-get install -y --no-install-recommends       ros-lyrical-xacro       ros-lyrical-robot-state-publisher       ros-lyrical-controller-manager       ros-lyrical-joint-state-broadcaster       ros-lyrical-joint-trajectory-controller       ros-lyrical-tf2-ros       ros-lyrical-control-msgs       python3-paho-mqtt python3-yaml python3-numpy       mosquitto tini  && rm -rf /var/lib/apt/lists/*
-#13 ...
-
-#14 [build  2/12] WORKDIR /tmp/ur
-#14 DONE 1.8s
-
-#13 [runtime 2/7] RUN apt-get update  && apt-get install -y --no-install-recommends       ros-lyrical-xacro       ros-lyrical-robot-state-publisher       ros-lyrical-controller-manager       ros-lyrical-joint-state-broadcaster       ros-lyrical-joint-trajectory-controller       ros-lyrical-tf2-ros       ros-lyrical-control-msgs       python3-paho-mqtt python3-yaml python3-numpy       mosquitto tini  && rm -rf /var/lib/apt/lists/*
-#13 11.84 Get:12 http://archive.ubuntu.com/ubuntu resolute/restricted amd64 Packages [189 kB]
-#13 11.89 Get:13 http://archive.ubuntu.com/ubuntu resolute/multiverse amd64 Packages [352 kB]
-#13 11.99 Get:14 http://archive.ubuntu.com/ubuntu resolute/main amd64 Packages [1874 kB]
-#13 12.61 Get:15 http://archive.ubuntu.com/ubuntu resolute-updates/restricted amd64 Packages [873 kB]
-#13 12.74 Get:16 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 Packages [1222 kB]
-#13 13.16 Get:17 http://archive.ubuntu.com/ubuntu resolute-updates/universe amd64 Packages [602 kB]
-#13 13.34 Get:18 http://archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64 Packages [21.6 kB]
-#13 13.34 Get:19 http://archive.ubuntu.com/ubuntu resolute-backports/universe amd64 Packages [3308 B]
-#13 ...
+#14 [build  6/12] COPY resource resource
+#14 CACHED
 
 #15 [build  3/12] RUN apt-get update  && apt-get download ros-lyrical-ur-description  && dpkg-deb -x ros-lyrical-ur-description_*.deb /tmp/ur/root  && U=/tmp/ur/root/opt/ros/lyrical/share/ur_description  && rm -rf "$U/meshes" "$U/rviz" "$U/launch" "$U/test"  && find "$U/config" -mindepth 1 -maxdepth 1 -type d ! -name ur5e -exec rm -rf {} +  && rm -rf /tmp/ur/root/usr /var/lib/apt/lists/*
-#15 1.454 Get:1 http://security.ubuntu.com/ubuntu resolute-security InRelease [137 kB]
-#15 1.454 Get:2 http://archive.ubuntu.com/ubuntu resolute InRelease [136 kB]
-#15 1.463 Get:3 http://packages.ros.org/ros2/ubuntu resolute InRelease [4679 B]
-#15 2.076 Get:4 http://packages.ros.org/ros2/ubuntu resolute/main Sources [769 kB]
-#15 2.193 Get:5 http://archive.ubuntu.com/ubuntu resolute-updates InRelease [137 kB]
-#15 2.460 Get:6 http://archive.ubuntu.com/ubuntu resolute-backports InRelease [137 kB]
-#15 2.647 Get:7 http://archive.ubuntu.com/ubuntu resolute/universe amd64 Packages [20.1 MB]
-#15 2.699 Get:8 http://security.ubuntu.com/ubuntu resolute-security/multiverse amd64 Packages [35.0 kB]
-#15 3.029 Get:9 http://security.ubuntu.com/ubuntu resolute-security/universe amd64 Packages [760 kB]
-#15 5.930 Get:10 http://security.ubuntu.com/ubuntu resolute-security/main amd64 Packages [1052 kB]
-#15 8.026 Get:11 http://packages.ros.org/ros2/ubuntu resolute/main amd64 Packages [718 kB]
-#15 9.316 Get:12 http://archive.ubuntu.com/ubuntu resolute/restricted amd64 Packages [189 kB]
-#15 9.344 Get:13 http://archive.ubuntu.com/ubuntu resolute/multiverse amd64 Packages [352 kB]
-#15 9.471 Get:14 http://archive.ubuntu.com/ubuntu resolute/main amd64 Packages [1874 kB]
-#15 9.941 Get:15 http://archive.ubuntu.com/ubuntu resolute-updates/restricted amd64 Packages [873 kB]
-#15 10.25 Get:16 http://archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64 Packages [21.6 kB]
-#15 10.25 Get:17 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 Packages [1222 kB]
-#15 10.40 Get:18 http://security.ubuntu.com/ubuntu resolute-security/restricted amd64 Packages [840 kB]
-#15 10.59 Get:19 http://archive.ubuntu.com/ubuntu resolute-updates/universe amd64 Packages [602 kB]
-#15 10.78 Get:20 http://archive.ubuntu.com/ubuntu resolute-backports/universe amd64 Packages [3308 B]
-#15 ...
-
-#13 [runtime 2/7] RUN apt-get update  && apt-get install -y --no-install-recommends       ros-lyrical-xacro       ros-lyrical-robot-state-publisher       ros-lyrical-controller-manager       ros-lyrical-joint-state-broadcaster       ros-lyrical-joint-trajectory-controller       ros-lyrical-tf2-ros       ros-lyrical-control-msgs       python3-paho-mqtt python3-yaml python3-numpy       mosquitto tini  && rm -rf /var/lib/apt/lists/*
-#13 27.20 Get:20 http://packages.ros.org/ros2/ubuntu resolute/main amd64 Packages [718 kB]
-#13 31.57 Fetched 30.0 MB in 31s (967 kB/s)
-#13 31.57 Reading package lists...
-#13 33.43 Reading package lists...
-#13 35.14 Building dependency tree...
-#13 35.49 Reading state information...
-#13 35.62 python3-yaml is already the newest version (6.0.3-1build1).
-#13 35.62 python3-yaml set to manually installed.
-#13 35.62 python3-numpy is already the newest version (1:2.3.5+ds-3ubuntu1).
-#13 35.62 python3-numpy set to manually installed.
-#13 35.62 Solving dependencies...
-#13 36.02 The following additional packages will be installed:
-#13 36.02   gcc-15-base gcc-16-base libasan8 libatomic1 libboost-dev libboost1.90-dev
-#13 36.02   libcap-dev libcap2 libcjson1 libcli11-dev libdlt3 libdw-dev libdw1t64
-#13 36.02   libeigen3-dev libelf-dev libelf1t64 libexpected-dev libgcc-15-dev libgcc-s1
-#13 36.03   libgfortran5 libgomp1 libhwasan0 libitm1 liblsan0 liblzma-dev libmosquitto1
-#13 36.03   liborocos-kdl-dev liborocos-kdl1.5 libquadmath0 libruby libruby3.3
-#13 36.03   libstdc++-15-dev libstdc++6 libtsan2 libubsan1 liburdfdom-headers-dev
-#13 36.03   libwebsockets19t64 libwrap0 libzstd-dev libzstd1 pybind11-dev
-#13 36.03   python3-filelock python3-jinja2 python3-markupsafe rake ros-lyrical-angles
-#13 36.03   ros-lyrical-backward-ros ros-lyrical-control-toolbox
-#13 36.03   ros-lyrical-controller-interface ros-lyrical-controller-manager-msgs
-#13 36.03   ros-lyrical-diagnostic-updater ros-lyrical-filters
-#13 36.03   ros-lyrical-generate-parameter-library
-#13 36.03   ros-lyrical-generate-parameter-library-py ros-lyrical-gz-cmake-vendor
-#13 36.03   ros-lyrical-gz-math-vendor ros-lyrical-gz-tools-vendor
-#13 36.03   ros-lyrical-gz-utils-vendor ros-lyrical-hardware-interface
-#13 36.03   ros-lyrical-joint-limits ros-lyrical-kdl-parser ros-lyrical-message-filters
-#13 36.03   ros-lyrical-pal-statistics ros-lyrical-pal-statistics-msgs
-#13 36.03   ros-lyrical-realtime-tools ros-lyrical-rsl ros-lyrical-sdformat-urdf
-#13 36.03   ros-lyrical-sdformat-vendor ros-lyrical-tcb-span ros-lyrical-tf2
-#13 36.03   ros-lyrical-tf2-geometry-msgs ros-lyrical-tf2-msgs ros-lyrical-tf2-py
-#13 36.03   ros-lyrical-tf2-ros-py ros-lyrical-urdf ros-lyrical-urdf-parser-plugin
-#13 36.03   ros-lyrical-urdfdom ros-lyrical-urdfdom-headers ruby ruby-csv
-#13 36.03   ruby-did-you-mean ruby-net-telnet ruby-ruby2-keywords ruby-rubygems
-#13 36.03   ruby-webrick ruby-xmlrpc ruby3.3 rubygems-integration
-#13 36.03 Suggested packages:
-#13 36.03   libboost-doc libboost1.90-doc libboost-atomic1.90-dev
-#13 36.03   libboost-chrono1.90-dev libboost-container1.90-dev libboost-context1.90-dev
-#13 36.03   libboost-contract1.90-dev libboost-coroutine1.90-dev
-#13 36.03   libboost-date-time1.90-dev libboost-exception1.90-dev libboost-fiber1.90-dev
-#13 36.03   libboost-filesystem1.90-dev libboost-graph-parallel1.90-dev
-#13 36.03   libboost-graph1.90-dev libboost-iostreams1.90-dev libboost-json1.90-dev
-#13 36.03   libboost-locale1.90-dev libboost-log1.90-dev libboost-math1.90-dev
-#13 36.03   libboost-mpi-python1.90-dev libboost-mpi1.90-dev libboost-nowide1.90-dev
-#13 36.03   libboost-numpy1.90-dev libboost-program-options1.90-dev
-#13 36.03   libboost-python1.90-dev libboost-random1.90-dev libboost-regex1.90-dev
-#13 36.03   libboost-serialization1.90-dev libboost-stacktrace1.90-dev
-#13 36.03   libboost-test1.90-dev libboost-thread1.90-dev libboost-timer1.90-dev
-#13 36.03   libboost-type-erasure1.90-dev libboost-url1.90-dev libboost-wave1.90-dev
-#13 36.03   libboost1.90-tools-dev libmpfrc++-dev libntl-dev manpages-dev libeigen3-doc
-#13 36.03   liblzma-doc libstdc++-15-doc apparmor pybind11-doc python-jinja2-doc ri
-#13 36.03   ruby-dev bundler tini-static
-#13 36.03 Recommended packages:
-#13 36.03   ruby-sdbm python3-babel zip fonts-lato libjs-jquery
-#13 36.40 The following NEW packages will be installed:
-#13 36.40   gcc-15-base libasan8 libboost-dev libboost1.90-dev libcap-dev libcap2
-#13 36.40   libcjson1 libcli11-dev libdlt3 libdw-dev libdw1t64 libeigen3-dev libelf-dev
-#13 36.40   libelf1t64 libexpected-dev libgcc-15-dev libgomp1 libhwasan0 libitm1
-#13 36.40   liblsan0 liblzma-dev libmosquitto1 liborocos-kdl-dev liborocos-kdl1.5
-#13 36.40   libquadmath0 libruby libruby3.3 libstdc++-15-dev libtsan2 libubsan1
-#13 36.40   liburdfdom-headers-dev libwebsockets19t64 libwrap0 libzstd-dev mosquitto
-#13 36.40   pybind11-dev python3-filelock python3-jinja2 python3-markupsafe
-#13 36.40   python3-paho-mqtt rake ros-lyrical-angles ros-lyrical-backward-ros
-#13 36.40   ros-lyrical-control-msgs ros-lyrical-control-toolbox
-#13 36.40   ros-lyrical-controller-interface ros-lyrical-controller-manager
-#13 36.40   ros-lyrical-controller-manager-msgs ros-lyrical-diagnostic-updater
-#13 36.40   ros-lyrical-filters ros-lyrical-generate-parameter-library
-#13 36.40   ros-lyrical-generate-parameter-library-py ros-lyrical-gz-cmake-vendor
-#13 36.40   ros-lyrical-gz-math-vendor ros-lyrical-gz-tools-vendor
-#13 36.40   ros-lyrical-gz-utils-vendor ros-lyrical-hardware-interface
-#13 36.40   ros-lyrical-joint-limits ros-lyrical-joint-state-broadcaster
-#13 36.40   ros-lyrical-joint-trajectory-controller ros-lyrical-kdl-parser
-#13 36.40   ros-lyrical-message-filters ros-lyrical-pal-statistics
-#13 36.40   ros-lyrical-pal-statistics-msgs ros-lyrical-realtime-tools
-#13 36.40   ros-lyrical-robot-state-publisher ros-lyrical-rsl ros-lyrical-sdformat-urdf
-#13 36.40   ros-lyrical-sdformat-vendor ros-lyrical-tcb-span ros-lyrical-tf2
-#13 36.40   ros-lyrical-tf2-geometry-msgs ros-lyrical-tf2-msgs ros-lyrical-tf2-py
-#13 36.40   ros-lyrical-tf2-ros ros-lyrical-tf2-ros-py ros-lyrical-urdf
-#13 36.40   ros-lyrical-urdf-parser-plugin ros-lyrical-urdfdom
-#13 36.40   ros-lyrical-urdfdom-headers ros-lyrical-xacro ruby ruby-csv
-#13 36.40   ruby-did-you-mean ruby-net-telnet ruby-ruby2-keywords ruby-rubygems
-#13 36.40   ruby-webrick ruby-xmlrpc ruby3.3 rubygems-integration tini
-#13 36.40 The following packages will be upgraded:
-#13 36.41   gcc-16-base libatomic1 libgcc-s1 libgfortran5 libstdc++6 libzstd1
-#13 37.07 6 upgraded, 92 newly installed, 0 to remove and 198 not upgraded.
-#13 37.07 Need to get 49.9 MB of archives.
-#13 37.07 After this operation, 366 MB of additional disk space will be used.
-#13 37.07 Get:1 http://archive.ubuntu.com/ubuntu resolute/universe amd64 libcjson1 amd64 1.7.19-2 [22.8 kB]
-#13 37.26 Get:2 http://packages.ros.org/ros2/ubuntu resolute/main amd64 ros-lyrical-angles amd64 1.16.1-3resolute.20261024.163529 [13.9 kB]
-#13 37.46 Get:3 http://archive.ubuntu.com/ubuntu resolute/universe amd64 libmosquitto1 amd64 2.0.22-5build1 [54.8 kB]
-#13 37.47 Get:4 http://security.ubuntu.com/ubuntu resolute-security/main amd64 gcc-16-base amd64 16-20260322-1ubuntu1.1 [38.4 kB]
-#13 37.67 Get:5 http://archive.ubuntu.com/ubuntu resolute/universe amd64 libdlt3 amd64 3.0.0-4 [193 kB]
-#13 37.85 Get:6 http://packages.ros.org/ros2/ubuntu resolute/main amd64 ros-lyrical-backward-ros amd64 1.0.8-5resolute.20261023.221444 [56.5 kB]
-#13 37.86 Get:7 http://security.ubuntu.com/ubuntu resolute-security/main amd64 libstdc++6 amd64 16-20260322-1ubuntu1.1 [843 kB]
-#13 37.86 Get:8 http://packages.ros.org/ros2/ubuntu resolute/main amd64 ros-lyrical-control-msgs amd64 6.11.0-1resolute.20261125.012512 [1256 kB]
-#13 37.97 Get:9 http://archive.ubuntu.com/ubuntu resolute/main amd64 libcap2 amd64 1:2.75-10ubuntu2 [29.3 kB]
-#13 37.99 Get:10 http://archive.ubuntu.com/ubuntu resolute-updates/universe amd64 libwebsockets19t64 amd64 4.3.5-3ubuntu1.1 [227 kB]
-#13 38.11 Get:11 http://archive.ubuntu.com/ubuntu resolute/main amd64 libwrap0 amd64 7.6.q-36build2 [48.5 kB]
-#13 38.53 Get:12 http://archive.ubuntu.com/ubuntu resolute/universe amd64 mosquitto amd64 2.0.22-5build1 [240 kB]
-#13 38.57 Get:13 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 libzstd1 amd64 1.5.7+dfsg-3ubuntu0.1 [304 kB]
-#13 38.65 Get:14 http://archive.ubuntu.com/ubuntu resolute/main amd64 libelf1t64 amd64 0.194-4 [57.1 kB]
-#13 38.66 Get:15 http://archive.ubuntu.com/ubuntu resolute/main amd64 gcc-15-base amd64 15.2.0-16ubuntu1 [39.0 kB]
-#13 38.66 Get:16 http://archive.ubuntu.com/ubuntu resolute/main amd64 libgcc-15-dev amd64 15.2.0-16ubuntu1 [2866 kB]
-#13 39.59 Get:17 http://security.ubuntu.com/ubuntu resolute-security/main amd64 libgfortran5 amd64 16-20260322-1ubuntu1.1 [958 kB]
-#13 40.45 Get:18 http://archive.ubuntu.com/ubuntu resolute/main amd64 libstdc++-15-dev amd64 15.2.0-16ubuntu1 [2920 kB]
-#13 40.51 Get:19 http://security.ubuntu.com/ubuntu resolute-security/main amd64 libatomic1 amd64 16-20260322-1ubuntu1.1 [11.4 kB]
-#13 40.51 Get:20 http://security.ubuntu.com/ubuntu resolute-security/main amd64 libgcc-s1 amd64 16-20260322-1ubuntu1.1 [80.3 kB]
-#13 40.52 Get:21 http://security.ubuntu.com/ubuntu resolute-security/main amd64 libasan8 amd64 16-20260322-1ubuntu1.1 [3186 kB]
-#13 ...
-
-#15 [build  3/12] RUN apt-get update  && apt-get download ros-lyrical-ur-description  && dpkg-deb -x ros-lyrical-ur-description_*.deb /tmp/ur/root  && U=/tmp/ur/root/opt/ros/lyrical/share/ur_description  && rm -rf "$U/meshes" "$U/rviz" "$U/launch" "$U/test"  && find "$U/config" -mindepth 1 -maxdepth 1 -type d ! -name ur5e -exec rm -rf {} +  && rm -rf /tmp/ur/root/usr /var/lib/apt/lists/*
-#15 19.08 Fetched 30.0 MB in 18s (1625 kB/s)
-#15 19.08 Reading package lists...
-#15 24.92 Get:1 http://packages.ros.org/ros2/ubuntu resolute/main amd64 ros-lyrical-ur-description amd64 4.4.1-1resolute.20261130.185528 [22.9 MB]
-#15 ...
-
-#13 [runtime 2/7] RUN apt-get update  && apt-get install -y --no-install-recommends       ros-lyrical-xacro       ros-lyrical-robot-state-publisher       ros-lyrical-controller-manager       ros-lyrical-joint-state-broadcaster       ros-lyrical-joint-trajectory-controller       ros-lyrical-tf2-ros       ros-lyrical-control-msgs       python3-paho-mqtt python3-yaml python3-numpy       mosquitto tini  && rm -rf /var/lib/apt/lists/*
-#13 41.91 Get:22 http://archive.ubuntu.com/ubuntu resolute/main amd64 libboost1.90-dev amd64 1.90.0-6ubuntu1 [11.5 MB]
-#13 42.59 Get:23 http://security.ubuntu.com/ubuntu resolute-security/main amd64 libgomp1 amd64 16-20260322-1ubuntu1.1 [162 kB]
-#13 42.72 Get:24 http://security.ubuntu.com/ubuntu resolute-security/main amd64 libitm1 amd64 16-20260322-1ubuntu1.1 [30.2 kB]
-#13 42.73 Get:25 http://security.ubuntu.com/ubuntu resolute-security/main amd64 liblsan0 amd64 16-20260322-1ubuntu1.1 [1394 kB]
-#13 43.82 Get:26 http://security.ubuntu.com/ubuntu resolute-security/main amd64 libtsan2 amd64 16-20260322-1ubuntu1.1 [2849 kB]
-#13 46.01 Get:27 http://security.ubuntu.com/ubuntu resolute-security/main amd64 libubsan1 amd64 16-20260322-1ubuntu1.1 [1240 kB]
-#13 46.96 Get:28 http://security.ubuntu.com/ubuntu resolute-security/main amd64 libhwasan0 amd64 16-20260322-1ubuntu1.1 [1731 kB]
-#13 48.21 Get:29 http://archive.ubuntu.com/ubuntu resolute/main amd64 libboost-dev amd64 1.90.0.1ubuntu3 [3552 B]
-#13 48.21 Get:30 http://archive.ubuntu.com/ubuntu resolute/main amd64 libcap-dev amd64 1:2.75-10ubuntu2 [619 kB]
-#13 48.31 Get:31 http://security.ubuntu.com/ubuntu resolute-security/main amd64 libquadmath0 amd64 16-20260322-1ubuntu1.1 [155 kB]
-#13 48.74 Get:32 http://archive.ubuntu.com/ubuntu resolute/universe amd64 libcli11-dev all 2.6.1+ds-1 [84.8 kB]
-#13 48.77 Get:33 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 libzstd-dev amd64 1.5.7+dfsg-3ubuntu0.1 [377 kB]
-#13 48.93 Get:34 http://archive.ubuntu.com/ubuntu resolute/main amd64 libelf-dev amd64 0.194-4 [116 kB]
-#13 48.96 Get:35 http://archive.ubuntu.com/ubuntu resolute/main amd64 libdw1t64 amd64 0.194-4 [285 kB]
-#13 49.09 Get:36 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 liblzma-dev amd64 5.8.3-1ubuntu0.1 [179 kB]
-#13 49.16 Get:37 http://archive.ubuntu.com/ubuntu resolute/main amd64 libdw-dev amd64 0.194-4 [370 kB]
-#13 49.28 Get:38 http://archive.ubuntu.com/ubuntu resolute/universe amd64 libexpected-dev all 1.1.0-2build1 [16.1 kB]
-#13 49.28 Get:39 http://archive.ubuntu.com/ubuntu resolute/universe amd64 liborocos-kdl1.5 amd64 1.5.2-1 [240 kB]
-#13 49.39 Get:40 http://archive.ubuntu.com/ubuntu resolute/universe amd64 libeigen3-dev all 3.4.0-5 [1056 kB]
-#13 49.73 Get:41 http://archive.ubuntu.com/ubuntu resolute/universe amd64 liborocos-kdl-dev amd64 1.5.2-1 [85.3 kB]
-#13 49.75 Get:42 http://archive.ubuntu.com/ubuntu resolute/main amd64 rubygems-integration all 1.19build1 [5666 B]
-#13 49.76 Get:43 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 ruby3.3 amd64 3.3.8-2ubuntu3.2 [49.1 kB]
-#13 49.78 Get:44 http://archive.ubuntu.com/ubuntu resolute/main amd64 ruby-rubygems all 3.6.7-2ubuntu2 [332 kB]
-#13 49.88 Get:45 http://archive.ubuntu.com/ubuntu resolute/main amd64 ruby amd64 1:3.3build1 [3678 B]
-#13 49.88 Get:46 http://archive.ubuntu.com/ubuntu resolute/main amd64 rake all 13.3.1-1 [46.1 kB]
-#13 49.90 Get:47 http://archive.ubuntu.com/ubuntu resolute/main amd64 ruby-csv all 3.3.5-1 [43.1 kB]
-#13 49.92 Get:48 http://archive.ubuntu.com/ubuntu resolute/main amd64 ruby-did-you-mean all 2.0.0-1 [14.7 kB]
-#13 49.92 Get:49 http://archive.ubuntu.com/ubuntu resolute/main amd64 ruby-net-telnet all 0.2.0-1build1 [13.5 kB]
-#13 49.92 Get:50 http://archive.ubuntu.com/ubuntu resolute/main amd64 ruby-ruby2-keywords all 0.0.5-1build1 [4398 B]
-#13 49.93 Get:51 http://archive.ubuntu.com/ubuntu resolute/main amd64 ruby-webrick all 1.9.2-1 [61.0 kB]
-#13 49.94 Get:52 http://archive.ubuntu.com/ubuntu resolute/main amd64 ruby-xmlrpc all 0.3.3-2build1 [24.9 kB]
-#13 49.96 Get:53 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 libruby3.3 amd64 3.3.8-2ubuntu3.2 [5860 kB]
-#13 51.76 Get:54 http://archive.ubuntu.com/ubuntu resolute/main amd64 libruby amd64 1:3.3build1 [5272 B]
-#13 51.76 Get:55 http://archive.ubuntu.com/ubuntu resolute/universe amd64 pybind11-dev all 3.0.1-3 [199 kB]
-#13 51.77 Get:56 http://archive.ubuntu.com/ubuntu resolute/universe amd64 python3-filelock all 3.20.3-1 [13.5 kB]
-#13 51.77 Get:57 http://archive.ubuntu.com/ubuntu resolute/main amd64 python3-markupsafe amd64 3.0.3-1build1 [11.8 kB]
-#13 51.77 Get:58 http://archive.ubuntu.com/ubuntu resolute/main amd64 python3-jinja2 all 3.1.6-1build1 [109 kB]
-#13 51.78 Get:59 http://archive.ubuntu.com/ubuntu resolute/universe amd64 python3-paho-mqtt all 2.1.0-1 [58.4 kB]
-#13 51.78 Get:60 http://archive.ubuntu.com/ubuntu resolute/universe amd64 liburdfdom-headers-dev all 2.1.0-1 [13.4 kB]
-#13 51.78 Get:61 http://archive.ubuntu.com/ubuntu resolute/universe amd64 tini amd64 0.19.0-6 [10.8 kB]
-#13 61.60 Get:62 http://packages.ros.org/ros2/ubuntu resolute/main amd64 ros-lyrical-filters amd64 2.2.2-3resolute.20261126.021717 [85.3 kB]
-#13 61.89 Get:63 http://packages.ros.org/ros2/ubuntu resolute/main amd64 ros-lyrical-generate-parameter-library-py amd64 1.4.0-1resolute.20261118.134520 [99.3 kB]
-#13 62.20 Get:64 http://packages.ros.org/ros2/ubuntu resolute/main amd64 ros-lyrical-tcb-span amd64 2.0.3-1resolute.20261024.171721 [11.3 kB]
-#13 62.20 Get:65 http://packages.ros.org/ros2/ubuntu resolute/main amd64 ros-lyrical-rsl amd64 1.3.0-3resolute.20261126.022036 [17.5 kB]
-#13 62.20 Get:66 http://packages.ros.org/ros2/ubuntu resolute/main amd64 ros-lyrical-generate-parameter-library amd64 1.4.0-1resolute.20261126.024731 [9224 B]
-#13 62.45 Get:67 http://packages.ros.org/ros2/ubuntu resolute/main amd64 ros-lyrical-realtime-tools amd64 5.6.0-1resolute.20261126.013109 [46.4 kB]
-#13 62.47 Get:68 http://packages.ros.org/ros2/ubuntu resolute/main amd64 ros-lyrical-tf2 amd64 0.45.10-1resolute.20261125.230404 [96.0 kB]
-#13 62.75 Get:69 http://packages.ros.org/ros2/ubuntu resolute/main amd64 ros-lyrical-message-filters amd64 7.4.3-1resolute.20261126.012124 [48.5 kB]
-#13 62.79 Get:70 http://packages.ros.org/ros2/ubuntu resolute/main amd64 ros-lyrical-tf2-msgs amd64 0.45.10-1resolute.20261125.005440 [198 kB]
-#13 63.33 Get:71 http://packages.ros.org/ros2/ubuntu resolute/main amd64 ros-lyrical-tf2-ros amd64 0.45.10-1resolute.20261126.013957 [341 kB]
-#13 63.93 Get:72 http://packages.ros.org/ros2/ubuntu resolute/main amd64 ros-lyrical-tf2-py amd64 0.45.10-1resolute.20261126.022413 [30.4 kB]
-#13 63.98 Get:73 http://packages.ros.org/ros2/ubuntu resolute/main amd64 ros-lyrical-tf2-ros-py amd64 0.45.10-1resolute.20261126.025840 [30.2 kB]
-#13 64.02 Get:74 http://packages.ros.org/ros2/ubuntu resolute/main amd64 ros-lyrical-tf2-geometry-msgs amd64 0.45.10-1resolute.20261126.035322 [18.9 kB]
-#13 64.02 Get:75 http://packages.ros.org/ros2/ubuntu resolute/main amd64 ros-lyrical-control-toolbox amd64 6.5.0-1resolute.20261126.035833 [197 kB]
-#13 64.49 Get:76 http://packages.ros.org/ros2/ubuntu resolute/main amd64 ros-lyrical-urdfdom-headers amd64 3.0.0-3resolute.20261024.095132 [14.5 kB]
-#13 64.49 Get:77 http://packages.ros.org/ros2/ubuntu resolute/main amd64 ros-lyrical-urdfdom amd64 6.0.0-3resolute.20261024.174531 [67.5 kB]
-#13 64.58 Get:78 http://packages.ros.org/ros2/ubuntu resolute/main amd64 ros-lyrical-urdf-parser-plugin amd64 2.13.2-3resolute.20261125.231230 [9978 B]
-#13 64.58 Get:79 http://packages.ros.org/ros2/ubuntu resolute/main amd64 ros-lyrical-urdf amd64 2.13.2-3resolute.20261125.231459 [69.2 kB]
-#13 64.77 Get:80 http://packages.ros.org/ros2/ubuntu resolute/main amd64 ros-lyrical-joint-limits amd64 6.14.0-1resolute.20261127.204356 [86.7 kB]
-#13 64.80 Get:81 http://packages.ros.org/ros2/ubuntu resolute/main amd64 ros-lyrical-pal-statistics-msgs amd64 2.8.2-1resolute.20261125.005024 [91.8 kB]
-#13 65.05 Get:82 http://packages.ros.org/ros2/ubuntu resolute/main amd64 ros-lyrical-pal-statistics amd64 2.8.2-1resolute.20261126.014151 [112 kB]
-#13 65.14 Get:83 http://packages.ros.org/ros2/ubuntu resolute/main amd64 ros-lyrical-gz-cmake-vendor amd64 0.4.6-1resolute.20261119.134221 [196 kB]
-#13 65.39 Get:84 http://packages.ros.org/ros2/ubuntu resolute/main amd64 ros-lyrical-gz-utils-vendor amd64 0.4.1-3resolute.20261119.134947 [114 kB]
-#13 65.63 Get:85 http://packages.ros.org/ros2/ubuntu resolute/main amd64 ros-lyrical-gz-math-vendor amd64 0.4.5-1resolute.20261119.135250 [1181 kB]
-#13 66.87 Get:86 http://packages.ros.org/ros2/ubuntu resolute/main amd64 ros-lyrical-gz-tools-vendor amd64 0.2.2-1resolute.20261119.135033 [33.1 kB]
-#13 66.88 Get:87 http://packages.ros.org/ros2/ubuntu resolute/main amd64 ros-lyrical-sdformat-vendor amd64 0.3.4-1resolute.20261119.142222 [1503 kB]
-#13 68.12 Get:88 http://packages.ros.org/ros2/ubuntu resolute/main amd64 ros-lyrical-sdformat-urdf amd64 2.1.1-1resolute.20261125.231817 [52.9 kB]
-#13 68.23 Get:89 http://packages.ros.org/ros2/ubuntu resolute/main amd64 ros-lyrical-hardware-interface amd64 6.14.0-1resolute.20261127.205108 [416 kB]
-#13 68.52 Get:90 http://packages.ros.org/ros2/ubuntu resolute/main amd64 ros-lyrical-controller-interface amd64 6.14.0-1resolute.20261127.211306 [84.9 kB]
-#13 68.55 Get:91 http://packages.ros.org/ros2/ubuntu resolute/main amd64 ros-lyrical-controller-manager-msgs amd64 6.14.0-1resolute.20261127.204409 [436 kB]
-#13 68.83 Get:92 http://packages.ros.org/ros2/ubuntu resolute/main amd64 ros-lyrical-diagnostic-updater amd64 4.4.7-1resolute.20261126.012104 [119 kB]
-#13 68.89 Get:93 http://packages.ros.org/ros2/ubuntu resolute/main amd64 ros-lyrical-controller-manager amd64 6.14.0-1resolute.20261127.212021 [555 kB]
-#13 69.21 Get:94 http://packages.ros.org/ros2/ubuntu resolute/main amd64 ros-lyrical-joint-state-broadcaster amd64 6.11.0-1resolute.20261201.081815 [102 kB]
-#13 69.23 Get:95 http://packages.ros.org/ros2/ubuntu resolute/main amd64 ros-lyrical-joint-trajectory-controller amd64 6.11.0-1resolute.20261130.151239 [365 kB]
-#13 69.49 Get:96 http://packages.ros.org/ros2/ubuntu resolute/main amd64 ros-lyrical-kdl-parser amd64 3.0.1-3resolute.20261125.231807 [21.1 kB]
-#13 69.49 Get:97 http://packages.ros.org/ros2/ubuntu resolute/main amd64 ros-lyrical-robot-state-publisher amd64 3.5.6-1resolute.20261126.014849 [209 kB]
-#13 69.66 Get:98 http://packages.ros.org/ros2/ubuntu resolute/main amd64 ros-lyrical-xacro amd64 2.1.1-3resolute.20261024.164238 [27.3 kB]
-#13 70.08 debconf: unable to initialize frontend: Dialog
-#13 70.08 debconf: (TERM is not set, so the dialog frontend is not usable.)
-#13 70.08 debconf: falling back to frontend: Readline
-#13 70.08 debconf: unable to initialize frontend: Readline
-#13 70.08 debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC entries checked: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.40.1 /usr/local/share/perl/5.40.1 /usr/lib/x86_64-linux-gnu/perl5/5.40 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.40 /usr/share/perl/5.40 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 8, <STDIN> line 98.)
-#13 70.08 debconf: falling back to frontend: Teletype
-#13 70.11 debconf: unable to initialize frontend: Teletype
-#13 70.11 debconf: (This frontend requires a controlling tty.)
-#13 70.11 debconf: falling back to frontend: Noninteractive
-#13 76.92 Fetched 49.9 MB in 33s (1501 kB/s)
-#13 76.99 Selecting previously unselected package libcjson1:amd64.
-#13 76.99 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 35716 files and directories currently installed.)
-#13 77.06 Preparing to unpack .../0-libcjson1_1.7.19-2_amd64.deb ...
-#13 77.08 Unpacking libcjson1:amd64 (1.7.19-2) ...
-#13 77.17 Selecting previously unselected package libmosquitto1:amd64.
-#13 77.18 Preparing to unpack .../1-libmosquitto1_2.0.22-5build1_amd64.deb ...
-#13 77.19 Unpacking libmosquitto1:amd64 (2.0.22-5build1) ...
-#13 77.27 Selecting previously unselected package libdlt3:amd64.
-#13 77.28 Preparing to unpack .../2-libdlt3_3.0.0-4_amd64.deb ...
-#13 77.28 Unpacking libdlt3:amd64 (3.0.0-4) ...
-#13 77.38 Selecting previously unselected package libcap2:amd64.
-#13 77.39 Preparing to unpack .../3-libcap2_1%3a2.75-10ubuntu2_amd64.deb ...
-#13 77.39 Unpacking libcap2:amd64 (1:2.75-10ubuntu2) ...
-#13 77.48 Selecting previously unselected package libwebsockets19t64:amd64.
-#13 77.49 Preparing to unpack .../4-libwebsockets19t64_4.3.5-3ubuntu1.1_amd64.deb ...
-#13 77.50 Unpacking libwebsockets19t64:amd64 (4.3.5-3ubuntu1.1) ...
-#13 77.61 Selecting previously unselected package libwrap0:amd64.
-#13 77.61 Preparing to unpack .../5-libwrap0_7.6.q-36build2_amd64.deb ...
-#13 77.62 Unpacking libwrap0:amd64 (7.6.q-36build2) ...
-#13 77.71 Selecting previously unselected package mosquitto.
-#13 77.72 Preparing to unpack .../6-mosquitto_2.0.22-5build1_amd64.deb ...
-#13 77.73 Unpacking mosquitto (2.0.22-5build1) ...
-#13 77.86 Preparing to unpack .../7-gcc-16-base_16-20260322-1ubuntu1.1_amd64.deb ...
-#13 77.88 Unpacking gcc-16-base:amd64 (16-20260322-1ubuntu1.1) over (16-20260322-1ubuntu1) ...
-#13 78.01 Setting up gcc-16-base:amd64 (16-20260322-1ubuntu1.1) ...
-#13 78.12 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 35805 files and directories currently installed.)
-#13 78.18 Preparing to unpack .../libstdc++6_16-20260322-1ubuntu1.1_amd64.deb ...
-#13 78.26 Unpacking libstdc++6:amd64 (16-20260322-1ubuntu1.1) over (16-20260322-1ubuntu1) ...
-#13 78.47 Setting up libstdc++6:amd64 (16-20260322-1ubuntu1.1) ...
-#13 78.58 (Reading database ... 
-#13 ...
-
-#15 [build  3/12] RUN apt-get update  && apt-get download ros-lyrical-ur-description  && dpkg-deb -x ros-lyrical-ur-description_*.deb /tmp/ur/root  && U=/tmp/ur/root/opt/ros/lyrical/share/ur_description  && rm -rf "$U/meshes" "$U/rviz" "$U/launch" "$U/test"  && find "$U/config" -mindepth 1 -maxdepth 1 -type d ! -name ur5e -exec rm -rf {} +  && rm -rf /tmp/ur/root/usr /var/lib/apt/lists/*
-#15 66.46 W: Download is performed unsandboxed as root as file '/tmp/ur/ros-lyrical-ur-description_4.4.1-1resolute.20261130.185528_amd64.deb' couldn't be accessed by user '_apt'. - pkgAcquire::Run (13: Permission denied)
-#15 66.46 Fetched 22.9 MB in 43s (528 kB/s)
-#15 DONE 67.6s
+#15 CACHED
 
 #16 [build  4/12] WORKDIR /app/src/robotics_app
-#16 DONE 0.1s
-
-#13 [runtime 2/7] RUN apt-get update  && apt-get install -y --no-install-recommends       ros-lyrical-xacro       ros-lyrical-robot-state-publisher       ros-lyrical-controller-manager       ros-lyrical-joint-state-broadcaster       ros-lyrical-joint-trajectory-controller       ros-lyrical-tf2-ros       ros-lyrical-control-msgs       python3-paho-mqtt python3-yaml python3-numpy       mosquitto tini  && rm -rf /var/lib/apt/lists/*
-#13 78.58 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 35805 files and directories currently installed.)
-#13 78.64 Preparing to unpack .../libgfortran5_16-20260322-1ubuntu1.1_amd64.deb ...
-#13 78.67 Unpacking libgfortran5:amd64 (16-20260322-1ubuntu1.1) over (16-20260322-1ubuntu1) ...
-#13 78.84 Preparing to unpack .../libatomic1_16-20260322-1ubuntu1.1_amd64.deb ...
-#13 78.86 Unpacking libatomic1:amd64 (16-20260322-1ubuntu1.1) over (16-20260322-1ubuntu1) ...
-#13 78.96 Preparing to unpack .../libgcc-s1_16-20260322-1ubuntu1.1_amd64.deb ...
-#13 78.98 Unpacking libgcc-s1:amd64 (16-20260322-1ubuntu1.1) over (16-20260322-1ubuntu1) ...
-#13 79.08 Setting up libgcc-s1:amd64 (16-20260322-1ubuntu1.1) ...
-#13 79.18 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 35805 files and directories currently installed.)
-#13 79.23 Preparing to unpack .../libzstd1_1.5.7+dfsg-3ubuntu0.1_amd64.deb ...
-#13 79.26 Unpacking libzstd1:amd64 (1.5.7+dfsg-3ubuntu0.1) over (1.5.7+dfsg-3) ...
-#13 79.38 Setting up libzstd1:amd64 (1.5.7+dfsg-3ubuntu0.1) ...
-#13 79.57 Selecting previously unselected package libelf1t64:amd64.
-#13 79.57 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 35805 files and directories currently installed.)
-#13 79.62 Preparing to unpack .../00-libelf1t64_0.194-4_amd64.deb ...
-#13 79.63 Unpacking libelf1t64:amd64 (0.194-4) ...
-#13 ...
+#16 CACHED
 
 #17 [build  5/12] COPY package.xml setup.py setup.cfg ./
-#17 DONE 0.1s
+#17 CACHED
 
-#13 [runtime 2/7] RUN apt-get update  && apt-get install -y --no-install-recommends       ros-lyrical-xacro       ros-lyrical-robot-state-publisher       ros-lyrical-controller-manager       ros-lyrical-joint-state-broadcaster       ros-lyrical-joint-trajectory-controller       ros-lyrical-tf2-ros       ros-lyrical-control-msgs       python3-paho-mqtt python3-yaml python3-numpy       mosquitto tini  && rm -rf /var/lib/apt/lists/*
-#13 79.71 Selecting previously unselected package gcc-15-base:amd64.
-#13 79.72 Preparing to unpack .../01-gcc-15-base_15.2.0-16ubuntu1_amd64.deb ...
-#13 79.72 Unpacking gcc-15-base:amd64 (15.2.0-16ubuntu1) ...
-#13 ...
+#18 [build  9/12] COPY config config
+#18 CACHED
 
-#18 [build  6/12] COPY resource resource
-#18 DONE 0.1s
+#19 [build 10/12] COPY iodd iodd
+#19 CACHED
 
-#19 [build  7/12] COPY robotics_app robotics_app
-#19 DONE 0.1s
+#20 [build 11/12] COPY web web
+#20 CACHED
 
-#13 [runtime 2/7] RUN apt-get update  && apt-get install -y --no-install-recommends       ros-lyrical-xacro       ros-lyrical-robot-state-publisher       ros-lyrical-controller-manager       ros-lyrical-joint-state-broadcaster       ros-lyrical-joint-trajectory-controller       ros-lyrical-tf2-ros       ros-lyrical-control-msgs       python3-paho-mqtt python3-yaml python3-numpy       mosquitto tini  && rm -rf /var/lib/apt/lists/*
-#13 79.82 Selecting previously unselected package libasan8:amd64.
-#13 79.83 Preparing to unpack .../02-libasan8_16-20260322-1ubuntu1.1_amd64.deb ...
-#13 79.84 Unpacking libasan8:amd64 (16-20260322-1ubuntu1.1) ...
-#13 80.11 Selecting previously unselected package libgomp1:amd64.
-#13 ...
+#21 [build  2/12] WORKDIR /tmp/ur
+#21 CACHED
 
-#20 [build  8/12] COPY launch launch
-#20 DONE 0.1s
+#22 [build 12/12] RUN source /opt/ros/lyrical/setup.bash  && cd /app && colcon build --install-base /app/install --event-handlers console_direct-  && rm -rf /app/build /app/log
+#22 CACHED
 
-#21 [build  9/12] COPY config config
-#21 DONE 0.1s
+#23 [test 1/4] RUN apt-get update  && apt-get install -y --no-install-recommends python3-pytest python3-paho-mqtt python3-yaml python3-numpy  && rm -rf /var/lib/apt/lists/*
+#23 0.589 Get:1 http://security.ubuntu.com/ubuntu resolute-security InRelease [137 kB]
+#23 0.859 Get:2 http://archive.ubuntu.com/ubuntu resolute InRelease [136 kB]
+#23 0.940 Get:3 http://packages.ros.org/ros2/ubuntu resolute InRelease [4679 B]
+#23 1.251 Get:4 http://security.ubuntu.com/ubuntu resolute-security/universe amd64 Packages [760 kB]
+#23 1.493 Get:5 http://archive.ubuntu.com/ubuntu resolute-updates InRelease [137 kB]
+#23 1.516 Get:6 http://packages.ros.org/ros2/ubuntu resolute/main Sources [769 kB]
+#23 1.770 Get:7 http://archive.ubuntu.com/ubuntu resolute-backports InRelease [137 kB]
+#23 1.856 Get:8 http://security.ubuntu.com/ubuntu resolute-security/restricted amd64 Packages [840 kB]
+#23 1.957 Get:9 http://archive.ubuntu.com/ubuntu resolute/multiverse amd64 Packages [352 kB]
+#23 2.238 Get:10 http://archive.ubuntu.com/ubuntu resolute/main amd64 Packages [1874 kB]
+#23 2.632 Get:11 http://security.ubuntu.com/ubuntu resolute-security/multiverse amd64 Packages [35.0 kB]
+#23 2.632 Get:12 http://security.ubuntu.com/ubuntu resolute-security/main amd64 Packages [1052 kB]
+#23 3.548 Get:13 http://archive.ubuntu.com/ubuntu resolute/universe amd64 Packages [20.1 MB]
+#23 7.623 Get:14 http://packages.ros.org/ros2/ubuntu resolute/main amd64 Packages [718 kB]
+#23 10.06 Get:15 http://archive.ubuntu.com/ubuntu resolute/restricted amd64 Packages [189 kB]
+#23 10.07 Get:16 http://archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64 Packages [21.6 kB]
+#23 10.07 Get:17 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 Packages [1222 kB]
+#23 10.45 Get:18 http://archive.ubuntu.com/ubuntu resolute-updates/restricted amd64 Packages [873 kB]
+#23 10.56 Get:19 http://archive.ubuntu.com/ubuntu resolute-updates/universe amd64 Packages [602 kB]
+#23 10.85 Get:20 http://archive.ubuntu.com/ubuntu resolute-backports/universe amd64 Packages [3308 B]
+#23 15.74 Fetched 30.0 MB in 15s (1941 kB/s)
+#23 15.74 Reading package lists...
+#23 16.54 Reading package lists...
+#23 17.33 Building dependency tree...
+#23 17.54 Reading state information...
+#23 17.60 python3-pytest is already the newest version (9.0.2-4).
+#23 17.60 python3-pytest set to manually installed.
+#23 17.60 python3-yaml is already the newest version (6.0.3-1build1).
+#23 17.60 python3-yaml set to manually installed.
+#23 17.60 python3-numpy is already the newest version (1:2.3.5+ds-3ubuntu1).
+#23 17.60 python3-numpy set to manually installed.
+#23 17.60 Solving dependencies...
+#23 17.87 The following NEW packages will be installed:
+#23 17.87   python3-paho-mqtt
+#23 18.46 0 upgraded, 1 newly installed, 0 to remove and 262 not upgraded.
+#23 18.46 Need to get 58.4 kB of archives.
+#23 18.46 After this operation, 325 kB of additional disk space will be used.
+#23 18.46 Get:1 http://archive.ubuntu.com/ubuntu resolute/universe amd64 python3-paho-mqtt all 2.1.0-1 [58.4 kB]
+#23 18.87 debconf: unable to initialize frontend: Dialog
+#23 18.87 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#23 18.87 debconf: falling back to frontend: Readline
+#23 18.88 debconf: unable to initialize frontend: Readline
+#23 18.88 debconf: (This frontend requires a controlling tty.)
+#23 18.88 debconf: falling back to frontend: Teletype
+#23 18.89 debconf: unable to initialize frontend: Teletype
+#23 18.89 debconf: (This frontend requires a controlling tty.)
+#23 18.89 debconf: falling back to frontend: Noninteractive
+#23 19.70 Fetched 58.4 kB in 1s (74.0 kB/s)
+#23 19.73 Selecting previously unselected package python3-paho-mqtt.
+#23 19.73 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 46569 files and directories currently installed.)
+#23 19.77 Preparing to unpack .../python3-paho-mqtt_2.1.0-1_all.deb ...
+#23 19.78 Unpacking python3-paho-mqtt (2.1.0-1) ...
+#23 19.83 Setting up python3-paho-mqtt (2.1.0-1) ...
+#23 DONE 20.1s
 
-#13 [runtime 2/7] RUN apt-get update  && apt-get install -y --no-install-recommends       ros-lyrical-xacro       ros-lyrical-robot-state-publisher       ros-lyrical-controller-manager       ros-lyrical-joint-state-broadcaster       ros-lyrical-joint-trajectory-controller       ros-lyrical-tf2-ros       ros-lyrical-control-msgs       python3-paho-mqtt python3-yaml python3-numpy       mosquitto tini  && rm -rf /var/lib/apt/lists/*
-#13 80.12 Preparing to unpack .../03-libgomp1_16-20260322-1ubuntu1.1_amd64.deb ...
-#13 80.13 Unpacking libgomp1:amd64 (16-20260322-1ubuntu1.1) ...
-#13 ...
+#24 [test 2/4] COPY tests tests
+#24 DONE 0.0s
 
-#22 [build 10/12] COPY iodd iodd
-#22 DONE 0.1s
+#25 [test 3/4] COPY scripts/run_tests.py scripts/e2e_check.py scripts/
+#25 DONE 0.0s
 
-#13 [runtime 2/7] RUN apt-get update  && apt-get install -y --no-install-recommends       ros-lyrical-xacro       ros-lyrical-robot-state-publisher       ros-lyrical-controller-manager       ros-lyrical-joint-state-broadcaster       ros-lyrical-joint-trajectory-controller       ros-lyrical-tf2-ros       ros-lyrical-control-msgs       python3-paho-mqtt python3-yaml python3-numpy       mosquitto tini  && rm -rf /var/lib/apt/lists/*
-#13 80.23 Selecting previously unselected package libitm1:amd64.
-#13 80.24 Preparing to unpack .../04-libitm1_16-20260322-1ubuntu1.1_amd64.deb ...
-#13 80.25 Unpacking libitm1:amd64 (16-20260322-1ubuntu1.1) ...
-#13 80.35 Selecting previously unselected package liblsan0:amd64.
-#13 ...
+#26 [test 4/4] RUN python3 scripts/run_tests.py > /tmp/test-report.txt 2>&1; status=$?; cat /tmp/test-report.txt; exit $status
+#26 2.457 .................................................................        [100%]
+#26 2.457 65 passed in 1.88s
+#26 2.457 
+#26 2.457 ========================================================================
+#26 2.457  REQUIRED TEST SCENARIOS
+#26 2.457 ========================================================================
+#26 2.457  PASS  1. Successful object detection  (2 tests)
+#26 2.457  PASS  2. Low-confidence detection  (1 test)
+#26 2.457  PASS  3. Invalid object position  (3 tests)
+#26 2.457  PASS  4. Object outside robot reach  (2 tests)
+#26 2.457  PASS  5. Successful gripping  (2 tests)
+#26 2.457  PASS  6. Missed grasp  (5 tests)
+#26 2.457  PASS  7. Retry after missed grasp  (1 test)
+#26 2.457  PASS  8. Retry failure and safe abort  (2 tests)
+#26 2.457  PASS  9. Simultaneous Open and Close  (3 tests)
+#26 2.457  PASS  10. Gripper opening delay  (1 test)
+#26 2.457  PASS  11. Gripper closing delay  (1 test)
+#26 2.457  PASS  12. Updating GrippingForce  (2 tests)
+#26 2.457  PASS  13. Modifying CycleCounter (ro)  (2 tests)
+#26 2.457  PASS  14. Complete pick-and-place cycle  (2 tests)
+#26 2.457  PASS  15. Clean shutdown  (3 tests)
+#26 2.457 ------------------------------------------------------------------------
+#26 2.457  All unit tests: 65/65 passed
+#26 2.457 ========================================================================
+#26 DONE 2.5s
 
-#23 [build 11/12] COPY web web
-#23 DONE 0.1s
+#27 [runtime 2/7] RUN apt-get update  && apt-get install -y --no-install-recommends       ros-lyrical-xacro       ros-lyrical-robot-state-publisher       ros-lyrical-controller-manager       ros-lyrical-joint-state-broadcaster       ros-lyrical-joint-trajectory-controller       ros-lyrical-tf2-ros       ros-lyrical-control-msgs       python3-paho-mqtt python3-yaml python3-numpy       mosquitto mosquitto-clients tini  && rm -rf /var/lib/apt/lists/*
+#27 CACHED
 
-#13 [runtime 2/7] RUN apt-get update  && apt-get install -y --no-install-recommends       ros-lyrical-xacro       ros-lyrical-robot-state-publisher       ros-lyrical-controller-manager       ros-lyrical-joint-state-broadcaster       ros-lyrical-joint-trajectory-controller       ros-lyrical-tf2-ros       ros-lyrical-control-msgs       python3-paho-mqtt python3-yaml python3-numpy       mosquitto tini  && rm -rf /var/lib/apt/lists/*
-#13 80.36 Preparing to unpack .../05-liblsan0_16-20260322-1ubuntu1.1_amd64.deb ...
-#13 80.36 Unpacking liblsan0:amd64 (16-20260322-1ubuntu1.1) ...
-#13 80.52 Selecting previously unselected package libtsan2:amd64.
-#13 80.53 Preparing to unpack .../06-libtsan2_16-20260322-1ubuntu1.1_amd64.deb ...
-#13 80.53 Unpacking libtsan2:amd64 (16-20260322-1ubuntu1.1) ...
-#13 80.74 Selecting previously unselected package libubsan1:amd64.
-#13 80.75 Preparing to unpack .../07-libubsan1_16-20260322-1ubuntu1.1_amd64.deb ...
-#13 80.76 Unpacking libubsan1:amd64 (16-20260322-1ubuntu1.1) ...
-#13 80.91 Selecting previously unselected package libhwasan0:amd64.
-#13 80.91 Preparing to unpack .../08-libhwasan0_16-20260322-1ubuntu1.1_amd64.deb ...
-#13 80.92 Unpacking libhwasan0:amd64 (16-20260322-1ubuntu1.1) ...
-#13 81.08 Selecting previously unselected package libquadmath0:amd64.
-#13 81.09 Preparing to unpack .../09-libquadmath0_16-20260322-1ubuntu1.1_amd64.deb ...
-#13 81.09 Unpacking libquadmath0:amd64 (16-20260322-1ubuntu1.1) ...
-#13 81.17 Selecting previously unselected package libgcc-15-dev:amd64.
-#13 81.17 Preparing to unpack .../10-libgcc-15-dev_15.2.0-16ubuntu1_amd64.deb ...
-#13 81.18 Unpacking libgcc-15-dev:amd64 (15.2.0-16ubuntu1) ...
-#13 81.52 Selecting previously unselected package libstdc++-15-dev:amd64.
-#13 81.53 Preparing to unpack .../11-libstdc++-15-dev_15.2.0-16ubuntu1_amd64.deb ...
-#13 81.54 Unpacking libstdc++-15-dev:amd64 (15.2.0-16ubuntu1) ...
-#13 82.31 Selecting previously unselected package libboost1.90-dev:amd64.
-#13 82.32 Preparing to unpack .../12-libboost1.90-dev_1.90.0-6ubuntu1_amd64.deb ...
-#13 82.33 Unpacking libboost1.90-dev:amd64 (1.90.0-6ubuntu1) ...
-#13 ...
-
-#24 [build 12/12] RUN source /opt/ros/lyrical/setup.bash  && cd /app && colcon build --install-base /app/install --event-handlers console_direct-  && rm -rf /app/build /app/log
-#24 1.855 Starting >>> robotics_app
-#24 4.745 Finished <<< robotics_app [2.89s]
-#24 4.784 
-#24 4.784 Summary: 1 package finished [3.19s]
-#24 DONE 5.5s
-
-#25 [test 1/4] RUN apt-get update  && apt-get install -y --no-install-recommends python3-pytest python3-paho-mqtt python3-yaml python3-numpy  && rm -rf /var/lib/apt/lists/*
-#25 2.269 Get:1 http://packages.ros.org/ros2/ubuntu resolute InRelease [4679 B]
-#25 2.367 Get:2 http://security.ubuntu.com/ubuntu resolute-security InRelease [137 kB]
-#25 2.881 Get:3 http://packages.ros.org/ros2/ubuntu resolute/main Sources [769 kB]
-#25 2.947 Get:4 http://archive.ubuntu.com/ubuntu resolute InRelease [136 kB]
-#25 3.012 Get:5 http://security.ubuntu.com/ubuntu resolute-security/universe amd64 Packages [760 kB]
-#25 3.897 Get:6 http://security.ubuntu.com/ubuntu resolute-security/main amd64 Packages [1052 kB]
-#25 4.115 Get:7 http://archive.ubuntu.com/ubuntu resolute-updates InRelease [137 kB]
-#25 4.487 Get:8 http://security.ubuntu.com/ubuntu resolute-security/restricted amd64 Packages [840 kB]
-#25 4.713 Get:9 http://archive.ubuntu.com/ubuntu resolute-backports InRelease [137 kB]
-#25 4.766 Get:10 http://security.ubuntu.com/ubuntu resolute-security/multiverse amd64 Packages [35.0 kB]
-#25 5.254 Get:11 http://archive.ubuntu.com/ubuntu resolute/main amd64 Packages [1874 kB]
-#25 ...
-
-#13 [runtime 2/7] RUN apt-get update  && apt-get install -y --no-install-recommends       ros-lyrical-xacro       ros-lyrical-robot-state-publisher       ros-lyrical-controller-manager       ros-lyrical-joint-state-broadcaster       ros-lyrical-joint-trajectory-controller       ros-lyrical-tf2-ros       ros-lyrical-control-msgs       python3-paho-mqtt python3-yaml python3-numpy       mosquitto tini  && rm -rf /var/lib/apt/lists/*
-#13 92.09 Selecting previously unselected package libboost-dev:amd64.
-#13 92.11 Preparing to unpack .../13-libboost-dev_1.90.0.1ubuntu3_amd64.deb ...
-#13 92.12 Unpacking libboost-dev:amd64 (1.90.0.1ubuntu3) ...
-#13 92.19 Selecting previously unselected package libcap-dev:amd64.
-#13 92.20 Preparing to unpack .../14-libcap-dev_1%3a2.75-10ubuntu2_amd64.deb ...
-#13 92.21 Unpacking libcap-dev:amd64 (1:2.75-10ubuntu2) ...
-#13 92.34 Selecting previously unselected package libcli11-dev.
-#13 92.35 Preparing to unpack .../15-libcli11-dev_2.6.1+ds-1_all.deb ...
-#13 92.36 Unpacking libcli11-dev (2.6.1+ds-1) ...
-#13 92.46 Selecting previously unselected package libzstd-dev:amd64.
-#13 92.47 Preparing to unpack .../16-libzstd-dev_1.5.7+dfsg-3ubuntu0.1_amd64.deb ...
-#13 92.48 Unpacking libzstd-dev:amd64 (1.5.7+dfsg-3ubuntu0.1) ...
-#13 92.58 Selecting previously unselected package libelf-dev:amd64.
-#13 92.60 Preparing to unpack .../17-libelf-dev_0.194-4_amd64.deb ...
-#13 92.60 Unpacking libelf-dev:amd64 (0.194-4) ...
-#13 92.70 Selecting previously unselected package libdw1t64:amd64.
-#13 92.71 Preparing to unpack .../18-libdw1t64_0.194-4_amd64.deb ...
-#13 92.72 Unpacking libdw1t64:amd64 (0.194-4) ...
-#13 92.82 Selecting previously unselected package liblzma-dev:amd64.
-#13 92.83 Preparing to unpack .../19-liblzma-dev_5.8.3-1ubuntu0.1_amd64.deb ...
-#13 92.83 Unpacking liblzma-dev:amd64 (5.8.3-1ubuntu0.1) ...
-#13 92.93 Selecting previously unselected package libdw-dev:amd64.
-#13 92.94 Preparing to unpack .../20-libdw-dev_0.194-4_amd64.deb ...
-#13 92.95 Unpacking libdw-dev:amd64 (0.194-4) ...
-#13 93.05 Selecting previously unselected package libexpected-dev.
-#13 93.06 Preparing to unpack .../21-libexpected-dev_1.1.0-2build1_all.deb ...
-#13 93.06 Unpacking libexpected-dev (1.1.0-2build1) ...
-#13 93.15 Selecting previously unselected package liborocos-kdl1.5:amd64.
-#13 93.16 Preparing to unpack .../22-liborocos-kdl1.5_1.5.2-1_amd64.deb ...
-#13 93.17 Unpacking liborocos-kdl1.5:amd64 (1.5.2-1) ...
-#13 93.26 Selecting previously unselected package libeigen3-dev.
-#13 93.27 Preparing to unpack .../23-libeigen3-dev_3.4.0-5_all.deb ...
-#13 93.28 Unpacking libeigen3-dev (3.4.0-5) ...
-#13 93.78 Selecting previously unselected package liborocos-kdl-dev:amd64.
-#13 93.80 Preparing to unpack .../24-liborocos-kdl-dev_1.5.2-1_amd64.deb ...
-#13 93.80 Unpacking liborocos-kdl-dev:amd64 (1.5.2-1) ...
-#13 93.94 Selecting previously unselected package rubygems-integration.
-#13 93.95 Preparing to unpack .../25-rubygems-integration_1.19build1_all.deb ...
-#13 93.96 Unpacking rubygems-integration (1.19build1) ...
-#13 94.05 Selecting previously unselected package ruby3.3.
-#13 94.06 Preparing to unpack .../26-ruby3.3_3.3.8-2ubuntu3.2_amd64.deb ...
-#13 94.07 Unpacking ruby3.3 (3.3.8-2ubuntu3.2) ...
-#13 94.16 Selecting previously unselected package ruby-rubygems.
-#13 94.18 Preparing to unpack .../27-ruby-rubygems_3.6.7-2ubuntu2_all.deb ...
-#13 94.18 Unpacking ruby-rubygems (3.6.7-2ubuntu2) ...
-#13 94.51 Selecting previously unselected package ruby.
-#13 94.52 Preparing to unpack .../28-ruby_1%3a3.3build1_amd64.deb ...
-#13 94.55 Unpacking ruby (1:3.3build1) ...
-#13 94.63 Selecting previously unselected package rake.
-#13 94.64 Preparing to unpack .../29-rake_13.3.1-1_all.deb ...
-#13 94.65 Unpacking rake (13.3.1-1) ...
-#13 94.76 Selecting previously unselected package ruby-csv.
-#13 94.78 Preparing to unpack .../30-ruby-csv_3.3.5-1_all.deb ...
-#13 94.78 Unpacking ruby-csv (3.3.5-1) ...
-#13 94.88 Selecting previously unselected package ruby-did-you-mean.
-#13 94.89 Preparing to unpack .../31-ruby-did-you-mean_2.0.0-1_all.deb ...
-#13 94.90 Unpacking ruby-did-you-mean (2.0.0-1) ...
-#13 95.00 Selecting previously unselected package ruby-net-telnet.
-#13 95.01 Preparing to unpack .../32-ruby-net-telnet_0.2.0-1build1_all.deb ...
-#13 95.02 Unpacking ruby-net-telnet (0.2.0-1build1) ...
-#13 95.11 Selecting previously unselected package ruby-ruby2-keywords.
-#13 95.12 Preparing to unpack .../33-ruby-ruby2-keywords_0.0.5-1build1_all.deb ...
-#13 95.13 Unpacking ruby-ruby2-keywords (0.0.5-1build1) ...
-#13 95.21 Selecting previously unselected package ruby-webrick.
-#13 95.22 Preparing to unpack .../34-ruby-webrick_1.9.2-1_all.deb ...
-#13 95.23 Unpacking ruby-webrick (1.9.2-1) ...
-#13 95.35 Selecting previously unselected package ruby-xmlrpc.
-#13 95.36 Preparing to unpack .../35-ruby-xmlrpc_0.3.3-2build1_all.deb ...
-#13 95.37 Unpacking ruby-xmlrpc (0.3.3-2build1) ...
-#13 95.48 Selecting previously unselected package libruby3.3:amd64.
-#13 95.49 Preparing to unpack .../36-libruby3.3_3.3.8-2ubuntu3.2_amd64.deb ...
-#13 95.50 Unpacking libruby3.3:amd64 (3.3.8-2ubuntu3.2) ...
-#13 97.63 Selecting previously unselected package libruby:amd64.
-#13 97.65 Preparing to unpack .../37-libruby_1%3a3.3build1_amd64.deb ...
-#13 97.66 Unpacking libruby:amd64 (1:3.3build1) ...
-#13 97.73 Selecting previously unselected package pybind11-dev.
-#13 97.75 Preparing to unpack .../38-pybind11-dev_3.0.1-3_all.deb ...
-#13 97.75 Unpacking pybind11-dev (3.0.1-3) ...
-#13 97.89 Selecting previously unselected package python3-filelock.
-#13 97.90 Preparing to unpack .../39-python3-filelock_3.20.3-1_all.deb ...
-#13 97.91 Unpacking python3-filelock (3.20.3-1) ...
-#13 98.01 Selecting previously unselected package python3-markupsafe.
-#13 98.02 Preparing to unpack .../40-python3-markupsafe_3.0.3-1build1_amd64.deb ...
-#13 98.03 Unpacking python3-markupsafe (3.0.3-1build1) ...
-#13 98.12 Selecting previously unselected package python3-jinja2.
-#13 98.13 Preparing to unpack .../41-python3-jinja2_3.1.6-1build1_all.deb ...
-#13 98.14 Unpacking python3-jinja2 (3.1.6-1build1) ...
-#13 98.25 Selecting previously unselected package python3-paho-mqtt.
-#13 98.26 Preparing to unpack .../42-python3-paho-mqtt_2.1.0-1_all.deb ...
-#13 98.27 Unpacking python3-paho-mqtt (2.1.0-1) ...
-#13 98.37 Selecting previously unselected package ros-lyrical-angles.
-#13 98.38 Preparing to unpack .../43-ros-lyrical-angles_1.16.1-3resolute.20261024.163529_amd64.deb ...
-#13 98.38 Unpacking ros-lyrical-angles (1.16.1-3resolute.20261024.163529) ...
-#13 98.50 Selecting previously unselected package ros-lyrical-backward-ros.
-#13 98.52 Preparing to unpack .../44-ros-lyrical-backward-ros_1.0.8-5resolute.20261023.221444_amd64.deb ...
-#13 98.53 Unpacking ros-lyrical-backward-ros (1.0.8-5resolute.20261023.221444) ...
-#13 98.62 Selecting previously unselected package ros-lyrical-control-msgs.
-#13 98.63 Preparing to unpack .../45-ros-lyrical-control-msgs_6.11.0-1resolute.20261125.012512_amd64.deb ...
-#13 98.64 Unpacking ros-lyrical-control-msgs (6.11.0-1resolute.20261125.012512) ...
-#13 99.50 Selecting previously unselected package ros-lyrical-filters.
-#13 99.51 Preparing to unpack .../46-ros-lyrical-filters_2.2.2-3resolute.20261126.021717_amd64.deb ...
-#13 99.52 Unpacking ros-lyrical-filters (2.2.2-3resolute.20261126.021717) ...
-#13 99.66 Selecting previously unselected package ros-lyrical-generate-parameter-library-py.
-#13 99.68 Preparing to unpack .../47-ros-lyrical-generate-parameter-library-py_1.4.0-1resolute.20261118.134520_amd64.deb ...
-#13 99.69 Unpacking ros-lyrical-generate-parameter-library-py (1.4.0-1resolute.20261118.134520) ...
-#13 99.85 Selecting previously unselected package ros-lyrical-tcb-span.
-#13 99.86 Preparing to unpack .../48-ros-lyrical-tcb-span_2.0.3-1resolute.20261024.171721_amd64.deb ...
-#13 99.87 Unpacking ros-lyrical-tcb-span (2.0.3-1resolute.20261024.171721) ...
-#13 99.95 Selecting previously unselected package ros-lyrical-rsl.
-#13 99.97 Preparing to unpack .../49-ros-lyrical-rsl_1.3.0-3resolute.20261126.022036_amd64.deb ...
-#13 99.98 Unpacking ros-lyrical-rsl (1.3.0-3resolute.20261126.022036) ...
-#13 100.1 Selecting previously unselected package ros-lyrical-generate-parameter-library.
-#13 100.1 Preparing to unpack .../50-ros-lyrical-generate-parameter-library_1.4.0-1resolute.20261126.024731_amd64.deb ...
-#13 100.1 Unpacking ros-lyrical-generate-parameter-library (1.4.0-1resolute.20261126.024731) ...
-#13 100.2 Selecting previously unselected package ros-lyrical-realtime-tools.
-#13 100.2 Preparing to unpack .../51-ros-lyrical-realtime-tools_5.6.0-1resolute.20261126.013109_amd64.deb ...
-#13 100.2 Unpacking ros-lyrical-realtime-tools (5.6.0-1resolute.20261126.013109) ...
-#13 100.3 Selecting previously unselected package ros-lyrical-tf2.
-#13 100.3 Preparing to unpack .../52-ros-lyrical-tf2_0.45.10-1resolute.20261125.230404_amd64.deb ...
-#13 100.3 Unpacking ros-lyrical-tf2 (0.45.10-1resolute.20261125.230404) ...
-#13 100.4 Selecting previously unselected package ros-lyrical-message-filters.
-#13 100.4 Preparing to unpack .../53-ros-lyrical-message-filters_7.4.3-1resolute.20261126.012124_amd64.deb ...
-#13 100.5 Unpacking ros-lyrical-message-filters (7.4.3-1resolute.20261126.012124) ...
-#13 100.6 Selecting previously unselected package ros-lyrical-tf2-msgs.
-#13 100.6 Preparing to unpack .../54-ros-lyrical-tf2-msgs_0.45.10-1resolute.20261125.005440_amd64.deb ...
-#13 100.6 Unpacking ros-lyrical-tf2-msgs (0.45.10-1resolute.20261125.005440) ...
-#13 100.8 Selecting previously unselected package ros-lyrical-tf2-ros.
-#13 100.8 Preparing to unpack .../55-ros-lyrical-tf2-ros_0.45.10-1resolute.20261126.013957_amd64.deb ...
-#13 100.8 Unpacking ros-lyrical-tf2-ros (0.45.10-1resolute.20261126.013957) ...
-#13 101.0 Selecting previously unselected package ros-lyrical-tf2-py.
-#13 101.0 Preparing to unpack .../56-ros-lyrical-tf2-py_0.45.10-1resolute.20261126.022413_amd64.deb ...
-#13 101.0 Unpacking ros-lyrical-tf2-py (0.45.10-1resolute.20261126.022413) ...
-#13 101.1 Selecting previously unselected package ros-lyrical-tf2-ros-py.
-#13 101.1 Preparing to unpack .../57-ros-lyrical-tf2-ros-py_0.45.10-1resolute.20261126.025840_amd64.deb ...
-#13 101.1 Unpacking ros-lyrical-tf2-ros-py (0.45.10-1resolute.20261126.025840) ...
-#13 101.2 Selecting previously unselected package ros-lyrical-tf2-geometry-msgs.
-#13 101.2 Preparing to unpack .../58-ros-lyrical-tf2-geometry-msgs_0.45.10-1resolute.20261126.035322_amd64.deb ...
-#13 101.2 Unpacking ros-lyrical-tf2-geometry-msgs (0.45.10-1resolute.20261126.035322) ...
-#13 101.3 Selecting previously unselected package ros-lyrical-control-toolbox.
-#13 101.3 Preparing to unpack .../59-ros-lyrical-control-toolbox_6.5.0-1resolute.20261126.035833_amd64.deb ...
-#13 101.3 Unpacking ros-lyrical-control-toolbox (6.5.0-1resolute.20261126.035833) ...
-#13 101.5 Selecting previously unselected package ros-lyrical-urdfdom-headers.
-#13 101.5 Preparing to unpack .../60-ros-lyrical-urdfdom-headers_3.0.0-3resolute.20261024.095132_amd64.deb ...
-#13 101.5 Unpacking ros-lyrical-urdfdom-headers (3.0.0-3resolute.20261024.095132) ...
-#13 101.6 Selecting previously unselected package ros-lyrical-urdfdom.
-#13 101.6 Preparing to unpack .../61-ros-lyrical-urdfdom_6.0.0-3resolute.20261024.174531_amd64.deb ...
-#13 101.6 Unpacking ros-lyrical-urdfdom (6.0.0-3resolute.20261024.174531) ...
-#13 101.7 Selecting previously unselected package ros-lyrical-urdf-parser-plugin.
-#13 101.7 Preparing to unpack .../62-ros-lyrical-urdf-parser-plugin_2.13.2-3resolute.20261125.231230_amd64.deb ...
-#13 101.7 Unpacking ros-lyrical-urdf-parser-plugin (2.13.2-3resolute.20261125.231230) ...
-#13 101.8 Selecting previously unselected package ros-lyrical-urdf.
-#13 101.8 Preparing to unpack .../63-ros-lyrical-urdf_2.13.2-3resolute.20261125.231459_amd64.deb ...
-#13 101.8 Unpacking ros-lyrical-urdf (2.13.2-3resolute.20261125.231459) ...
-#13 101.9 Selecting previously unselected package ros-lyrical-joint-limits.
-#13 102.0 Preparing to unpack .../64-ros-lyrical-joint-limits_6.14.0-1resolute.20261127.204356_amd64.deb ...
-#13 102.0 Unpacking ros-lyrical-joint-limits (6.14.0-1resolute.20261127.204356) ...
-#13 102.1 Selecting previously unselected package ros-lyrical-pal-statistics-msgs.
-#13 102.1 Preparing to unpack .../65-ros-lyrical-pal-statistics-msgs_2.8.2-1resolute.20261125.005024_amd64.deb ...
-#13 102.1 Unpacking ros-lyrical-pal-statistics-msgs (2.8.2-1resolute.20261125.005024) ...
-#13 102.3 Selecting previously unselected package ros-lyrical-pal-statistics.
-#13 102.3 Preparing to unpack .../66-ros-lyrical-pal-statistics_2.8.2-1resolute.20261126.014151_amd64.deb ...
-#13 102.3 Unpacking ros-lyrical-pal-statistics (2.8.2-1resolute.20261126.014151) ...
-#13 102.4 Selecting previously unselected package ros-lyrical-gz-cmake-vendor.
-#13 102.4 Preparing to unpack .../67-ros-lyrical-gz-cmake-vendor_0.4.6-1resolute.20261119.134221_amd64.deb ...
-#13 102.4 Unpacking ros-lyrical-gz-cmake-vendor (0.4.6-1resolute.20261119.134221) ...
-#13 102.6 Selecting previously unselected package ros-lyrical-gz-utils-vendor.
-#13 102.6 Preparing to unpack .../68-ros-lyrical-gz-utils-vendor_0.4.1-3resolute.20261119.134947_amd64.deb ...
-#13 102.6 Unpacking ros-lyrical-gz-utils-vendor (0.4.1-3resolute.20261119.134947) ...
-#13 102.8 Selecting previously unselected package ros-lyrical-gz-math-vendor.
-#13 102.8 Preparing to unpack .../69-ros-lyrical-gz-math-vendor_0.4.5-1resolute.20261119.135250_amd64.deb ...
-#13 102.8 Unpacking ros-lyrical-gz-math-vendor (0.4.5-1resolute.20261119.135250) ...
-#13 ...
-
-#25 [test 1/4] RUN apt-get update  && apt-get install -y --no-install-recommends python3-pytest python3-paho-mqtt python3-yaml python3-numpy  && rm -rf /var/lib/apt/lists/*
-#25 6.894 Get:12 http://archive.ubuntu.com/ubuntu resolute/universe amd64 Packages [20.1 MB]
-#25 7.874 Get:13 http://packages.ros.org/ros2/ubuntu resolute/main amd64 Packages [718 kB]
-#25 13.89 Get:14 http://archive.ubuntu.com/ubuntu resolute/restricted amd64 Packages [189 kB]
-#25 13.91 Get:15 http://archive.ubuntu.com/ubuntu resolute/multiverse amd64 Packages [352 kB]
-#25 14.03 Get:16 http://archive.ubuntu.com/ubuntu resolute-updates/universe amd64 Packages [602 kB]
-#25 14.19 Get:17 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 Packages [1222 kB]
-#25 15.17 Get:18 http://archive.ubuntu.com/ubuntu resolute-updates/restricted amd64 Packages [873 kB]
-#25 16.37 Get:19 http://archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64 Packages [21.6 kB]
-#25 16.52 Get:20 http://archive.ubuntu.com/ubuntu resolute-backports/universe amd64 Packages [3308 B]
-#25 16.57 Fetched 30.0 MB in 16s (1876 kB/s)
-#25 16.57 Reading package lists...
-#25 ...
-
-#13 [runtime 2/7] RUN apt-get update  && apt-get install -y --no-install-recommends       ros-lyrical-xacro       ros-lyrical-robot-state-publisher       ros-lyrical-controller-manager       ros-lyrical-joint-state-broadcaster       ros-lyrical-joint-trajectory-controller       ros-lyrical-tf2-ros       ros-lyrical-control-msgs       python3-paho-mqtt python3-yaml python3-numpy       mosquitto tini  && rm -rf /var/lib/apt/lists/*
-#13 103.0 Selecting previously unselected package ros-lyrical-gz-tools-vendor.
-#13 103.0 Preparing to unpack .../70-ros-lyrical-gz-tools-vendor_0.2.2-1resolute.20261119.135033_amd64.deb ...
-#13 103.0 Unpacking ros-lyrical-gz-tools-vendor (0.2.2-1resolute.20261119.135033) ...
-#13 103.1 Selecting previously unselected package ros-lyrical-sdformat-vendor.
-#13 103.1 Preparing to unpack .../71-ros-lyrical-sdformat-vendor_0.3.4-1resolute.20261119.142222_amd64.deb ...
-#13 103.2 Unpacking ros-lyrical-sdformat-vendor (0.3.4-1resolute.20261119.142222) ...
-#13 103.9 Selecting previously unselected package liburdfdom-headers-dev.
-#13 104.0 Preparing to unpack .../72-liburdfdom-headers-dev_2.1.0-1_all.deb ...
-#13 104.0 Unpacking liburdfdom-headers-dev (2.1.0-1) ...
-#13 104.1 Selecting previously unselected package ros-lyrical-sdformat-urdf.
-#13 104.1 Preparing to unpack .../73-ros-lyrical-sdformat-urdf_2.1.1-1resolute.20261125.231817_amd64.deb ...
-#13 104.1 Unpacking ros-lyrical-sdformat-urdf (2.1.1-1resolute.20261125.231817) ...
-#13 104.2 Selecting previously unselected package ros-lyrical-hardware-interface.
-#13 104.2 Preparing to unpack .../74-ros-lyrical-hardware-interface_6.14.0-1resolute.20261127.205108_amd64.deb ...
-#13 104.2 Unpacking ros-lyrical-hardware-interface (6.14.0-1resolute.20261127.205108) ...
-#13 104.3 Selecting previously unselected package ros-lyrical-controller-interface.
-#13 104.3 Preparing to unpack .../75-ros-lyrical-controller-interface_6.14.0-1resolute.20261127.211306_amd64.deb ...
-#13 104.4 Unpacking ros-lyrical-controller-interface (6.14.0-1resolute.20261127.211306) ...
-#13 104.5 Selecting previously unselected package ros-lyrical-controller-manager-msgs.
-#13 104.5 Preparing to unpack .../76-ros-lyrical-controller-manager-msgs_6.14.0-1resolute.20261127.204409_amd64.deb ...
-#13 104.5 Unpacking ros-lyrical-controller-manager-msgs (6.14.0-1resolute.20261127.204409) ...
-#13 104.8 Selecting previously unselected package ros-lyrical-diagnostic-updater.
-#13 104.9 Preparing to unpack .../77-ros-lyrical-diagnostic-updater_4.4.7-1resolute.20261126.012104_amd64.deb ...
-#13 104.9 Unpacking ros-lyrical-diagnostic-updater (4.4.7-1resolute.20261126.012104) ...
-#13 105.0 Selecting previously unselected package ros-lyrical-controller-manager.
-#13 105.0 Preparing to unpack .../78-ros-lyrical-controller-manager_6.14.0-1resolute.20261127.212021_amd64.deb ...
-#13 105.0 Unpacking ros-lyrical-controller-manager (6.14.0-1resolute.20261127.212021) ...
-#13 105.1 Selecting previously unselected package ros-lyrical-joint-state-broadcaster.
-#13 105.1 Preparing to unpack .../79-ros-lyrical-joint-state-broadcaster_6.11.0-1resolute.20261201.081815_amd64.deb ...
-#13 105.1 Unpacking ros-lyrical-joint-state-broadcaster (6.11.0-1resolute.20261201.081815) ...
-#13 105.2 Selecting previously unselected package ros-lyrical-joint-trajectory-controller.
-#13 105.3 Preparing to unpack .../80-ros-lyrical-joint-trajectory-controller_6.11.0-1resolute.20261130.151239_amd64.deb ...
-#13 105.3 Unpacking ros-lyrical-joint-trajectory-controller (6.11.0-1resolute.20261130.151239) ...
-#13 105.4 Selecting previously unselected package ros-lyrical-kdl-parser.
-#13 105.4 Preparing to unpack .../81-ros-lyrical-kdl-parser_3.0.1-3resolute.20261125.231807_amd64.deb ...
-#13 105.4 Unpacking ros-lyrical-kdl-parser (3.0.1-3resolute.20261125.231807) ...
-#13 105.5 Selecting previously unselected package ros-lyrical-robot-state-publisher.
-#13 105.5 Preparing to unpack .../82-ros-lyrical-robot-state-publisher_3.5.6-1resolute.20261126.014849_amd64.deb ...
-#13 105.5 Unpacking ros-lyrical-robot-state-publisher (3.5.6-1resolute.20261126.014849) ...
-#13 105.6 Selecting previously unselected package ros-lyrical-xacro.
-#13 105.7 Preparing to unpack .../83-ros-lyrical-xacro_2.1.1-3resolute.20261024.164238_amd64.deb ...
-#13 105.7 Unpacking ros-lyrical-xacro (2.1.1-3resolute.20261024.164238) ...
-#13 105.8 Selecting previously unselected package tini.
-#13 105.8 Preparing to unpack .../84-tini_0.19.0-6_amd64.deb ...
-#13 105.8 Unpacking tini (0.19.0-6) ...
-#13 105.9 Setting up ros-lyrical-tf2 (0.45.10-1resolute.20261125.230404) ...
-#13 106.0 Setting up python3-filelock (3.20.3-1) ...
-#13 106.3 Setting up ruby-ruby2-keywords (0.0.5-1build1) ...
-#13 106.3 Setting up libcli11-dev (2.6.1+ds-1) ...
-#13 106.3 Setting up ros-lyrical-message-filters (7.4.3-1resolute.20261126.012124) ...
-#13 106.3 Setting up libzstd-dev:amd64 (1.5.7+dfsg-3ubuntu0.1) ...
-#13 106.4 Setting up libmosquitto1:amd64 (2.0.22-5build1) ...
-#13 106.4 Setting up ros-lyrical-gz-cmake-vendor (0.4.6-1resolute.20261119.134221) ...
-#13 106.4 Setting up ros-lyrical-controller-manager-msgs (6.14.0-1resolute.20261127.204409) ...
-#13 106.4 Setting up ros-lyrical-pal-statistics-msgs (2.8.2-1resolute.20261125.005024) ...
-#13 106.4 Setting up rubygems-integration (1.19build1) ...
-#13 106.5 Setting up libgomp1:amd64 (16-20260322-1ubuntu1.1) ...
-#13 106.5 Setting up libcjson1:amd64 (1.7.19-2) ...
-#13 106.5 Setting up python3-markupsafe (3.0.3-1build1) ...
-#13 106.8 Setting up liborocos-kdl1.5:amd64 (1.5.2-1) ...
-#13 106.8 Setting up pybind11-dev (3.0.1-3) ...
-#13 106.8 Setting up libcap2:amd64 (1:2.75-10ubuntu2) ...
-#13 106.9 Setting up libelf1t64:amd64 (0.194-4) ...
-#13 106.9 Setting up ros-lyrical-angles (1.16.1-3resolute.20261024.163529) ...
-#13 106.9 Setting up libdw1t64:amd64 (0.194-4) ...
-#13 106.9 Setting up python3-jinja2 (3.1.6-1build1) ...
-#13 107.4 Setting up libexpected-dev (1.1.0-2build1) ...
-#13 107.4 Setting up ros-lyrical-tf2-msgs (0.45.10-1resolute.20261125.005440) ...
-#13 107.4 Setting up ros-lyrical-xacro (2.1.1-3resolute.20261024.164238) ...
-#13 107.4 Setting up libwrap0:amd64 (7.6.q-36build2) ...
-#13 107.5 Setting up ruby-net-telnet (0.2.0-1build1) ...
-#13 107.5 Setting up ruby-csv (3.3.5-1) ...
-#13 107.5 Setting up libquadmath0:amd64 (16-20260322-1ubuntu1.1) ...
-#13 107.5 Setting up ros-lyrical-diagnostic-updater (4.4.7-1resolute.20261126.012104) ...
-#13 107.6 Setting up python3-paho-mqtt (2.1.0-1) ...
-#13 107.9 Setting up libeigen3-dev (3.4.0-5) ...
-#13 107.9 Setting up libatomic1:amd64 (16-20260322-1ubuntu1.1) ...
-#13 107.9 Setting up tini (0.19.0-6) ...
-#13 108.0 Setting up libelf-dev:amd64 (0.194-4) ...
-#13 108.0 Setting up ros-lyrical-gz-utils-vendor (0.4.1-3resolute.20261119.134947) ...
-#13 108.0 Setting up ros-lyrical-generate-parameter-library-py (1.4.0-1resolute.20261118.134520) ...
-#13 108.0 Setting up libgfortran5:amd64 (16-20260322-1ubuntu1.1) ...
-#13 108.1 Setting up ros-lyrical-tf2-ros (0.45.10-1resolute.20261126.013957) ...
-#13 108.1 Setting up ruby-webrick (1.9.2-1) ...
-#13 108.1 Setting up liblzma-dev:amd64 (5.8.3-1ubuntu0.1) ...
-#13 108.1 Setting up libubsan1:amd64 (16-20260322-1ubuntu1.1) ...
-#13 108.1 Setting up ros-lyrical-control-msgs (6.11.0-1resolute.20261125.012512) ...
-#13 108.2 Setting up libhwasan0:amd64 (16-20260322-1ubuntu1.1) ...
-#13 108.2 Setting up libasan8:amd64 (16-20260322-1ubuntu1.1) ...
-#13 108.2 Setting up ros-lyrical-urdfdom-headers (3.0.0-3resolute.20261024.095132) ...
-#13 108.2 Setting up libdlt3:amd64 (3.0.0-4) ...
-#13 108.2 Setting up libtsan2:amd64 (16-20260322-1ubuntu1.1) ...
-#13 108.3 Setting up ruby-did-you-mean (2.0.0-1) ...
-#13 108.3 Setting up ros-lyrical-tcb-span (2.0.3-1resolute.20261024.171721) ...
-#13 108.3 Setting up gcc-15-base:amd64 (15.2.0-16ubuntu1) ...
-#13 108.3 Setting up libcap-dev:amd64 (1:2.75-10ubuntu2) ...
-#13 108.3 Setting up ruby-xmlrpc (0.3.3-2build1) ...
-#13 108.4 Setting up liblsan0:amd64 (16-20260322-1ubuntu1.1) ...
-#13 108.4 Setting up libitm1:amd64 (16-20260322-1ubuntu1.1) ...
-#13 108.4 Setting up liburdfdom-headers-dev (2.1.0-1) ...
-#13 108.4 Setting up ros-lyrical-tf2-py (0.45.10-1resolute.20261126.022413) ...
-#13 108.5 Setting up ros-lyrical-tf2-ros-py (0.45.10-1resolute.20261126.025840) ...
-#13 108.5 Setting up libgcc-15-dev:amd64 (15.2.0-16ubuntu1) ...
-#13 108.5 Setting up liborocos-kdl-dev:amd64 (1.5.2-1) ...
-#13 108.5 Setting up ros-lyrical-rsl (1.3.0-3resolute.20261126.022036) ...
-#13 108.5 Setting up libwebsockets19t64:amd64 (4.3.5-3ubuntu1.1) ...
-#13 108.6 Setting up libdw-dev:amd64 (0.194-4) ...
-#13 108.6 Setting up libstdc++-15-dev:amd64 (15.2.0-16ubuntu1) ...
-#13 108.6 Setting up ros-lyrical-gz-math-vendor (0.4.5-1resolute.20261119.135250) ...
-#13 108.6 Setting up ros-lyrical-urdf-parser-plugin (2.13.2-3resolute.20261125.231230) ...
-#13 108.6 Setting up mosquitto (2.0.22-5build1) ...
-#13 109.3 invoke-rc.d: could not determine current runlevel
-#13 109.3 invoke-rc.d: policy-rc.d denied execution of start.
-#13 109.6 Setting up ros-lyrical-urdfdom (6.0.0-3resolute.20261024.174531) ...
-#13 109.6 Setting up libboost1.90-dev:amd64 (1.90.0-6ubuntu1) ...
-#13 109.6 Setting up libboost-dev:amd64 (1.90.0.1ubuntu3) ...
-#13 109.6 Setting up ros-lyrical-realtime-tools (5.6.0-1resolute.20261126.013109) ...
-#13 109.6 Setting up ros-lyrical-tf2-geometry-msgs (0.45.10-1resolute.20261126.035322) ...
-#13 109.7 Setting up ros-lyrical-backward-ros (1.0.8-5resolute.20261023.221444) ...
-#13 109.7 Setting up ros-lyrical-generate-parameter-library (1.4.0-1resolute.20261126.024731) ...
-#13 109.7 Setting up ros-lyrical-urdf (2.13.2-3resolute.20261125.231459) ...
-#13 109.7 Setting up ros-lyrical-filters (2.2.2-3resolute.20261126.021717) ...
-#13 109.7 Setting up ros-lyrical-joint-limits (6.14.0-1resolute.20261127.204356) ...
-#13 109.8 Setting up ros-lyrical-kdl-parser (3.0.1-3resolute.20261125.231807) ...
-#13 109.8 Setting up ros-lyrical-pal-statistics (2.8.2-1resolute.20261126.014151) ...
-#13 109.8 Setting up ros-lyrical-control-toolbox (6.5.0-1resolute.20261126.035833) ...
-#13 109.8 Setting up ros-lyrical-robot-state-publisher (3.5.6-1resolute.20261126.014849) ...
-#13 109.8 Setting up rake (13.3.1-1) ...
-#13 109.9 Setting up ruby3.3 (3.3.8-2ubuntu3.2) ...
-#13 109.9 Setting up libruby3.3:amd64 (3.3.8-2ubuntu3.2) ...
-#13 110.0 Setting up libruby:amd64 (1:3.3build1) ...
-#13 110.0 Setting up ruby (1:3.3build1) ...
-#13 110.0 Setting up ruby-rubygems (3.6.7-2ubuntu2) ...
-#13 110.0 Setting up ros-lyrical-gz-tools-vendor (0.2.2-1resolute.20261119.135033) ...
-#13 110.1 Setting up ros-lyrical-sdformat-vendor (0.3.4-1resolute.20261119.142222) ...
-#13 110.1 Setting up ros-lyrical-sdformat-urdf (2.1.1-1resolute.20261125.231817) ...
-#13 110.1 Setting up ros-lyrical-hardware-interface (6.14.0-1resolute.20261127.205108) ...
-#13 110.1 Setting up ros-lyrical-controller-interface (6.14.0-1resolute.20261127.211306) ...
-#13 110.2 Setting up ros-lyrical-joint-state-broadcaster (6.11.0-1resolute.20261201.081815) ...
-#13 110.2 Setting up ros-lyrical-joint-trajectory-controller (6.11.0-1resolute.20261130.151239) ...
-#13 110.2 Setting up ros-lyrical-controller-manager (6.14.0-1resolute.20261127.212021) ...
-#13 110.2 Processing triggers for libc-bin (2.43-2ubuntu2.7) ...
-#13 DONE 111.9s
-
-#25 [test 1/4] RUN apt-get update  && apt-get install -y --no-install-recommends python3-pytest python3-paho-mqtt python3-yaml python3-numpy  && rm -rf /var/lib/apt/lists/*
-#25 16.57 Reading package lists...
-#25 18.49 Reading package lists...
-#25 20.40 Building dependency tree...
-#25 20.83 Reading state information...
-#25 20.97 python3-pytest is already the newest version (9.0.2-4).
-#25 20.97 python3-pytest set to manually installed.
-#25 20.97 python3-yaml is already the newest version (6.0.3-1build1).
-#25 20.97 python3-yaml set to manually installed.
-#25 20.97 python3-numpy is already the newest version (1:2.3.5+ds-3ubuntu1).
-#25 20.97 python3-numpy set to manually installed.
-#25 20.97 Solving dependencies...
-#25 21.48 The following NEW packages will be installed:
-#25 21.48   python3-paho-mqtt
-#25 22.35 0 upgraded, 1 newly installed, 0 to remove and 262 not upgraded.
-#25 22.35 Need to get 58.4 kB of archives.
-#25 22.35 After this operation, 325 kB of additional disk space will be used.
-#25 22.35 Get:1 http://archive.ubuntu.com/ubuntu resolute/universe amd64 python3-paho-mqtt all 2.1.0-1 [58.4 kB]
-#25 23.18 debconf: unable to initialize frontend: Dialog
-#25 23.18 debconf: (TERM is not set, so the dialog frontend is not usable.)
-#25 23.18 debconf: falling back to frontend: Readline
-#25 23.21 debconf: unable to initialize frontend: Readline
-#25 23.21 debconf: (This frontend requires a controlling tty.)
-#25 23.21 debconf: falling back to frontend: Teletype
-#25 23.24 debconf: unable to initialize frontend: Teletype
-#25 23.24 debconf: (This frontend requires a controlling tty.)
-#25 23.24 debconf: falling back to frontend: Noninteractive
-#25 25.20 Fetched 58.4 kB in 1s (47.6 kB/s)
-#25 25.29 Selecting previously unselected package python3-paho-mqtt.
-#25 25.29 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 46569 files and directories currently installed.)
-#25 25.39 Preparing to unpack .../python3-paho-mqtt_2.1.0-1_all.deb ...
-#25 25.41 Unpacking python3-paho-mqtt (2.1.0-1) ...
-#25 25.55 Setting up python3-paho-mqtt (2.1.0-1) ...
-#25 DONE 26.1s
-
-#26 [test 2/4] COPY tests tests
-#26 DONE 0.6s
-
-#27 [runtime 3/7] COPY --from=build /tmp/ur/root/opt/ros/lyrical /opt/ros/lyrical
-#27 DONE 0.7s
-
-#28 [test 3/4] COPY scripts/run_tests.py scripts/e2e_check.py scripts/
-#28 DONE 0.1s
+#28 [runtime 3/7] COPY --from=build /tmp/ur/root/opt/ros/lyrical /opt/ros/lyrical
+#28 CACHED
 
 #29 [runtime 4/7] COPY --from=build /app/install /app/install
-#29 DONE 0.2s
+#29 CACHED
 
-#30 [test 4/4] RUN python3 scripts/run_tests.py > /tmp/test-report.txt 2>&1; status=$?; cat /tmp/test-report.txt; exit $status
-#30 3.852 ..............................................................           [100%]
-#30 3.852 62 passed in 2.63s
-#30 3.852 
-#30 3.852 ========================================================================
-#30 3.852  REQUIRED TEST SCENARIOS
-#30 3.852 ========================================================================
-#30 3.852  PASS  1. Successful object detection  (2 tests)
-#30 3.852  PASS  2. Low-confidence detection  (1 test)
-#30 3.852  PASS  3. Invalid object position  (3 tests)
-#30 3.852  PASS  4. Object outside robot reach  (2 tests)
-#30 3.852  PASS  5. Successful gripping  (2 tests)
-#30 3.852  PASS  6. Missed grasp  (5 tests)
-#30 3.852  PASS  7. Retry after missed grasp  (1 test)
-#30 3.852  PASS  8. Retry failure and safe abort  (2 tests)
-#30 3.852  PASS  9. Simultaneous Open and Close  (3 tests)
-#30 3.852  PASS  10. Gripper opening delay  (1 test)
-#30 3.852  PASS  11. Gripper closing delay  (1 test)
-#30 3.852  PASS  12. Updating GrippingForce  (2 tests)
-#30 3.852  PASS  13. Modifying CycleCounter (ro)  (2 tests)
-#30 3.852  PASS  14. Complete pick-and-place cycle  (2 tests)
-#30 3.852  PASS  15. Clean shutdown  (2 tests)
-#30 3.852 ------------------------------------------------------------------------
-#30 3.852  All unit tests: 62/62 passed
-#30 3.852 ========================================================================
-#30 DONE 3.9s
+#30 [runtime 5/7] COPY --from=test /tmp/test-report.txt /app/test-report.txt
+#30 DONE 0.1s
 
-#31 [runtime 5/7] COPY --from=test /tmp/test-report.txt /app/test-report.txt
-#31 DONE 0.1s
+#31 [runtime 6/7] COPY scripts/entrypoint.sh /app/entrypoint.sh
+#31 CACHED
 
-#32 [runtime 6/7] COPY scripts/entrypoint.sh /app/entrypoint.sh
-#32 DONE 0.1s
+#32 [runtime 7/7] RUN sed -i 's/\r$//' /app/entrypoint.sh && chmod +x /app/entrypoint.sh
+#32 CACHED
 
-#33 [runtime 7/7] RUN sed -i 's/\r$//' /app/entrypoint.sh && chmod +x /app/entrypoint.sh
-#33 DONE 0.5s
+#33 exporting to image
+#33 exporting layers done
+#33 exporting manifest sha256:cc1cf8103211fe41fb3f4a579daeb7b2f492c88ba0fd952c7e424ad0bb2e1ede 0.0s done
+#33 exporting config sha256:a228ccd3cdd2600164277b0cfcf42ffe68ce818a2f3f6d22f59c12aa00c4d931
+#33 exporting config sha256:a228ccd3cdd2600164277b0cfcf42ffe68ce818a2f3f6d22f59c12aa00c4d931 0.0s done
+#33 exporting attestation manifest sha256:44dce31e10f3229240442d9200637046725bd62ef12ddc0c123abc4e9381adb9 0.0s done
+#33 exporting manifest list sha256:b4e8efa41abc0d9815170c092808369c4f5e9223bb2142ea43bcc1d20221f297 0.0s done
+#33 naming to docker.io/library/robotics-app:lyrical done
+#33 unpacking to docker.io/library/robotics-app:lyrical done
+#33 DONE 0.1s
 
-#34 exporting to image
-#34 exporting layers
-#34 exporting layers 21.7s done
-#34 exporting manifest sha256:23a8baa69a6bfe7f1b7120e1bf3b9429746fd45bc5bf56911f4bd79686b83595 0.0s done
-#34 exporting config sha256:34bb7627484c62b37b367dea9a6038d3eaf345fd35fcac30902666c3280f8f87 0.0s done
-#34 exporting attestation manifest sha256:072d404aa887c37bf91de024d4d6dd5eae83e4c57a4dc7ddc39063c769ab976a 0.0s done
-#34 exporting manifest list sha256:f6db264507a6860b096544db92dce09804d0d1edeed99da63b0d87f06293d31b
-#34 exporting manifest list sha256:f6db264507a6860b096544db92dce09804d0d1edeed99da63b0d87f06293d31b 0.0s done
-#34 naming to docker.io/library/robotics-app:lyrical done
-#34 unpacking to docker.io/library/robotics-app:lyrical
-#34 unpacking to docker.io/library/robotics-app:lyrical 17.5s done
-#34 DONE 39.4s
-
-#35 resolving provenance for metadata file
-#35 DONE 0.1s
- Image robotics-app:lyrical Built 
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/yjxp94qay3iuokr4bp7k8vdzn
 BUILD EXIT 0
