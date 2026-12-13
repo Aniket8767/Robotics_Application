@@ -130,6 +130,14 @@ proves this."*
 * `pick_place_node` calls it 15 times a second and publishes the result on `robot/sim/scene`. `web/robot3d.js`
   in the browser only draws what it receives.
 
+## 11c. `robotics_app/manual_control.py` — checks the dashboard's manual commands
+
+* `parse_command()` turns a message from the dashboard (`joints`, `home` or `restart_demo`) into a command.
+* `check_joints()` refuses anything unsafe **before** the arm moves: not exactly 6 numbers, a joint outside its
+  limits, or a pose that would push any part of the arm below the table. The reason goes back to the dashboard.
+* `pick_place_node` adds one more rule: no manual commands while the demo is running. The checked command is handed
+  to the node's worker thread, the same thread that runs the demo, so two motions can never be sent at once.
+
 ## 12. `robotics_app/ur5e_arm.py` — sends motions to the simulated UR5e
 
 * Subscribes to `/joint_states` to know the current joints.

@@ -20,6 +20,7 @@ worker thread. A shared stop_event lets Ctrl+C end everything quickly.
 from __future__ import annotations
 
 import json
+import queue
 import sys
 import threading
 import time
@@ -34,8 +35,9 @@ from tf2_ros import Buffer, TransformException, TransformListener
 
 from .detection import CheckResult, Detection, FilterConfig, check_reach, parse_detections, precheck, transform_point
 from .gripper_client import MqttGripperClient
+from .manual_control import ControlError, ManualCommand, parse_command
 from .mqtt_client import MqttClient
-from .pick_place_logic import Phase, PickPlaceSequencer, SequenceConfig
+from .pick_place_logic import MoveResult, Phase, PickPlaceSequencer, SequenceConfig
 from .ros_helpers import python_logger
 from .settings import load_settings
 from .sim_view import SceneTracker
@@ -104,6 +106,14 @@ class PickPlaceNode(Node):
         self.scene_topic = mqtt_cfg.get("scene_topic", "robot/sim/scene")
         self._active_object: str | None = None
         self.create_timer(1.0 / float(cfg.get("scene_rate_hz", 15.0)), self._publish_scene)
+
+        # Manual control from the dashboard (robot/control/<kind>), executed by the worker thread
+        self.home_joints = list(cfg.get("home_joints", [0.0, -1.5708, 1.5708, -1.5708, -1.5708, 0.0]))
+        self.grasp_script = list(settings.get("gripper", {}).get("simulation", {}).get("grasp_script", []))
+        self.control_prefix = mqtt_cfg.get("control_prefix", "robot/control")
+        self._ready = threading.Event()
+        self._controls: queue.Queue[ManualCommand] = queue.Queue(maxsize=1)
+        self.mqtt.subscribe(f"{self.control_prefix}/+", self._on_control)
         self.worker = threading.Thread(target=self._worker, name="pick_place_worker", daemon=True)
         self.worker.start()
 
@@ -158,11 +168,15 @@ class PickPlaceNode(Node):
                 self.exit_code = 1
                 return
             self._demo_parameters()
+            self._ready.set()
             idle_since = None
             while not self.stop_event.is_set():
                 detections = self._snapshot()
                 pending = [d for d in detections if d.obj_id not in self.outcomes]
                 if not pending:
+                    if self._run_control():
+                        idle_since = None
+                        continue
                     if detections and self.cfg.get("exit_when_done", True):
                         idle_since = idle_since or time.monotonic()
                         if time.monotonic() - idle_since > float(self.cfg.get("idle_exit_s", 4.0)):
@@ -227,6 +241,8 @@ class PickPlaceNode(Node):
         result = self.sequencer.run(det.obj_id, lambda: self._current_target(det.obj_id), det.yaw)
         self.outcomes[det.obj_id] = (f"PLACED (attempts: {result.attempts})" if result.success
                                      else f"ABORTED - {result.reason}")
+        # publish again so the dashboard's outcome list also shows this object's final result
+        self._publish_phase(self.sequencer.phase, {"object": det.obj_id, "attempt": result.attempts})
 
     def _summary(self) -> None:
         status = self.gripper.status or {}
@@ -249,6 +265,60 @@ class PickPlaceNode(Node):
             pass  # shutting down
 
     # ------------------------------------------------------------------ #
+    # Manual control (dashboard)
+    # ------------------------------------------------------------------ #
+    def _demo_busy(self) -> bool:
+        return any(d.obj_id not in self.outcomes for d in self._snapshot())
+
+    def _reply(self, kind: str, ok: bool, detail: str) -> None:
+        try:
+            self.mqtt.publish(f"{self.control_prefix}/response",
+                              json.dumps({"command": kind, "ok": ok, "detail": detail, "stamp": time.time()}))
+        except Exception:
+            pass  # shutting down
+
+    def _on_control(self, topic: str, payload: bytes) -> None:
+        """MQTT thread: check the command and hand it to the worker (never moves the arm here)."""
+        kind = topic.rsplit("/", 1)[-1]
+        if kind == "response":
+            return
+        try:
+            if not self._ready.is_set():
+                raise ControlError("robot is still starting up")
+            if self.finished.is_set():
+                raise ControlError("the demo has finished and the node is exiting (start with EXIT_WHEN_DONE=false)")
+            if self._demo_busy():
+                raise ControlError("the pick-and-place demo is running - wait until it has finished")
+            command = parse_command(kind, payload, self.home_joints, self.filter_cfg.tcp_offset)
+            self._controls.put_nowait(command)
+        except ControlError as exc:
+            self.log.warning(f"Manual command '{kind}' refused: {exc}")
+            self._reply(kind, False, str(exc))
+        except queue.Full:
+            self._reply(kind, False, "robot is busy with the previous command")
+
+    def _run_control(self) -> bool:
+        """Worker thread: execute one queued manual command. Returns False if there was none."""
+        try:
+            command = self._controls.get_nowait()
+        except queue.Empty:
+            return False
+        if command.kind == "restart_demo":
+            self.log.info("Manual: restarting the demo")
+            self.gripper.open()
+            self.arm.move_home()
+            self.mqtt.publish(f"{self.gripper.prefix}/sim/grasp_outcomes", json.dumps(self.grasp_script))
+            self.scene.reset()
+            self.outcomes.clear()
+            self._publish_phase(Phase.IDLE, {"object": None})
+            self._reply("restart_demo", True, "demo restarted")
+            return True
+        self.log.info(f"Manual: move joints to {[round(v, 3) for v in command.positions]}")
+        result = self.arm.move_joints(command.positions)
+        self._reply("joints", result == MoveResult.OK, f"motion {result.value.lower()}")
+        return True
+
+    # ------------------------------------------------------------------ #
     # 3D view
     # ------------------------------------------------------------------ #
     def _camera_to_base(self, det: Detection):
@@ -269,6 +339,7 @@ class PickPlaceNode(Node):
         seen = [(d.obj_id, self._camera_to_base(d)) for d in self._snapshot()]
         scene = self.scene.update(q, seen, dict(self.outcomes), self._active_object,
                                   self.gripper.part_gripped())
+        scene["busy"] = not self._ready.is_set() or self._demo_busy() or not self._controls.empty()
         try:
             self.mqtt.publish(self.scene_topic, json.dumps(scene))
         except Exception:

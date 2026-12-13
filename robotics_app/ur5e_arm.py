@@ -68,6 +68,10 @@ class Ur5eArm:
     def move_home(self) -> MoveResult:
         return self._move_joints(self.home)
 
+    def move_joints(self, q: list[float]) -> MoveResult:
+        """Joint-space move to q (already checked by manual_control.check_joints)."""
+        return self._move_joints(list(q))
+
     def move_tool_to(self, xyz, yaw: float = 0.0,
                      abort_if: Callable[[], bool] | None = None) -> MoveResult:
         current = self.current_joints()

@@ -61,6 +61,12 @@ class SceneTracker:
         self._held_at: Optional[np.ndarray] = None
         self._put_down: dict[str, list[float]] = {}     # id -> position where it was released
 
+    def reset(self) -> None:
+        """Forget where boxes were put down (used when the demo is restarted)."""
+        self._held = None
+        self._held_at = None
+        self._put_down.clear()
+
     def update(self, q: Sequence[float], seen: list[tuple[str, Position]], outcomes: dict[str, str],
                active: Optional[str], part_gripped: bool) -> dict:
         """Build one scene message. `seen` = (id, base_link position or None) from the camera."""
@@ -84,4 +90,4 @@ class SceneTracker:
                 continue
             state = _state_from_outcome(outcomes.get(obj_id, "")) or ("active" if obj_id == active else "pending")
             objects.append({"id": obj_id, "p": _vec(p), "state": state})
-        return {"frames": arm_frames(q), "tcp": _vec(tcp), "objects": objects}
+        return {"joints": _vec(q), "frames": arm_frames(q), "tcp": _vec(tcp), "objects": objects}

@@ -41,6 +41,17 @@
   .labels3d { position:absolute; top:0; left:0; pointer-events:none; }
   .tag3d { font:11px/1.2 ui-monospace, monospace; color:#fff; background:rgba(20,23,28,.75);
            padding:1px 5px; border-radius:4px; white-space:nowrap; }
+  #controls .jrow { display:grid; grid-template-columns:70px 1fr 48px; align-items:center; gap:10px; padding:2px 0; }
+  #controls input[type=range] { width:100%; }
+  .jval { text-align:right; font-variant-numeric:tabular-nums; }
+  .btns { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+  .btns button { font:inherit; padding:6px 12px; border-radius:6px; border:1px solid var(--border);
+                 background:var(--bg); color:var(--text); cursor:pointer; }
+  .btns button:hover:not(:disabled) { border-color:var(--muted); }
+  .btns button:disabled, #controls input:disabled { opacity:.45; cursor:not-allowed; }
+  #ctl-lock { color:var(--warn); font-size:13px; margin-top:8px; min-height:1em; }
+  #ctl-status { font-size:13px; margin-top:4px; min-height:1em; }
+  #ctl-status.good { color:var(--on); } #ctl-status.bad { color:var(--err); }
   #view3d-note { color:var(--muted); font-size:12px; margin-top:6px; }
 </style>
 </head>
@@ -53,6 +64,20 @@
       <h2>Robot simulation (3D)</h2>
       <div id="view3d"></div>
       <div id="view3d-note">waiting for robot/sim/scene ...</div>
+    </section>
+    <section class="card" id="controls" style="grid-column:1/-1">
+      <h2>Manual control</h2>
+      <div id="joints"></div>
+      <div class="btns">
+        <button id="btn-move">Move arm</button>
+        <button id="btn-sync">Sync sliders</button>
+        <button id="btn-home">Home</button>
+        <button id="btn-open">Open gripper</button>
+        <button id="btn-close">Close gripper</button>
+        <button id="btn-restart">Restart demo</button>
+      </div>
+      <div id="ctl-lock"></div>
+      <div id="ctl-status"></div>
     </section>
     <section class="card">
       <h2>Gripper status (ProcessDataIn)</h2>
@@ -131,6 +156,7 @@
     }
   });
 </script>
+<script src="control.js"></script>
 <script type="module" src="robot3d.js"></script>
 </body>
 </html>

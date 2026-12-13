@@ -73,3 +73,18 @@ def test_scene_is_plain_json():
     scene = SceneTracker(0.15).update(REACH, [("box_1", (0.4, 0.2, 0.03))], {}, "box_1", True)
     decoded = json.loads(json.dumps(scene))
     assert len(decoded["frames"]) == 7 and len(decoded["tcp"]) == 3
+
+
+def test_scene_carries_the_current_joint_angles_for_the_control_sliders():
+    scene = SceneTracker(0.15).update(REACH, [], {}, None, False)
+    assert close(scene["joints"], REACH)
+
+
+def test_reset_puts_moved_boxes_back_where_the_camera_sees_them():
+    tracker = SceneTracker(tcp_offset=0.15)
+    seen = [("box_1", (0.40, 0.20, 0.03))]
+    tracker.update(REACH, seen, {}, "box_1", part_gripped=True)
+    tracker.update(HOME, seen, {}, None, part_gripped=False)          # put down somewhere else
+    tracker.reset()
+    box = _obj(tracker.update(HOME, seen, {}, None, False), "box_1")
+    assert close(box["p"], [0.40, 0.20, 0.03]) and box["state"] == "pending"

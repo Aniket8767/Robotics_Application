@@ -148,3 +148,20 @@ in metres, rounded to 0.1 mm.
 * `frames` are computed from the **real** `/joint_states` of the mock UR5e with the same kinematics the arm uses.
 * `state`: `pending | active | held | placed | rejected | aborted`. A box without a position (the NaN "ghost") is left out.
 * The simulated camera keeps reporting a box at its first spot, so the node remembers where a box was put down.
+* `joints`: the 6 current joint angles (radians), used by the control sliders.
+* `busy`: true while the robot is starting up, the demo is running or a manual command is executing.
+
+## 10. Manual control — `robot/control/...` (dashboard "Manual control" panel)
+
+| Topic | Payload | Effect |
+|---|---|---|
+| `robot/control/joints` | `{"positions": [1.0, -1.2, 1.4, -1.8, -1.5708, 0.0]}` | joint-space move (radians, order: shoulder_pan, shoulder_lift, elbow, wrist_1, wrist_2, wrist_3) |
+| `robot/control/home` | `{}` | move to `pick_place.home_joints` |
+| `robot/control/restart_demo` | `{}` | open the gripper, go home, re-queue the scripted grasp results, forget placed boxes and run the demo again |
+| `robot/control/response` | `{"command": "joints", "ok": false, "detail": "pose would put the arm into the table (lowest point z = -0.496 m)"}` | answer to every command |
+
+`pick_place_node` checks every command before the arm moves (`robotics_app/manual_control.py`):
+6 finite numbers, every joint inside the UR5e limits, and no joint, flange or grasp point below the table.
+It refuses all commands while the demo is running or the robot is still starting.
+Manual control needs the container to stay up after the demo: start it with `EXIT_WHEN_DONE=false`.
+The gripper buttons send the normal process data command on `tg200/pd/out` (section 1).
