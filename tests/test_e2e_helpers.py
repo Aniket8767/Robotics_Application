@@ -52,3 +52,13 @@ def test_forbidden_markers_detect_crash_lines():
            "[ERROR] [gripper_iodd_node-5]: process has died [pid 37, exit code 1]\n")
     assert e2e.find_present_markers(log, e2e.FORBIDDEN_MARKERS) == e2e.FORBIDDEN_MARKERS
     assert e2e.find_present_markers("[INFO] all good\n", e2e.FORBIDDEN_MARKERS) == []
+
+
+def test_node_exit_markers_require_every_node():
+    nodes = ["robot_state_publisher", "ros2_control_node", "gripper_iodd_node",
+             "vision_publisher_node", "pick_place_node"]
+    log = "\n".join(f"[INFO] [{n}-{i}]: process has finished cleanly [pid {30 + i}]"
+                    for i, n in enumerate(nodes, 1))
+    assert e2e.find_missing_markers(log, e2e.NODE_EXIT_MARKERS) == []
+    without_pick_place = log.rsplit("\n", 1)[0]
+    assert len(e2e.find_missing_markers(without_pick_place, e2e.NODE_EXIT_MARKERS)) == 1

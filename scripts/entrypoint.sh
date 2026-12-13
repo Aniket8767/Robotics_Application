@@ -47,7 +47,10 @@ fi
 
 # 3. ROS 2 application (robot simulation + 3 nodes)
 rm -f /tmp/pick_place_exit_code
-ros2 launch robotics_app robotics.launch.py "$@" &
+# A non-interactive bash starts background jobs with SIGINT *ignored*, and
+# `ros2 launch` only shuts down cleanly on SIGINT. `trap - INT` in the subshell
+# restores the default before exec, so the forwarded Ctrl+C reaches launch.
+( trap - INT; exec ros2 launch robotics_app robotics.launch.py "$@" ) &
 LAUNCH_PID=$!
 wait "$LAUNCH_PID"
 STATUS=$?

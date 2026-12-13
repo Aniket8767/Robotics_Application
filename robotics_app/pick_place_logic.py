@@ -184,6 +184,8 @@ class PickPlaceSequencer:
         """Move while holding the part; stop at once if PartGripped drops to 0."""
         lost = lambda: not self.gripper.part_gripped()  # noqa: E731
         result = self.arm.move_tool_to(xyz, yaw, abort_if=lost)
+        if result != MoveResult.OK:
+            self._raise_if_stopping()
         if result == MoveResult.FAILED:
             raise _Abort(f"motion failed during {step}")
         if result == MoveResult.INTERRUPTED or lost():
@@ -204,13 +206,20 @@ class PickPlaceSequencer:
         if self.should_stop():
             raise _Abort("shutdown requested")
         if self.arm.move_tool_to(xyz, yaw) != MoveResult.OK:
+            self._raise_if_stopping()
             raise _Abort(f"motion to {tuple(round(v, 3) for v in xyz)} failed")
 
     def _move_home_or_abort(self) -> None:
         if self.should_stop():
             raise _Abort("shutdown requested")
         if self.arm.move_home() != MoveResult.OK:
+            self._raise_if_stopping()
             raise _Abort("could not reach HOME")
+
+    def _raise_if_stopping(self) -> None:
+        """A motion cut short by Ctrl+C is a shutdown, not a motion fault."""
+        if self.should_stop():
+            raise _Abort("shutdown requested")
 
     def _safe_abort(self, reason: str) -> None:
         self._set(Phase.ABORTED, reason=reason)

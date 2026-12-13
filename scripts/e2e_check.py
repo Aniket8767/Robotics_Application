@@ -21,6 +21,7 @@ import shutil
 import socket
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -28,6 +29,9 @@ EVIDENCE = ROOT / "docs" / "evidence"
 ANSI = re.compile(r"\x1b\[[0-9;]*[A-Za-z]")
 
 PORTS = [1883, 9001, 8080]
+CONTAINER = "robotics_app"
+READY = r"All systems ready"
+STOP_GRACE_S = 20
 
 # Regexes that must all appear in the log of a successful demo run.
 DEMO_MARKERS = [
@@ -47,6 +51,11 @@ DEMO_MARKERS = [
     r"\[entrypoint\] finished \(exit code 0\)",
 ]
 
+
+# Every long-running node must report a clean exit after Ctrl+C.
+NODE_EXIT_MARKERS = [rf"\[{n}-\d+\]: process has finished cleanly" for n in (
+    "robot_state_publisher", "ros2_control_node", "gripper_iodd_node",
+    "vision_publisher_node", "pick_place_node")]
 
 # Regexes that must NOT appear in a demo log (a node crashed or failed to start).
 FORBIDDEN_MARKERS = [r"\[FATAL\]", r"process has died"]
@@ -86,12 +95,44 @@ def docker_exe() -> str:
     raise SystemExit("docker not found - install/start Docker Desktop")
 
 
-def compose(*args: str, env_extra: dict | None = None, **kw) -> subprocess.CompletedProcess:
+def docker(*args: str, env_extra: dict | None = None, **kw) -> subprocess.CompletedProcess:
     exe = docker_exe()
     # docker's helpers (credential store, compose plugin) live next to docker.exe.
     env = {**os.environ, "PATH": str(Path(exe).parent) + os.pathsep + os.environ.get("PATH", ""),
            **(env_extra or {})}
-    return subprocess.run([exe, "compose", *args], cwd=ROOT, env=env, **kw)
+    return subprocess.run([exe, *args], cwd=ROOT, env=env, **kw)
+
+
+def compose(*args: str, env_extra: dict | None = None, **kw) -> subprocess.CompletedProcess:
+    return docker("compose", *args, env_extra=env_extra, **kw)
+
+
+def container_logs() -> str:
+    r = docker("logs", CONTAINER, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    return ANSI.sub("", r.stdout + r.stderr)
+
+
+def write_log(path: Path, text: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8", newline="\n")
+
+
+def start_detached() -> bool:
+    """Start the container in the background, kept alive after the demo."""
+    r = compose("up", "-d", "--force-recreate", env_extra={"EXIT_WHEN_DONE": "false"},
+                capture_output=True, text=True, encoding="utf-8", errors="replace")
+    if r.returncode != 0:
+        print(r.stdout + r.stderr)
+    return r.returncode == 0
+
+
+def wait_for_log(pattern: str, timeout_s: float) -> bool:
+    deadline = time.monotonic() + timeout_s
+    while time.monotonic() < deadline:
+        if re.search(pattern, container_logs()):
+            return True
+        time.sleep(1.0)
+    return False
 
 
 def preflight() -> bool:
@@ -112,7 +153,7 @@ def run_demo(log_path: Path, build: bool) -> int:
         result = compose(*args, env_extra={"EXIT_WHEN_DONE": "true"}, stdout=log,
                          stderr=subprocess.STDOUT, timeout=900)
     text = ANSI.sub("", log_path.read_text(encoding="utf-8", errors="replace"))
-    log_path.write_text(text, encoding="utf-8")
+    write_log(log_path, text)
     missing = find_missing_markers(text, DEMO_MARKERS)
     forbidden = find_present_markers(text, FORBIDDEN_MARKERS)
     for m in missing:
@@ -122,6 +163,38 @@ def run_demo(log_path: Path, build: bool) -> int:
     print(f"compose exit code: {result.returncode}")
     ok = result.returncode == 0 and not missing and not forbidden
     print("DEMO PASS" if ok else "DEMO FAIL", f"(log: {log_path})")
+    return 0 if ok else 1
+
+
+def run_shutdown(log_path: Path, early: bool) -> int:
+    """Start the app, send SIGINT (docker compose stop) and check it stops cleanly in time."""
+    if not preflight() or not start_detached():
+        return 2
+    if early:
+        time.sleep(5)                       # still starting: controllers spawning
+    elif not wait_for_log(READY, 180):
+        write_log(log_path, container_logs())
+        print(f"SHUTDOWN FAIL: '{READY}' not seen within 180 s (log: {log_path})")
+        compose("stop", "-t", str(STOP_GRACE_S), capture_output=True)
+        return 1
+    start = time.monotonic()
+    compose("stop", "-t", str(STOP_GRACE_S), capture_output=True)
+    took = time.monotonic() - start
+    text = container_logs()
+    write_log(log_path, text)
+    code = docker("inspect", "-f", "{{.State.ExitCode}}", CONTAINER,
+                  capture_output=True, text=True).stdout.strip()
+    checks = {
+        f"stopped in {took:.1f} s (< {STOP_GRACE_S} s, no SIGKILL)": took < STOP_GRACE_S,
+        "log contains '[entrypoint] clean shutdown complete'": "[entrypoint] clean shutdown complete" in text,
+        f"container exit code {code} == 130": code == "130",
+        "no crash lines ([FATAL] / process has died)": not find_present_markers(text, FORBIDDEN_MARKERS),
+        "all 5 nodes finished cleanly": not find_missing_markers(text, NODE_EXIT_MARKERS),
+    }
+    for name, ok in checks.items():
+        print(f"  {'ok  ' if ok else 'FAIL'} {name}")
+    ok = all(checks.values())
+    print(f"SHUTDOWN {'PASS' if ok else 'FAIL'} (stopped in {took:.1f} s, log: {log_path})")
     return 0 if ok else 1
 
 
@@ -140,6 +213,8 @@ def main() -> int:
     log = Path(args.log) if args.log else EVIDENCE / f"e2e-{args.mode}.log"
     if args.mode == "demo":
         return run_demo(log, build=not args.no_build)
+    if args.mode == "shutdown":
+        return run_shutdown(log, early=args.early)
     print(f"mode '{args.mode}' is not implemented yet")
     return 2
 

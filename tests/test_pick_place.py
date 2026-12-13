@@ -156,3 +156,22 @@ def test_shutdown_request_stops_without_new_motion():
     result = seq.run("box", lambda: TARGET)
     assert not result.success and "shutdown" in result.reason
     assert arm.moves == []
+
+
+def test_motion_stopped_by_shutdown_reports_shutdown_not_motion_failure():
+    # Ur5eArm returns FAILED when stop_event is set mid-motion (Ctrl+C).
+    stop = {"flag": False}
+    gripper = FakeGripper([GripResult.GRIPPED])
+
+    class StoppingArm(FakeArm):
+        def move_tool_to(self, xyz, yaw=0.0, abort_if=None):
+            stop["flag"] = True
+            self.moves.append("stopped")
+            return MoveResult.FAILED
+
+    arm = StoppingArm(gripper)
+    seq = PickPlaceSequencer(arm, gripper, CFG, should_stop=lambda: stop["flag"])
+    result = seq.run("box", lambda: TARGET)
+    assert not result.success
+    assert result.reason == "shutdown requested"
+    assert arm.moves == ["HOME", "stopped"]          # no motion started after the stop
