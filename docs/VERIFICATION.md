@@ -54,5 +54,5 @@ paho-mqtt 2.1.0.
 ## 4. Not verified
 
 * **Pressing Ctrl+C by hand in an interactive `docker compose up` terminal.** The automated checks send the same
-  `textContent`. The page is served and the WebSocket handshake works, but it has not been viewed in a browser.
+  SIGINT through `docker compose stop` (`stop_signal: SIGINT`), so tini → entrypoint → launch is the same path.
 * No real UR5e, camera or IO-Link hardware. Everything is simulated by design.
