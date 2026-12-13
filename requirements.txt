@@ -1,0 +1,6 @@
+# Python packages for running the unit tests OUTSIDE Docker (e.g. on Windows).
+# Inside the container the Ubuntu packages python3-paho-mqtt / -yaml / -numpy are used.
+paho-mqtt>=2.1,<3
+PyYAML>=6.0
+numpy>=1.26
+pytest>=8.0

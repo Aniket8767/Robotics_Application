@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+# Container entrypoint: start Mosquitto + web dashboard, then the ROS 2 launch.
+# Ctrl+C / `docker stop` (SIGINT or SIGTERM) is forwarded so every child
+# process stops cleanly. tini (PID 1) reaps any leftover zombies.
+set -uo pipefail
+
+source "/opt/ros/${ROS_DISTRO}/setup.bash"
+source /app/install/setup.bash
+
+MOSQ_PID=""; WEB_PID=""; LAUNCH_PID=""
+
+stop_children() {
+  local sig="$1"
+  echo "[entrypoint] ${sig} received - stopping ROS 2 nodes, web UI and MQTT broker ..."
+  if [[ -n "$LAUNCH_PID" ]] && kill -0 "$LAUNCH_PID" 2>/dev/null; then
+    kill -INT "$LAUNCH_PID" 2>/dev/null
+    # ros2 launch escalates to SIGTERM/SIGKILL itself if a node hangs.
+    wait "$LAUNCH_PID" 2>/dev/null
+  fi
+  [[ -n "$WEB_PID" ]] && kill -TERM "$WEB_PID" 2>/dev/null
+  [[ -n "$MOSQ_PID" ]] && kill -TERM "$MOSQ_PID" 2>/dev/null
+  wait 2>/dev/null
+  echo "[entrypoint] clean shutdown complete"
+}
+trap 'stop_children SIGINT;  exit 130' INT
+trap 'stop_children SIGTERM; exit 143' TERM
+
+# 1. MQTT broker
+mosquitto -c /app/install/robotics_app/share/robotics_app/config/mosquitto.conf &
+MOSQ_PID=$!
+for _ in $(seq 1 50); do
+  (exec 3<>/dev/tcp/127.0.0.1/1883) 2>/dev/null && break
+  sleep 0.1
+done
+echo "[entrypoint] Mosquitto running (MQTT :1883, WebSockets :9001)"
+
+# 2. Optional web dashboard (bonus) on :8080
+if [[ "${WEB_UI:-true}" == "true" ]]; then
+  python3 -m http.server 8080 --bind 0.0.0.0 \
+      --directory /app/install/robotics_app/share/robotics_app/web >/dev/null 2>&1 &
+  WEB_PID=$!
+  echo "[entrypoint] Dashboard: http://localhost:8080"
+fi
+
+# 3. ROS 2 application (robot simulation + 3 nodes)
+ros2 launch robotics_app robotics.launch.py "$@" &
+LAUNCH_PID=$!
+wait "$LAUNCH_PID"
+STATUS=$?
+
+# Launch ended by itself (demo finished): stop the helpers too.
+[[ -n "$WEB_PID" ]] && kill -TERM "$WEB_PID" 2>/dev/null
+kill -TERM "$MOSQ_PID" 2>/dev/null
+wait 2>/dev/null
+echo "[entrypoint] finished (exit code ${STATUS})"
+exit "$STATUS"
