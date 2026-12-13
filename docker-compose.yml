@@ -8,7 +8,7 @@ services:
     ports:                       # bound to localhost only (anonymous MQTT broker)
       - "127.0.0.1:1883:1883"    # MQTT (mosquitto_pub / mosquitto_sub)
       - "127.0.0.1:9001:9001"    # MQTT over WebSockets (dashboard)
-      - "127.0.0.1:8080:8080"    # web dashboard
+      - "127.0.0.1:8081:8080"    # web dashboard
     environment:
       EXIT_WHEN_DONE: ${EXIT_WHEN_DONE:-true}   # false = keep running after the demo
       WEB_UI: "true"
