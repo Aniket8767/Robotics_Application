@@ -1,0 +1,28 @@
+GIT PUSH HISTORY
+================
+
+Status: NOT YET PUSHED. This file is a placeholder.
+
+No commits or pushes have been made for this project yet. The brief asks for the real push history to be
+recorded here, so this file must be regenerated from Git after you push. Do not type entries by hand.
+
+After your first push, run these commands in the project folder (see docs/GIT_GUIDE.md, section 5):
+
+    git log --date=iso --pretty=format:"%h | %ad | %an | %s" > GIT_PUSH_HISTORY.txt
+    git reflog show origin/main --date=iso >> GIT_PUSH_HISTORY.txt
+    git add GIT_PUSH_HISTORY.txt
+    git commit -m "docs: record git push history"
+    git push
+
+Planned commits (suggested order, from docs/GIT_GUIDE.md section 3):
+
+    1. chore: project skeleton, provided IODD file and ignore rules
+    2. feat(iodd): parse process data and parameters dynamically from the IODD XML
+    3. feat(gripper): simulated TG-200 with travel delays, conflict handling and MQTT bridge
+    4. feat(kinematics): analytic UR5e IK verified against the ur_description URDF chain
+    5. feat(vision): simulated detections, TF transform and confidence/reach filtering
+    6. feat(pick-place): sequence state machine with missed-grasp retry and safe abort
+    7. feat(ros): three ROS 2 Lyrical nodes, launch file and UR5e mock-hardware simulation
+    8. build: multi-stage Lyrical image, test gate, one-command compose and clean shutdown
+    9. docs: architecture, MQTT spec, walkthrough, interview prep; system tests; dashboard
+   10. docs: record git push history

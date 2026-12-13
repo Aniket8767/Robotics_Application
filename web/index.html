@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pick-and-place dashboard</title>
+<!-- Bonus: live gripper bits, cycle counter and pick-and-place state, read
+     straight from the Mosquitto broker over MQTT/WebSockets (port 9001). -->
+<script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --text:#1d2330; --muted:#6b7385; --on:#1f9d55; --off:#c9ced8;
+          --warn:#c77d00; --err:#c0392b; --border:#e2e5ea; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#14171c; --card:#1d2129; --text:#e6e9ef; --muted:#98a1b3; --off:#3a404c; --border:#2c313b; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.45 system-ui, sans-serif; background:var(--bg); color:var(--text); }
+  main { max-width:960px; margin:0 auto; padding:20px 16px; }
+  h1 { font-size:20px; margin:0 0 4px; }
+  .sub { color:var(--muted); margin-bottom:18px; }
+  .grid { display:grid; gap:14px; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px 16px; }
+  .card h2 { font-size:13px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); margin:0 0 10px; }
+  .bit { display:flex; align-items:center; gap:10px; padding:4px 0; }
+  .led { width:14px; height:14px; border-radius:50%; background:var(--off); flex:none; }
+  .led.on { background:var(--on); box-shadow:0 0 6px var(--on); }
+  .big { font-size:26px; font-weight:600; }
+  .kv { display:flex; justify-content:space-between; padding:3px 0; border-bottom:1px dashed var(--border); }
+  .kv:last-child { border:0; }
+  .phase { font-size:22px; font-weight:600; }
+  .ABORTED { color:var(--err); } .RECOVER { color:var(--warn); } .DONE { color:var(--on); }
+  #events { max-height:260px; overflow:auto; font:12px/1.5 ui-monospace, monospace; }
+  .ev-missed_grasp, .ev-part_lost, .ev-command_rejected { color:var(--err); }
+  #conn { font-size:12px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>UR5e pick-and-place - live dashboard</h1>
+  <div class="sub">Simulation · TwoGrip TG-200 over MQTT · <span id="conn">connecting...</span></div>
+  <div class="grid">
+    <section class="card">
+      <h2>Gripper status (ProcessDataIn)</h2>
+      <div id="bits"></div>
+      <div class="kv"><span>State</span><b id="gstate">-</b></div>
+      <div class="kv"><span>Finger opening</span><span id="gpos">-</span></div>
+      <div class="kv"><span>Raw byte</span><code id="graw">-</code></div>
+    </section>
+    <section class="card">
+      <h2>Parameters</h2>
+      <div class="kv"><span>CycleCounter (65, ro)</span><span class="big" id="cycles">-</span></div>
+      <div class="kv"><span>GrippingForce (64, rw)</span><span class="big" id="force">-</span></div>
+    </section>
+    <section class="card">
+      <h2>Pick-and-place</h2>
+      <div class="phase" id="phase">-</div>
+      <div class="kv"><span>Object</span><span id="obj">-</span></div>
+      <div class="kv"><span>Attempt</span><span id="attempt">-</span></div>
+      <div id="outcomes"></div>
+    </section>
+    <section class="card" style="grid-column:1/-1">
+      <h2>Gripper events</h2>
+      <div id="events"></div>
+    </section>
+  </div>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const host = location.hostname || "localhost";
+  const client = mqtt.connect(`ws://${host}:9001`, { reconnectPeriod: 2000 });
+  client.on("connect", () => { $("conn").textContent = "connected"; client.subscribe(["tg200/#", "robot/#"]); });
+  client.on("close", () => { $("conn").textContent = "disconnected (is the container running?)"; });
+
+  function addEvent(e) {
+    const line = document.createElement("div");
+    line.className = "ev-" + e.type;
+    line.textContent = `${new Date((e.stamp || Date.now() / 1000) * 1000).toLocaleTimeString()}  ${e.type}  ${e.message}`;
+    $("events").prepend(line);
+  }
+
+  client.on("message", (topic, buf) => {
+    let d; try { d = JSON.parse(buf.toString()); } catch { return; }
+    if (topic === "tg200/pd/in") {
+      $("bits").innerHTML = Object.entries(d.bits).map(([k, v]) =>
+        `<div class="bit"><span class="led ${v ? "on" : ""}"></span>${k}</div>`).join("");
+      $("gstate").textContent = d.state + (d.moving ? " (moving)" : "");
+      $("gpos").textContent = Math.round(d.position * 100) + " %";
+      $("graw").textContent = "0b" + d.raw.toString(2).padStart(8, "0");
+      $("cycles").textContent = d.CycleCounter;
+      $("force").textContent = d.GrippingForce + " %";
+    } else if (topic === "tg200/event") {
+      addEvent(d);
+    } else if (topic === "robot/pick_place/state") {
+      $("phase").textContent = d.phase; $("phase").className = "phase " + d.phase;
+      $("obj").textContent = d.object || "-";
+      $("attempt").textContent = d.attempt || "-";
+      $("outcomes").innerHTML = Object.entries(d.outcomes || {}).map(([k, v]) =>
+        `<div class="kv"><span>${k}</span><span>${v.split(" - ")[0]}</span></div>`).join("");
+    }
+  });
+</script>
+</body>
+</html>
