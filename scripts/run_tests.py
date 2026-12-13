@@ -45,7 +45,10 @@ SCENARIOS = [
     ("14. Complete pick-and-place cycle", ["test_pick_place.py::test_complete_successful_cycle_order",
                                            "test_system.py::test_complete_demo_run"]),
     ("15. Clean shutdown", ["test_pick_place.py::test_shutdown_request_stops_without_new_motion",
-                            "test_system.py::test_shutdown_interrupts_gripper_wait_quickly"]),
+                            "test_system.py::test_shutdown_interrupts_gripper_wait_quickly",
+                            "test_pick_place.py::test_motion_stopped_by_shutdown_reports_shutdown_not_motion_failure",
+                            "test_ros_helpers.py::test_rcl_shutdown_error_after_sigint_exits_0_and_leaves_a_trace",
+                            "test_ros_helpers.py::test_real_bug_raised_during_shutdown_is_still_fatal"]),
 ]
 
 

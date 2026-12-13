@@ -28,7 +28,7 @@
 ```
 
 The node files only connect ROS/MQTT to the logic. All decisions (filtering, state machine, gripper behaviour,
-IODD mapping) sit in modules that can be tested without ROS. That is how 59 tests run in about 2 seconds on Windows.
+IODD mapping) sit in modules that can be tested without ROS. That is how 68 tests run in about 2 seconds on Windows.
 
 ## 3. Frames (TF tree)
 

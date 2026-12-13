@@ -1,43 +1,60 @@
 # Verification record
 
-Development machine: Windows 11, Python 3.14. **Docker was not installed** on this machine, and there is no ROS 2
-installation on Windows. This file separates what was executed from what was only checked statically.
+Everything below was executed on 2026-12-13 on Windows 11, using Docker Desktop (engine 29.10.1, WSL2 backend,
+linux/amd64). Logs are saved in [`docs/evidence/`](evidence/) so you can check them yourself.
 
-## ✅ Executed and passing
+## 1. Executed in Docker (ROS 2 Lyrical)
 
-| Check | How | Result |
+| Check | Command | Result | Evidence |
+|---|---|---|---|
+| Image build + unit tests inside the Lyrical image | `docker build --progress=plain .` (test stage gates the build) | **68/68 passed**, all 15 scenarios PASS, `BUILD EXIT 0` | `build.log` |
+| Image size | `docker image ls robotics-app:lyrical` | **1.38 GB** | `image-size.txt` |
+| Full demo, one command | `python scripts/e2e_check.py demo` | **DEMO PASS**: container exit 0, all 14 log markers, no `[FATAL]` / "process has died" | `e2e-demo-1.log` |
+| Demo run a second time | `python scripts/e2e_check.py demo --no-build` | **DEMO PASS**, `CycleCounter: 5` again (state does not leak between runs) | `e2e-demo-2.log` |
+| Ctrl+C after startup (mid-cycle) | `python scripts/e2e_check.py shutdown` | **SHUTDOWN PASS**: stopped in about 1.8 s, exit 130, all 5 nodes "finished cleanly", the cycle in progress is aborted with "shutdown requested" | `e2e-shutdown.log` |
+| Ctrl+C during startup | `python scripts/e2e_check.py shutdown --early` | **SHUTDOWN PASS** (about 1.4 s). The checker sends SIGINT as soon as the node processes have started and asserts the SIGINT comes before "All systems ready": in the log it lands while the controllers are still spawning | `e2e-shutdown-early.log` |
+| Live MQTT edge cases (`mosquitto_pub` / `mosquitto_sub` in the container) | `python scripts/e2e_check.py edge` | **EDGE PASS 6/6**: conflict rejected (cmd_seq 900); CycleCounter write rejected (read-only); GrippingForce by index 64 → 80; 300 rejected (out of range); SystemCommand 130 → 50; device/info layout from the IODD | `e2e-edge.log` |
+| Dashboard served | `curl http://localhost:8080/` | HTTP 200; WebSocket handshake on 9001 → `101 Switching Protocols` | (manual) |
+
+Versions inside the image: Ubuntu 26.04.1 LTS, Python 3.14.4, ROS_DISTRO=lyrical, controller_manager 6.14.0,
+joint_trajectory_controller 6.11.0, ur_description 4.4.1 (unpacked from the Lyrical .deb), Mosquitto 2.0.22,
+paho-mqtt 2.1.0.
+
+### Demo result (from `e2e-demo-1.log`)
+
+```
+  box_1          PLACED (attempts: 1)
+  low_conf_box   REJECTED - confidence 0.35 below threshold 0.70
+  ghost          REJECTED - camera marked detection as invalid
+  far_box        REJECTED - out of reach: grasp point is 1.394 m from the shoulder (max 0.8 m)
+  box_2          PLACED (attempts: 2)
+  box_3          ABORTED - missed grasp - giving up after 2 attempts
+  Gripper CycleCounter: 5   GrippingForce: 60
+[entrypoint] finished (exit code 0)
+```
+
+## 2. Problems the Docker runs found (all fixed and re-verified)
+
+| Problem | Cause | Fix |
 |---|---|---|
-| 59 unit and system tests | `python scripts/run_tests.py` (pytest 9.2, paho-mqtt 2.2, numpy 2.5) | **59/59 passed**, all 15 required scenarios PASS |
-| IODD parsing of the provided file | `tests/test_iodd_parser.py` | all offsets, indexes, access rights and defaults read from the XML |
-| UR5e kinematics vs official URDF | FK compared with the joint chain from `ur_description` 4.4.1 (Lyrical .deb) on 200 random poses; IK round trip on 200 poses | max error < 1e-6 |
-| Full demo scenario (no ROS) | `tests/test_system.py::test_complete_demo_run` | box_1 placed (1 try), box_2 placed (2 tries), box_3 aborted safely, 3 rejected, CycleCounter = 5 |
-| Gripper protocol over a **real TCP MQTT broker** with the **real paho client** | one-off script against a local `amqtt` broker (stand-in for Mosquitto) | grip, open, missed grasp, GrippingForce write, CycleCounter write rejected, conflict rejected |
-| Lint | `ruff check --select F,E9,B` on all Python files incl. the ROS nodes and the launch file | no errors |
-| Packaging | built a wheel from `setup.py` | 3 console scripts; launch, config, IODD and web files installed under `share/robotics_app` |
-| Shell / YAML / XML syntax | `bash -n entrypoint.sh`; YAML and `package.xml` parsed | OK, LF line endings |
+| Container exited at once | `set -u` in the entrypoint + ROS `setup.bash` reads unset variables | `set +u` only while sourcing |
+| `joint_trajectory_controller` failed: `joints` empty | ros2_control 6.x spawner does not receive controller params from the manager file | spawners get `--param-file controllers.yaml` |
+| A failed demo still exited 0 | launch `Shutdown` always returns 0 | launch saves pick_place's exit code; the entrypoint returns it |
+| FATAL `RCLError` on normal shutdown | context shut down while `spin()` was waiting | `run_node` treats only rclpy's shutdown errors (`RCLError`, `InvalidHandle`) as a normal exit and logs them at INFO; any other exception stays FATAL, exit 1 |
+| **Ctrl+C took 20 s and was SIGKILLed** | non-interactive bash starts `&` jobs with SIGINT *ignored* (`SigIgn 0x6`), so `ros2 launch` never saw Ctrl+C | `( trap - INT; exec ros2 launch ... ) &` |
+| Abort logged "could not reach HOME" on Ctrl+C | stop-interrupted motion reported as a motion fault | reported as `shutdown requested` (unit test added) |
+| `mosquitto_pub` / `mosquitto_sub` missing | they are in Ubuntu's `mosquitto-clients` package | package added |
 
-## ✅ Checked against the real ROS 2 Lyrical package repository (packages.ros.org, Dec 2026)
+## 3. Also executed (no Docker)
 
-* Docker Hub has `ros:lyrical-ros-core` (190 MB compressed, amd64) and `ros:lyrical-ros-base` (341 MB).
-* These all exist for Lyrical/Resolute: `ur-description` 4.4.1, `controller-manager` 6.14.0,
-  `joint-trajectory-controller` 6.11.0, `joint-state-broadcaster`, `hardware-interface` (contains
-  `libmock_components.so`), `robot-state-publisher`, `xacro`, `tf2-ros`; also `moveit`, `ur-moveit-config`,
-  `ur-simulation-gz`, `ur-robot-driver`.
-* The `ur_description` .deb was downloaded and inspected: `urdf/ur_mocked.urdf.xacro` wires the UR5e to
-  `mock_components/GenericSystem`, and the joint command interfaces include `position`.
-* `ur_description` depends on `rviz2` and `joint_state_publisher_gui`, which is why the Dockerfile unpacks it without
-  dependencies.
-* The transitive dependencies of the runtime ROS packages contain no RViz, Qt or Gazebo GUI packages.
+* Unit tests on Windows: `python scripts/run_tests.py` → 68/68.
+* UR5e forward kinematics vs the URDF joint chain of `ur_description` 4.4.1 (200 random poses) and IK round trip.
+* Gripper protocol over a real TCP MQTT broker (amqtt) with the real paho client.
 
-## ⚠️ NOT executed here (needs Docker)
+## 4. Not verified
 
-* `docker compose up --build` has **not been run**: the image build, the ROS 2 nodes in Lyrical, the launch file,
-  controller spawning, real Mosquitto, the dashboard and Ctrl+C behaviour in the container.
-* Points to watch on the first run:
-  1. `ros2_control_node` must pick up `robot_description` from the topic (remapping included).
-  2. Spawner flags `--controller-manager-timeout`.
-  3. `FollowJointTrajectory` result fields (`error_code`, `error_string`).
-  4. Mosquitto starting as root inside the container.
-* The final image size is unknown until it is built.
-
-The section above will be replaced with real logs once the container has been run.
+* **Pressing Ctrl+C by hand in an interactive `docker compose up` terminal.** The automated checks send the same
+  SIGINT through `docker compose stop` (`stop_signal: SIGINT`), so tini → entrypoint → launch is the same path.
+* **The dashboard in a browser.** It was checked statically: no `innerHTML`, and all MQTT text goes through
+  `textContent`. The page is served and the WebSocket handshake works, but it has not been viewed in a browser.
+* No real UR5e, camera or IO-Link hardware. Everything is simulated by design.

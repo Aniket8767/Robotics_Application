@@ -1,0 +1,30 @@
+## EDGE 1: CmdClose+CmdOpen both 1 rejected -> PASS
+publish tg200/pd/out {"CmdClose":1,"CmdOpen":1,"seq":900}
+listen  tg200/event
+  recv {"type": "command_rejected", "message": "CmdClose and CmdOpen are both 1: command rejected, gripper holds position", "cmd_seq": 900, "stamp": 1797134620.2607267}
+
+## EDGE 2: CycleCounter (ro) write rejected -> PASS
+publish tg200/param/CycleCounter/set {"value":0,"request_id":"t1"}
+listen  tg200/param/response
+  recv {"request_id": "t1", "op": "set", "name": "CycleCounter", "index": 65, "access": "ro", "ok": false, "error": "Parameter 'CycleCounter' (index 65) is read-only (accessRights='ro')"}
+
+## EDGE 3: GrippingForce set by index 64 -> PASS
+publish tg200/param/64/set {"value":80,"request_id":"t2"}
+listen  tg200/param/response
+  recv {"request_id": "t2", "op": "set", "name": "GrippingForce", "index": 64, "access": "rw", "value": 80, "ok": true}
+
+## EDGE 4: GrippingForce 300 out of range -> PASS
+publish tg200/param/GrippingForce/set {"value":300,"request_id":"t3"}
+listen  tg200/param/response
+  recv {"request_id": "t3", "op": "set", "name": "GrippingForce", "index": 64, "access": "rw", "ok": false, "error": "Value 300 out of range for 'GrippingForce' (UIntegerT, 8 bit: 0..255)"}
+
+## EDGE 5: SystemCommand 130 restores default 50 -> PASS
+publish tg200/system_command {"value":130}
+listen  tg200/param/GrippingForce
+  recv {"name": "GrippingForce", "index": 64, "access": "rw", "value": 80, "label": "Gripping Force (%)"}
+  recv {"name": "GrippingForce", "index": 64, "access": "rw", "value": 50, "label": "Gripping Force (%)"}
+
+## EDGE 6: device/info layout parsed from IODD -> PASS
+publish (none) 
+listen  tg200/device/info
+  recv {"vendor": "TwoGrip Automation Inc.", "vendor_id": 999, "device_id": 5001, "product": "TwoGrip TG-200", "product_id": "TG-200", "process_data_out": {"CmdClose": {"bit_offset": 0, "subindex": 1, "label": "Command: Close Gripper"}, "CmdOpen": {"bit_offset": 1, "subindex": 2, "label": "Command: Open Gripper"}}, "process_data_in": {"PartGripped": {"bit_offset": 0, "subindex": 1, "label": "Part Gripped"}, "GripperOpen": {"bit_offset": 1, "subindex": 2, "label": "Gripper Fully Open"}, "GripperClosed": {"bit_offset": 2, "subindex": 3, "label": "Gripper Fully Closed"}}, "parameters": {"GrippingForce": {"index": 64, "access": "rw", "datatype": "UIntegerT", "bit_length": 8, "default": 50}, "CycleCounter": {"index": 65, "access": "ro", "datatype": "UIntegerT", "bit_length": 32, "default": 0}}, "system_commands": [130]}

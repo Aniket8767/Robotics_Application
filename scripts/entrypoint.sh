@@ -4,8 +4,11 @@
 # process stops cleanly. tini (PID 1) reaps any leftover zombies.
 set -uo pipefail
 
+# ROS setup scripts read unset variables, so relax `set -u` while sourcing them.
+set +u
 source "/opt/ros/${ROS_DISTRO}/setup.bash"
 source /app/install/setup.bash
+set -u
 
 MOSQ_PID=""; WEB_PID=""; LAUNCH_PID=""
 
@@ -43,10 +46,19 @@ if [[ "${WEB_UI:-true}" == "true" ]]; then
 fi
 
 # 3. ROS 2 application (robot simulation + 3 nodes)
-ros2 launch robotics_app robotics.launch.py "$@" &
+rm -f /tmp/pick_place_exit_code
+# A non-interactive bash starts background jobs with SIGINT *ignored*, and
+# `ros2 launch` only shuts down cleanly on SIGINT. `trap - INT` in the subshell
+# restores the default before exec, so the forwarded Ctrl+C reaches launch.
+( trap - INT; exec ros2 launch robotics_app robotics.launch.py "$@" ) &
 LAUNCH_PID=$!
 wait "$LAUNCH_PID"
 STATUS=$?
+# The launch file records pick_place_node's exit code; a failed demo must fail the container.
+if [[ -s /tmp/pick_place_exit_code ]]; then
+  PP_STATUS=$(cat /tmp/pick_place_exit_code)
+  [[ "$PP_STATUS" != "0" ]] && STATUS="$PP_STATUS"
+fi
 
 # Launch ended by itself (demo finished): stop the helpers too.
 [[ -n "$WEB_PID" ]] && kill -TERM "$WEB_PID" 2>/dev/null
